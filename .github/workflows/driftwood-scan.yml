@@ -12,6 +12,7 @@ name: driftwood-scan
 #       # Optional: a command to run before the scan, e.g. homelab's Caddy routes
 #       # (driftwood reads `caddy adapt` JSON, never the Caddyfile):
 #       with:
+#         # Private repo: runs-on: '["self-hosted","homelab"]'
 #         prepare: docker run --rm -v "$PWD/docker/proxy:/c" caddy caddy adapt --config /c/Caddyfile > docker/proxy/caddy.json
 # Runs `driftwood scan` on the checkout, appends the Mermaid diagrams to the job
 # summary (GitHub draws them in place), uploads the interactive viewer as the
@@ -35,13 +36,20 @@ on:
         description: Shell command run in the repo root after checkout and before the scan. Empty skips it; a failure fails the job.
         type: string
         default: ""
+      runs-on:
+        description: >-
+          JSON for the runner. Private repos pass '["self-hosted","homelab"]'
+          so the job stops spending the shared Actions minutes (a reusable
+          workflow bills the caller). Same input as ui-check.yml.
+        type: string
+        default: '"ubuntu-latest"'
 
 permissions:
   contents: read
 
 jobs:
   driftwood-scan:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(inputs.runs-on) }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
