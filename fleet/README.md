@@ -370,7 +370,7 @@ Diagrams are drawn from a model, never by hand, so they can be checked.
   jobs:
     architecture:
       uses: brignano/ai-tools/.github/workflows/driftwood-scan.yml@main
-      # with: { dir: infra, version: "0.13.0", prepare: "..." }   # optional; version is pinned, bump it on purpose
+      # with: { dir: infra, version: "0.15.0", prepare: "..." }   # optional; version is pinned, bump it on purpose
   ```
 
   `scan` honours `.gitignore` but still reads `cdk.out` and `*.tfstate`.
