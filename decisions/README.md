@@ -9,3 +9,4 @@
 | [0005](0005-wireframes-before-substantial-ui.md) | Wireframes approved by Anthony before substantial UI work | accepted | 2026-11-12 |
 | [0006](0006-fleet-memory.md) | Fleet memory: facts under `memory/` merge themselves via a CI gate, everything else waits for Anthony | accepted | 2026-11-22 |
 | [0007](0007-one-build-project.md) | One Build project for every repo; merge commits; size M proposal and build in one PR | accepted | 2026-11-23 |
+| [0008](0008-threads-own-repo-setup-and-deploys.md) | Threads create repos, change settings and deploy; they stop only for goal, money or one-way choices | accepted | 2026-12-16 |
