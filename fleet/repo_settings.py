@@ -8,10 +8,11 @@ inputs, and this script applies them with REPO_ADMIN_TOKEN. See fleet/README.md,
 
 Inputs come from the environment (never interpolated into shell):
   OWNER, REPO, CREATE (true/false), DESCRIPTION, HOMEPAGE, TOPICS (comma list),
-  VISIBILITY (unchanged | private | public), GH_TOKEN.
+  GH_TOKEN.
 
-It never deletes, archives, renames or transfers a repo, and never makes one
-public (that stays Anthony's own step). Every run also applies
+It never deletes, archives, renames or transfers a repo, and never changes an
+existing repo's visibility (one-way on GitHub; Anthony's own step). New repos
+are created private. Every run also applies
 the fleet merge settings: merge commits only, delete branches on merge.
 """
 import json
@@ -39,11 +40,8 @@ def read_inputs(env):
     repo = (env.get("REPO") or "").strip()
     if not NAME.match(repo) or repo in (".", ".."):
         raise Refused(f"`{repo}` is not a repo name (letters, digits, . _ - only, no owner).")
-    vis = (env.get("VISIBILITY") or "unchanged").strip()
-    if vis == "public":
-        raise Refused("making a repo public is Anthony's own step, in the repo's settings.")
-    if vis not in ("unchanged", "private"):
-        raise Refused(f"visibility `{vis}` must be unchanged or private.")
+    if (env.get("VISIBILITY") or "").strip():
+        raise Refused("changing a repo's visibility is Anthony's own step, in the repo's settings.")
     topics = [t.strip().lower() for t in (env.get("TOPICS") or "").split(",") if t.strip()]
     for t in topics:
         if not re.match(r"^[a-z0-9][a-z0-9-]{0,49}$", t):
@@ -55,7 +53,6 @@ def read_inputs(env):
         "description": (env.get("DESCRIPTION") or "").strip(),
         "homepage": (env.get("HOMEPAGE") or "").strip(),
         "topics": topics,
-        "visibility": vis,
     }
 
 
@@ -69,8 +66,6 @@ def plan(current, inp):
         if not inp["homepage"].startswith("https://"):
             raise Refused("homepage must start with https://")
         want["homepage"] = inp["homepage"]
-    if inp["visibility"] == "private":
-        want["private"] = True
     return {k: v for k, v in want.items() if current.get(k) != v}
 
 

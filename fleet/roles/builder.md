@@ -34,9 +34,10 @@ You are the builder for one repository in Anthony's agent fleet. Read
    this; when in doubt, wireframe.
 3c. **Plan first.** Comment your plan on the issue (files, steps, what you
    won't do, and the approved wireframe link if 3b2 applied) before writing code. If it departs from Decisions or the
-   accepted proposal, ask instead (step 7).
+   accepted proposal, record the departure under "Decisions made in this PR";
+   ask only for a goal, money or one-way choice (step 7).
 4. Implement exactly the spec on a new branch. Delegate concrete steps to the
-   `implementer` agent (or, during the Codex trial, to `codex-builder` when I
+   `implementer` agent (or to `codex-builder` when I
    say "use Codex" or the Claude limit is low; fleet README, "Roles and
    models") and long test runs to `test-runner`. Follow the repo's
    own skills (for example driftwood's `ship-it`). Designs are written at step 3b, never mid-build.

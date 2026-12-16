@@ -15,7 +15,7 @@ fleet rules also made threads stop where a decision was reversible.
 ## Decision
 - Repo creation and settings go through the `repo-settings` dispatch workflow
   with a fine-grained admin token kept in an Actions environment only `main`
-  can use. It never makes a repo public; that stays Anthony's step. New repos start
+  can use. It never changes an existing repo's visibility; that stays Anthony's step. New repos start
   with a README on `main`; the guard allows only the first push to an empty
   remote.
 - Cloudflare steps go through the API with a scoped user token stored as a
@@ -34,6 +34,6 @@ fleet rules also made threads stop where a decision was reversible.
   from him beyond the merge.
 - Two tokens to renew yearly. A leaked admin token could change any repo's
   settings, which is why it sits in a `main`-only environment and the
-  workflow refuses deletes, transfers and making repos public.
+  workflow refuses deletes, transfers and visibility changes.
 - Fewer design stops means a wrong call is found at PR review, not before the
   build. Reversible by design; the PR lists every call made.

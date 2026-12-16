@@ -36,7 +36,7 @@ The main session plans; cheaper subagents implement — but only for real featur
   rather than writing it here. Independent steps can run in parallel. The default
   model is `opusplan` (Opus in plan mode, Sonnet otherwise; `/model` overrides),
   and the implementer runs in its own git worktree: review its diff, then merge its branch.
-- **Codex trial:** when the Claude limit is low or I say "use Codex", build steps
+- **Codex (optional):** when the Claude limit is low or I say "use Codex", build steps
   can go to `codex-builder` instead (sandboxed, own worktree, you review the diff).
 - **Searches** go to `Explore` (Haiku), **long test/lint runs** to `test-runner`.
 - **Keep here:** design decisions, debugging an unknown cause, reviewing what the

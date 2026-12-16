@@ -47,8 +47,8 @@ BASE = {"OWNER": "brignano", "GH_TOKEN": "t"}
 # Input checks
 check("bad name", refused({"REPO": "brignano/x"}))
 check("dot name", refused({"REPO": ".."}))
-check("bad visibility", refused({"REPO": "x", "VISIBILITY": "internal"}))
-check("public always refused", refused({"REPO": "anything", "VISIBILITY": "public"}))
+check("public refused", refused({"REPO": "x", "VISIBILITY": "public"}))
+check("private refused", refused({"REPO": "x", "VISIBILITY": "private"}))
 check("bad topic", refused({"REPO": "x", "TOPICS": "Has Space"}))
 check("ok input", not refused({"REPO": "standby", "TOPICS": "terraform, failover"}))
 
@@ -58,7 +58,7 @@ inp = rs.read_inputs({"REPO": "x", "DESCRIPTION": "same"})
 check("no-op plan", rs.plan(cur, inp) == {})
 inp = rs.read_inputs({"REPO": "x", "HOMEPAGE": "https://x.brignano.io"})
 check("homepage only", rs.plan(cur, inp) == {"homepage": "https://x.brignano.io"})
-check("make private", rs.plan({**cur, "private": False}, rs.read_inputs({"REPO": "x", "VISIBILITY": "private"})) == {"private": True})
+check("visibility never patched", "private" not in rs.plan({**cur, "private": False}, rs.read_inputs({"REPO": "x"})))
 check("squash turned off", rs.plan({"allow_squash_merge": True}, rs.read_inputs({"REPO": "x"}))["allow_squash_merge"] is False)
 try:
     rs.plan(cur, rs.read_inputs({"REPO": "x", "HOMEPAGE": "http://x"}))

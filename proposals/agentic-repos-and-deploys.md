@@ -30,11 +30,12 @@ a thread to go from idea to a deployed app with him only checking the result.
 
 1. **Repo settings → a dispatch workflow.** `repo-settings` in ai-tools
    creates a repo (private, README on `main`) and sets description, website,
-   topics, private visibility and the fleet merge settings, using a
+   topics and the fleet merge settings, using a
    fine-grained token `REPO_ADMIN_TOKEN`. The token lives in an Actions
    environment, `repo-admin`, that only `main` can deploy to, so a workflow on
    a PR branch can't read it, and it never enters a session. The workflow
-   never deletes, archives, renames, transfers or makes a repo public, and
+   never deletes, archives, renames, transfers or changes an existing repo's
+   visibility (one-way on GitHub), and
    writes before/after to the job summary. ai-tools is public, so its runs
    are free.
 2. **First commit → nothing to push.** Repos are created with `auto_init`, so

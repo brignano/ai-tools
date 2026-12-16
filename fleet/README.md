@@ -581,7 +581,7 @@ AGENTS.md "Planning & delegation".
 |---|---|---|---|
 | Planner | Opus | When I ask, in the Build project | [`roles/planner.md`](roles/planner.md) |
 | Builder | Sonnet; Haiku for searches and test runs | When I ask, in the Build project | [`roles/builder.md`](roles/builder.md) |
-| Builder (optional) | Codex via the [`codex-builder`](../agents/codex-builder.md) agent, Sonnet wrapper | Only when I say "use Codex" or the Claude weekly limit is low (trial, see below) | same prompt; the Claude session stays builder of record |
+| Builder (optional) | Codex via the [`codex-builder`](../agents/codex-builder.md) agent, Sonnet wrapper | Only when I say "use Codex" or the Claude weekly limit is low (see below) | same prompt; the Claude session stays builder of record |
 | Reviewer | Opus, fresh context | **Automatically**, started by the builder once CI is green | [`roles/reviewer.md`](roles/reviewer.md), as the [`reviewer`](../agents/reviewer.md) subagent |
 
 **Threads decide reversible calls.** A thread that hits a fork the spec
@@ -1040,15 +1040,16 @@ gh api -X POST repos/brignano/ai-tools/actions/workflows/repo-settings.yml/dispa
 - It creates repos private with a README on `main`, applies the fleet merge
   settings (merge commits only, delete branches on merge) on every run, and
   writes what it changed to the job summary. It never deletes, archives,
-  renames, transfers or makes a repo public. `REPO_ADMIN_TOKEN` lives in the
+  renames, transfers or changes an existing repo's visibility
+  (one-way on GitHub). `REPO_ADMIN_TOKEN` lives in the
   `repo-admin` environment, which only `main` can deploy to.
 - **Every repo has a description and a website.** The description is one
   plain sentence saying what it does for someone, no stack list. The website
   is its live site if it has one, otherwise the page that best shows it (its
   preview, its Artifact, or `https://brignano.io/projects`), private repos
   included. Update both when they change.
-- **Making a repo public is my step.** The thread asks with one card and
-  gives me the repo's settings link; I flip it.
+- **Changing a repo's visibility is my step.** The thread asks with one card
+  and gives me the repo's settings link; I flip it.
 - Without the token the job fails and says so. Fallback: Remote Control on
   CT 100 running `gh` there.
 

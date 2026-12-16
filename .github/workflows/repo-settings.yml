@@ -1,7 +1,8 @@
 name: repo-settings
 
-# Creates a repo and applies its settings (description, website, topics,
-# visibility, fleet merge settings). Cloud threads can't write repo settings
+# Creates a repo (private) and applies its settings (description, website,
+# topics, fleet merge settings). It never changes an existing repo's
+# visibility: that is one-way on GitHub and stays Anthony's own step. Cloud threads can't write repo settings
 # through their GitHub proxy, but they can dispatch this workflow:
 #
 #   gh api -X POST repos/brignano/ai-tools/actions/workflows/repo-settings.yml/dispatches \
@@ -33,10 +34,6 @@ on:
         description: Comma-separated topics (blank = leave as is)
         type: string
         default: ""
-      private:
-        description: Make it private (making a repo public is Anthony's own step)
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -63,5 +60,4 @@ jobs:
           DESCRIPTION: ${{ inputs.description }}
           HOMEPAGE: ${{ inputs.homepage }}
           TOPICS: ${{ inputs.topics }}
-          VISIBILITY: ${{ inputs.private && 'private' || 'unchanged' }}
         run: python3 fleet/repo_settings.py
