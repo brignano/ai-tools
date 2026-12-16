@@ -10,7 +10,8 @@ breakeven, card). Personal planning stays in the separate **Life** project.
 
 ## Where things live
 
-- **Ideas** start in `brignano/ideas` (`inbox/` → `proposals/` → `building/`).
+- **Ideas** start in `brignano/ideas` (`inbox/` → `proposals/` → `building/`),
+  owned by the Build project since 2026-12-16 (its `HANDOFF-TO-BUILD.md`).
   A brief reaching `building/` is the signal to break it into issues.
 - **Work items** are GitHub Issues in the repo that owns the code.
 - **The board** is the Work page (`work.home.brignano.io`, homelab#386). It reads
@@ -640,8 +641,11 @@ Nothing runs on a schedule. The reviewer is the exception to "when I ask":
 no PR waits for me to request a review (see "Review and merge"). I start a role from the Build project, naming the repo
 ("build the next ready issue in driftwood", "review the open PR", "plan driftwood") and say
 which role; the thread doing the work reads its prompt from `roles/`. New ideas
-are planned in the Life project; an idea that starts being built gets a repo,
-which joins the Build project.
+are planned in the Build project too: an idea for an existing repo becomes an
+issue there, and one with no repo yet becomes an ai-tools issue labeled `idea`
+until it earns its own repo, which then joins the Build project. Build also owns
+the `brignano/ideas` funnel (briefs, scoring, `ledger.json`); nothing moves to
+`building/` without my yes.
 
 The builder takes the Ready item with the highest `priority:` label, then the
 smallest, then the oldest. When I just say "build the next ready issue", one
@@ -713,7 +717,9 @@ order wherever they live, so an issue in the right repo is the message.
   start a thread for #12 now.
 - **Never for personal topics.** Nothing from `life` or `people` goes into an
   issue, and no project files issues in `life`, `people` or `ideas`. A new
-  product idea goes to me in the Life project, not into an issue.
+  product idea is talked through with me in the Build project first; once I
+  want it kept, it becomes an issue in its repo, or an ai-tools `idea` issue
+  if it has no repo yet.
 
 ## Releases are planned, not per change
 
