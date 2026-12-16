@@ -1182,6 +1182,11 @@ don't match skip without using runner minutes).
   exception is the first push to a brand-new repo with no branches.)
 - Never make a site public, or delete or transfer a repo, without my yes in
   the thread. Making a repo public is my own step.
+- Never upload a Worker version, or change routes, custom domains or Access
+  on an existing Worker, outside a merge. The only direct upload allowed is a
+  placeholder for a Worker that doesn't exist yet; deploys go through Workers
+  Builds on merge. Removing or loosening an existing Access app counts as
+  making a site public.
 - Never merge a PR unless I asked for that PR to be merged or "Who merges" allows it, and never release, tag or publish without my explicit "publish X" for that version. Drafting the notes PR is fine (see the `releases` skill).
 - Never add a repo to `merge.yml`, and never skip, disable or weaken a check or test to get a PR through the gates.
 - Never bump a version outside a release I agreed to cut (see "Releases are planned").

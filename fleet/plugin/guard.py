@@ -47,7 +47,8 @@ def remote_is_empty(cwd, remote):
     a brand-new repo with nothing to open a PR against. Any error is False."""
     try:
         out = subprocess.run(["git", "-C", cwd or ".", "ls-remote", "--heads", remote],
-                             capture_output=True, text=True, timeout=15)
+                             capture_output=True, text=True, timeout=15,
+                             env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
         return out.returncode == 0 and not out.stdout.strip()
     except Exception:
         return False

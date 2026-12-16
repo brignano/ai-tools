@@ -33,7 +33,11 @@ set Worker secrets by name, KV/R2/D1, custom domains, DNS, and Access
 applications and policies. Before any of it, check the token works
 (`GET /client/v4/user/tokens/verify`); if it doesn't, say in one line which
 step is waiting and do the rest. Two things still need Anthony's yes: a
-public hostname (a Bypass app) and secret *values*, which he enters.
+public hostname (a Bypass app, or removing or loosening an existing Access
+app) and secret *values*, which he enters. Never upload a Worker version, or
+change routes, custom domains or Access on an existing Worker, outside a
+merge: the only direct upload is a placeholder for a Worker that doesn't
+exist yet, and deploys go through Workers Builds on merge.
 
 ## Rules that are load-bearing
 - **Protect the *Worker*, not the hostname.** Since 2026-08-14 Access attaches

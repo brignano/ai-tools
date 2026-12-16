@@ -79,7 +79,9 @@ own AGENTS.md/CLAUDE.md win where they are stricter.
   description and its website link. Making a repo public is my step; making a
   site public, or
   deleting or transferring a repo, needs my yes first (fleet README, "Repos,
-  settings and deploys").
+  settings and deploys"). Never upload a Worker version or change an existing
+  Worker's routes, domains or Access outside a merge; deploys go through
+  Workers Builds.
 
 ## Always
 - **Remember what Anthony teaches.** When he states a durable fact or corrects
