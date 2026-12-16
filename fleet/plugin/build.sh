@@ -12,6 +12,7 @@ python3 -c 'import json,sys; [json.load(open(f)) for f in sys.argv[1:]]' \
   .claude-plugin/plugin.json hooks/hooks.json
 python3 fleet/plugin/test_guard.py
 python3 fleet/memory/test_gate.py
+python3 fleet/test_repo_settings.py
 
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT

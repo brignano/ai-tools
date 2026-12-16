@@ -4,6 +4,8 @@ fleet/README.md ("Hard rules for every agent") so they hold without anyone
 having to remember them.
 
 - Never push to the default branch (main or master), including force pushes.
+  One exception: the first push to a brand-new repo whose remote has no
+  branches yet (nothing to open a PR against).
 - Never write secrets files (.env, .env.local, ...; .env.example and other
   templates are fine).
 
@@ -38,6 +40,17 @@ def current_branch(cwd):
         return out.stdout.strip()
     except Exception:
         return ""
+
+
+def remote_is_empty(cwd, remote):
+    """True only when `git ls-remote --heads` succeeds and lists no branches:
+    a brand-new repo with nothing to open a PR against. Any error is False."""
+    try:
+        out = subprocess.run(["git", "-C", cwd or ".", "ls-remote", "--heads", remote],
+                             capture_output=True, text=True, timeout=15)
+        return out.returncode == 0 and not out.stdout.strip()
+    except Exception:
+        return False
 
 
 GLOBAL_WITH_ARG = {"-C", "-c", "--git-dir", "--work-tree", "--namespace"}
@@ -82,7 +95,9 @@ def check_push(command, cwd):
             gdir = os.path.join(cdir, os.path.expanduser(words[k + 1]))
         args = [w for w in words[sub + 1:] if not w.startswith("-")]
         refspecs = args[1:]  # args[0] is the remote
+        remote = args[0] if args else "origin"
         branch = current_branch(gdir)
+        targets = []
         for ref in refspecs:
             dst = ref.lstrip("+").split(":")[-1]
             if dst.startswith("refs/heads/"):
@@ -90,9 +105,11 @@ def check_push(command, cwd):
             if dst in ("HEAD", "@"):
                 dst = branch
             if dst in DEFAULT:
-                block(f"`{part.strip()}` pushes to {dst}. Push a branch and open a PR.")
+                targets.append(dst)
         if not refspecs and branch in DEFAULT:
-            block(f"`{part.strip()}` would push {branch}. Push a branch and open a PR.")
+            targets.append(branch)
+        if targets and not remote_is_empty(gdir, remote):
+            block(f"`{part.strip()}` pushes to {targets[0]}. Push a branch and open a PR.")
 
 
 def main():

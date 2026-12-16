@@ -1,0 +1,67 @@
+name: repo-settings
+
+# Creates a repo and applies its settings (description, website, topics,
+# visibility, fleet merge settings). Cloud threads can't write repo settings
+# through their GitHub proxy, but they can dispatch this workflow:
+#
+#   gh api -X POST repos/brignano/ai-tools/actions/workflows/repo-settings.yml/dispatches \
+#     -f ref=main -f 'inputs[repo]=standby' -f 'inputs[create]=false' \
+#     -f 'inputs[description]=...' -f 'inputs[homepage]=https://standby.brignano.io'
+#
+# The job summary records every field it changed (before → after).
+# Rules for using it: fleet/README.md, "Repos, settings and deploys".
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: Repo name under brignano, without the owner
+        required: true
+        type: string
+      create:
+        description: Create it if it doesn't exist (private, README on main)
+        type: boolean
+        default: false
+      description:
+        description: One plain sentence (blank = leave as is)
+        type: string
+        default: ""
+      homepage:
+        description: https URL of its site or page (blank = leave as is)
+        type: string
+        default: ""
+      topics:
+        description: Comma-separated topics (blank = leave as is)
+        type: string
+        default: ""
+      private:
+        description: Make it private (making a repo public is Anthony's own step)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repo-settings-${{ inputs.repo }}
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    # REPO_ADMIN_TOKEN lives in this environment, which only main can deploy
+    # to, so a workflow on a PR branch can never read it.
+    environment: repo-admin
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply
+        env:
+          GH_TOKEN: ${{ secrets.REPO_ADMIN_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ inputs.repo }}
+          CREATE: ${{ inputs.create }}
+          DESCRIPTION: ${{ inputs.description }}
+          HOMEPAGE: ${{ inputs.homepage }}
+          TOPICS: ${{ inputs.topics }}
+          VISIBILITY: ${{ inputs.private && 'private' || 'unchanged' }}
+        run: python3 fleet/repo_settings.py

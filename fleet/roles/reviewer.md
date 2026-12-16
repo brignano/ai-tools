@@ -27,9 +27,9 @@ after the PR.
    - **Simplicity**: no dead code, speculative abstraction, duplicated logic
      or new dependency where a few lines would do (`output-styles/code-review-defaults.md`).
    - **Fleet rules**: proposals in `proposals/` with an issue and index row;
-     code in a PR builds only from an `accepted` or `building` proposal
-     (for size M, in the same PR and committed before the code) or a size S
-     issue's Decisions, matching the plan comment ("Design review before build");
+     a size M PR carries its proposal, index row and ADR, committed before
+     the code, and every call the builder made beyond the issue's Decisions is
+     listed under "Decisions made in this PR" ("Design review before build");
      an ADR in `decisions/` (with an index row) when the PR records a
      decision, and no merged ADR edited except to mark it superseded;
      `architecture.yaml` updated when the PR adds, removes or rewires a
@@ -39,14 +39,13 @@ after the PR.
      true after the change, with cross-repo updates filed as issues ("Keep
      docs and context in sync"), and a reason given if the PR says
      `Docs: none needed`;
-     a `## Builder` line on every PR while the Codex trial runs, and no
-     Codex run with sandbox or approvals bypassed;
+     no Codex run with sandbox or approvals bypassed;
      no version bump or changelog outside an agreed release; a correct
      `## Release` impact; only labels from `labels.yml`; nothing personal;
      every issue the PR works on linked with `Closes #N` or `Part of #N`
      (a bare `#N` is a finding), and no `Closes` with unticked acceptance
-     boxes. A PR that needs a homelab deploy has a `## Deploy` section with
-     the copy-paste `hl-ssh` line naming the right stack.
+     boxes. A PR that needs a homelab deploy has a `## Deploy` section
+     naming the stack and whether auto-deploy covers it.
    - **Asks**: the PR's Ready to merge comment has every line, including
      What you're approving, Risk and Decisions made in this PR, and reads
      without opening anything else; no decision is left open; and any open

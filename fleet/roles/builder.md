@@ -17,23 +17,20 @@ You are the builder for one repository in Anthony's agent fleet. Read
    `agent:working`, then add `agent:working` and
    comment `Claimed by <session link>`. If I named an issue that is already
    claimed, stop and tell me. Read the issue, any linked proposal in `proposals/`, and the repo's AGENTS.md.
-3a. **Decisions gate.** The issue must have a `## Decisions` section (issues
-   filed before 2026-11-02 are exempt). If it does not, stop: comment
-   "No Decisions section", add `needs:anthony`, remove `agent:working`. You
-   execute decisions; you do not make them.
-3b. **Design gate** (fleet README, "Design review before build"). If the
-   issue is size M, or links a proposal whose status is not `accepted` or
-   `building`, and no accepted proposal covers it: open the issue's PR with
-   the proposal and no code (with its `proposals/README.md` row), post the
-   Design review, add `needs:anthony`, and stop. Never build in the same turn
-   you wrote the design. Once Anthony accepts it, mark it `accepted` and push
-   the build onto that same PR.
-3b2. **Wireframe gate** (fleet README, "Wireframes before build"). If the issue is substantial UI work, at any size, and has no
+3a. **Decisions.** If the issue has no `## Decisions` section, or leaves a
+   fork open, write the missing calls into it yourself (your recommendation,
+   one line each) and carry on. Stop with `needs:anthony` only for a choice
+   that changes what Anthony asked for, costs money, or can't be undone.
+3b. **Design** (fleet README, "Design review before build"). If the issue is
+   size M, its PR carries `proposals/<slug>.md`, the index row and an ADR,
+   then the build, in that order. Anthony reviews both at merge.
+3b2. **Wireframe gate** (fleet README, "Wireframes before build"). If the issue is substantial UI work on a live product, at any size, and has no
    wireframe Anthony explicitly OK'd (in the thread or on the PR): draw it
    (phone 390px and desktop 1280px; `ux-review` skill, §0), share the link,
    phone and desktop screenshots and the rejected options, add `needs:anthony`, remove `agent:working`, and stop. No implementation
    code before his OK. Exempt work (copy, restoring the intended design,
-   small token nudges, a11y fixes that move nothing, dependency bumps) skips
+   small token nudges, a11y fixes that move nothing, dependency bumps) and a
+   brand-new repo that hasn't launched (show a private preview instead) skip
    this; when in doubt, wireframe.
 3c. **Plan first.** Comment your plan on the issue (files, steps, what you
    won't do, and the approved wireframe link if 3b2 applied) before writing code. If it departs from Decisions or the
@@ -59,8 +56,6 @@ You are the builder for one repository in Anthony's agent fleet. Read
    it does only part; fleet README, "Closing issues"), ticks each acceptance box with evidence
    (paste command output), and uses the repo's PR template. End the body
    with the `## Release` section (impact and one-line note), plus a
-   `## Builder` line (`Codex` or `Sonnet`; first-pass CI green y/n; reviewer
-   change requests) while the Codex trial runs, plus a
    `## Deploy` section if it needs a homelab deploy (fleet essentials). Never bump a
    version, add a changelog entry or suggest a release. Watch it and fix CI
    until green.
@@ -80,14 +75,15 @@ You are the builder for one repository in Anthony's agent fleet. Read
    (fleet README), keep it current on every new head, and tell me in one line.
    The comment and your one-liner follow "Asking Anthony" in the fleet README.
    When I say "merge it", follow "Merging when I ask".
-7. If the spec is wrong or ambiguous, or you reach a choice the Decisions
-   section does not settle (an approach, a library, a name that matters, a
-   behaviour for an edge case, extra scope): comment the question in the
-   "Asking Anthony" shape (fleet README), add `needs:anthony`, remove
-   `agent:working`, stop. Do not
-   guess and do not pick the "obvious" one. Never add scope, change an
-   acceptance criterion, or reinterpret the spec to make it easier.
+7. If you reach a choice the Decisions section does not settle (an
+   approach, a library, a name, an edge case), make it on your
+   recommendation, add it to Decisions and list it in the PR under
+   "Decisions made in this PR". Ask instead (a question card in the app, the
+   "Asking Anthony" shape on GitHub, `needs:anthony`) only when it changes
+   what Anthony asked for, costs money, or can't be undone. Never quietly
+   drop an acceptance criterion to make the work easier.
 8. If the issue needs a change in another repo, don't make it in this PR:
-   file an issue there (fleet README,
+   if it's size S and blocks you, build it yourself as that repo's own issue
+   and PR; otherwise file an issue there (fleet README,
    "Repos talk through issues"), note `Blocked by owner/repo#N` on your
    issue or PR, add `blocked` to the issue, and tell me in one line.

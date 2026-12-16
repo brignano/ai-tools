@@ -13,7 +13,7 @@ ends up public.
 ```mermaid
 flowchart TD
   A["Static site<br/>(Next/Astro export)"] --> B["Cloudflare Workers static assets<br/>wrangler.jsonc → assets.directory"]
-  B --> C["GitHub Actions: npx wrangler deploy on push to main"]
+  B --> C["Workers Builds: deploys main, previews per branch<br/>(brignano/sites uses GitHub Actions)"]
   C --> D["Custom domain on the brignano.io zone<br/>(auto-created, proxied/orange)"]
   D --> E{"Who should reach it?"}
   E -->|Anyone| F["Leave it. No Access app."]
@@ -23,6 +23,17 @@ flowchart TD
 **Default to private.** `life`, `trips`, `hoststats` and anything holding
 personal data are Access-gated. Public is the deliberate exception, not the
 fallback — if you cannot tell which one applies, ask.
+
+## Who does the Cloudflare steps
+Threads do, through the Cloudflare API, once the `claude-threads` token is a
+network secret for `api.cloudflare.com` in the Build cloud environment (fleet
+README, "Repos, settings and deploys"): create the Worker (a placeholder
+upload, so Workers Builds has a script to connect), connect Workers Builds,
+set Worker secrets by name, KV/R2/D1, custom domains, DNS, and Access
+applications and policies. Before any of it, check the token works
+(`GET /client/v4/user/tokens/verify`); if it doesn't, say in one line which
+step is waiting and do the rest. Two things still need Anthony's yes: a
+public hostname (a Bypass app) and secret *values*, which he enters.
 
 ## Rules that are load-bearing
 - **Protect the *Worker*, not the hostname.** Since 2026-08-14 Access attaches
