@@ -1067,6 +1067,36 @@ the variable and where it goes.
 they're done, a thread says which one it is waiting on in one line and does
 everything else.
 
+## Public site launch checklist
+
+**No site goes public without all of this.** A link that previews as a blank
+box, or a tab with no icon, makes the product look thrown together, and it is
+the first thing a stranger sees. This is a hard rule, any size, any repo.
+
+1. **A mark.** The product's own `icon.svg`, drawn from design tokens (the
+   `design-system` skill). Never a placeholder square or the browser default.
+2. **Icons.** SVG favicon, a 32px PNG fallback, a 180x180 square
+   `apple-touch-icon.png` (iOS rounds it), and `manifest.webmanifest` with
+   192 and 512 icons. The 404 page carries the icons too, plus `noindex`.
+3. **Share preview.** A 1200x630 share image with the product's headline and
+   mark, plus `og:title`, `og:description`, `og:url`, `og:image` (absolute
+   https URL), `og:image:alt` and `twitter:card` = `summary_large_image`.
+4. **Search basics.** A `<title>` and meta description that match the
+   headline, an absolute canonical URL, `robots.txt`, `sitemap.xml`, and
+   JSON-LD where a schema.org type fits.
+5. **Proof.** The PR shows the share image, the header with the mark at
+   390px, and the app icon. Render images from source (an SVG and an HTML
+   card) with a script, and commit both: brignano/standby
+   `scripts/make-icons.mjs` is the worked example. SVG comments must not
+   contain `--`, which makes the file invalid and the icon silently blank.
+
+**Enforced.** A public site's `ui-check` job sets `public: true`, which runs
+[`fleet/ui-check/launch.mjs`](ui-check/launch.mjs) and fails the PR on
+anything missing. Without CI, run it by hand against the served build:
+`node fleet/ui-check/launch.mjs http://localhost:4173 /`. The reviewer
+rejects a PR that makes a site public without a passing launch check, and a
+thread never asks me to make a site public before it passes.
+
 ## Leads
 
 Any project that takes in leads (contact, signup, pilot or preview-request

@@ -36,6 +36,11 @@ desktop (1280px) widths in light and dark, runs axe-core (WCAG 2.2 AA), and
 uploads screenshots as an artifact. It **fails on any serious or critical
 violation** and on console errors.
 
+A **public** site also passes `public: true`, which runs the launch check
+(`fleet/ui-check/launch.mjs`: icons, manifest, share image and tags,
+canonical, robots, sitemap). See "Public site launch checklist" in the
+fleet README.
+
 ```yaml
 # .github/workflows/ui-check.yml in the repo
 name: ui-check
