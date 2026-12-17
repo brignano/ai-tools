@@ -39,6 +39,13 @@ change routes, custom domains or Access on an existing Worker, outside a
 merge: the only direct upload is a placeholder for a Worker that doesn't
 exist yet, and deploys go through Workers Builds on merge.
 
+## Before anything goes public
+
+Run the "Public site launch checklist" in `fleet/README.md` first: mark,
+icons, manifest, share image and tags, canonical, robots, sitemap. A public
+site's `ui-check` sets `public: true` so CI enforces it. Never ask Anthony to
+open a hostname to everyone while the launch check fails.
+
 ## Rules that are load-bearing
 - **Protect the *Worker*, not the hostname.** Since 2026-08-14 Access attaches
   to the Worker itself and covers its routes, custom domains, `workers.dev`

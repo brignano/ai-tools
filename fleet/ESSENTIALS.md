@@ -55,6 +55,10 @@ own AGENTS.md/CLAUDE.md win where they are stricter.
   1280px, shared with me, `needs:anthony`, no code until my explicit OK. A
   brand-new repo before launch shows a private preview instead (fleet README,
   "Wireframes before build").
+- **No public site without the launch checklist:** its own mark, favicon,
+  iPhone icon, manifest, a 1200x630 share image with og/twitter tags, title,
+  description, canonical, robots and sitemap. `ui-check` with `public: true`
+  enforces it (fleet README, "Public site launch checklist").
 - **UI changes ship with before/after screenshots** (`ux-review` skill): shoot
   "before" when you start, "after" when done, look at them yourself, then put
   them in the thread reply and the PR body, phone first. Demo data only.

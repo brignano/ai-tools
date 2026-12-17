@@ -8,6 +8,9 @@ name: ui-check
 # Builds and serves the site, then runs fleet/ui-check/check.mjs: axe-core
 # (WCAG 2.2 AA) at mobile and desktop, light and dark. Fails on serious or
 # critical violations and console errors; screenshots are uploaded.
+# A public site also sets `public: true`, which runs fleet/ui-check/launch.mjs
+# on the first page: icons, manifest, share preview, canonical, robots and
+# sitemap ("Public site launch checklist" in fleet/README.md).
 on:
   workflow_call:
     inputs:
@@ -34,6 +37,12 @@ on:
         description: Newline-separated paths to check.
         type: string
         default: /
+      public:
+        description: >-
+          True for a site anyone can reach. Fails the job if the first page in
+          `pages` misses anything on the fleet launch checklist.
+        type: boolean
+        default: false
       runs-on:
         description: >-
           JSON for the runner. Private repos pass '["self-hosted","homelab"]'
@@ -90,6 +99,13 @@ jobs:
         run: |
           mapfile -t paths < <(printf '%s\n' "$PAGES" | sed '/^[[:space:]]*$/d')
           node check.mjs "$URL" "${paths[@]}"
+      - name: Launch checklist
+        if: inputs.public
+        working-directory: ${{ github.workspace }}/.fleet-ai-tools/fleet/ui-check
+        env:
+          URL: ${{ inputs.url }}
+          PAGES: ${{ inputs.pages }}
+        run: node launch.mjs "$URL" "$(printf '%s\n' "$PAGES" | sed '/^[[:space:]]*$/d' | head -n1)"
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

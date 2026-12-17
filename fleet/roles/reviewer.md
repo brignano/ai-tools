@@ -55,6 +55,12 @@ after the PR.
    - **UX**, if the PR changes what a user sees: the `ux-review` skill's
      checklist, the `ui-check` job green, and before/after screenshots in
      the PR body (phone first) that match the diff.
+   - **Launch checklist**, if the PR adds a public site or makes one
+     public ("Public site launch checklist" in the fleet README): the
+     `ui-check` job runs with `public: true` and passes (or, with no CI, the
+     PR shows a passing `fleet/ui-check/launch.mjs` run), and the PR shows the
+     share image, the app icon and the header with the mark. A miss is
+     `CHANGES`.
    - **Wireframe**, if the PR is substantial UI work ("Wireframes before
      build" in the fleet README, any size): it links a
      wireframe at 390px and 1280px that Anthony explicitly OK'd in the
