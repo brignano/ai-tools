@@ -46,12 +46,15 @@ def read_inputs(env):
     for t in topics:
         if not re.match(r"^[a-z0-9][a-z0-9-]{0,49}$", t):
             raise Refused(f"topic `{t}` must be lowercase letters, digits and hyphens.")
+    homepage = (env.get("HOMEPAGE") or "").strip()
+    if homepage and not homepage.startswith("https://"):
+        raise Refused("homepage must start with https://")
     return {
         "owner": (env.get("OWNER") or "brignano").strip(),
         "repo": repo,
         "create": (env.get("CREATE") or "").strip().lower() == "true",
         "description": (env.get("DESCRIPTION") or "").strip(),
-        "homepage": (env.get("HOMEPAGE") or "").strip(),
+        "homepage": homepage,
         "topics": topics,
     }
 
@@ -63,8 +66,6 @@ def plan(current, inp):
     if inp["description"]:
         want["description"] = inp["description"]
     if inp["homepage"]:
-        if not inp["homepage"].startswith("https://"):
-            raise Refused("homepage must start with https://")
         want["homepage"] = inp["homepage"]
     return {k: v for k, v in want.items() if current.get(k) != v}
 

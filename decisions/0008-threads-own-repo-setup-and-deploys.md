@@ -3,7 +3,7 @@
 Status: accepted
 Date: 2026-12-16
 From: [proposal](../proposals/agentic-repos-and-deploys.md), #138
-Amends: [0003](0003-design-review-before-build.md), [0005](0005-wireframes-before-substantial-ui.md), [0007](0007-one-build-project.md)
+Amends: [0003](0003-design-review-before-build.md), [0004](0004-codex-builder-trial.md), [0005](0005-wireframes-before-substantial-ui.md), [0007](0007-one-build-project.md)
 
 ## Context
 Standing up brignano/standby needed Anthony at a computer for repo creation,
@@ -26,6 +26,8 @@ fleet rules also made threads stop where a decision was reversible.
 - Size M proposal and build go up together (amends 0003 and 0007). A new repo
   that hasn't launched may show a private preview instead of a separate
   wireframe (amends 0005).
+- The Codex trial ended 2026-12-03; Codex stays optional with no
+  `## Builder` line (amends 0004).
 - Kept: merge only on "merge it" or merge.yml; nothing moves to ideas
   `building/` without his yes; releases only on "publish X".
 

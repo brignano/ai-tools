@@ -60,11 +60,13 @@ inp = rs.read_inputs({"REPO": "x", "HOMEPAGE": "https://x.brignano.io"})
 check("homepage only", rs.plan(cur, inp) == {"homepage": "https://x.brignano.io"})
 check("visibility never patched", "private" not in rs.plan({**cur, "private": False}, rs.read_inputs({"REPO": "x"})))
 check("squash turned off", rs.plan({"allow_squash_merge": True}, rs.read_inputs({"REPO": "x"}))["allow_squash_merge"] is False)
+check("http homepage refused", refused({"REPO": "x", "HOMEPAGE": "http://x"}))
+api = FakeAPI()
 try:
-    rs.plan(cur, rs.read_inputs({"REPO": "x", "HOMEPAGE": "http://x"}))
-    check("http homepage refused", False)
+    rs.run({**BASE, "REPO": "new", "CREATE": "true", "HOMEPAGE": "http://x"}, api=api)
+    check("http homepage run refused", False)
 except rs.Refused:
-    pass
+    check("http homepage makes no repo", not api.calls)
 
 # run(): missing repo without create is refused
 try:
