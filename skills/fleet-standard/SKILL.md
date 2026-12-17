@@ -19,6 +19,6 @@ Ready by default · Status, priority and blocked ·
 "What's next" · Claiming an issue · Closing issues · Roles and models · The Build
 project orchestrates, threads do one thing · Repos talk through issues · Releases are
 planned · Asking Anthony · Review and merge (Preview links, Who merges, Ready to merge, Merging
-when I ask) · Leads · Hard rules for every agent.
+when I ask) · Repos, settings and deploys · Leads · Hard rules for every agent.
 
 Role prompts live beside it in `fleet/roles/` (planner, builder, reviewer).

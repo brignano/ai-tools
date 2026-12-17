@@ -28,7 +28,22 @@ def edit(path, tool="Edit"):
     return json.dumps({"tool_name": tool, "tool_input": {"file_path": path}})
 
 
+def with_remote(populated):
+    """A main-branch repo whose origin is a local bare repo, empty or not."""
+    d = repo("main")
+    bare = tempfile.mkdtemp()
+    subprocess.run(["git", "init", "-q", "--bare", bare], check=True)
+    subprocess.run(["git", "-C", d, "remote", "add", "origin", bare], check=True)
+    if populated:
+        env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+               "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+        subprocess.run(["git", "-C", d, "commit", "-q", "--allow-empty", "-m", "x"], check=True, env=env)
+        subprocess.run(["git", "-C", d, "push", "-q", "origin", "main"], check=True, capture_output=True)
+    return d
+
+
 main, feat = repo("main"), repo("feat")
+empty_remote, used_remote = with_remote(False), with_remote(True)
 CASES = [
     # (payload, expected exit code)
     (bash("git push origin main", feat), 2),
@@ -40,6 +55,11 @@ CASES = [
     (bash("git push origin 2>&1", main), 2),
     (bash("git push 2>&1 | tail -2", main), 2),
     (bash("git push -u origin feat > /tmp/log 2>&1", feat), 0),
+    # First push to a brand-new repo with no branches yet is allowed
+    (bash("git push -u origin main", empty_remote), 0),
+    (bash("git push", empty_remote), 0),
+    (bash("git push -u origin main", used_remote), 2),
+    (bash("git push --force origin HEAD:main", used_remote), 2),
     (bash(f"cd {main} && git push", feat), 2),
     (bash("git push -u origin feat", feat), 0),
     (bash("git push", feat), 0),

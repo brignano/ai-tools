@@ -14,12 +14,12 @@ own AGENTS.md/CLAUDE.md win where they are stricter.
   No label marks "ready".
 - **Order:** highest `priority:` first (p1 > p2 > p3), then smallest `size:`, then oldest.
 - **Issues are specs:** Problem, Acceptance criteria, How to verify, Decisions,
-  Out of scope, Notes. A builder never decides what Decisions leaves open: it
-  comments the question, adds `needs:anthony`, and stops.
-- **Design review before build:** size M work opens its PR with the proposal
-  only (no code), then the agent explains it to me in plain words with options
-  and costs, adds `needs:anthony` and stops. Once I accept it, the build is
-  pushed to the same PR. Builders comment their plan before coding.
+  Out of scope, Notes. A thread fills a gap in Decisions itself and lists the
+  call in the PR; it stops only for a choice that changes my goal, costs
+  money, or can't be undone.
+- **Size M: proposal and build in one PR.** The proposal, its ADR and the
+  build go up together and I review both at merge. Threads comment their plan
+  before coding.
 - **Specs in `proposals/`, decisions in `decisions/` (ADRs), user docs in `docs/`.**
   Repos that deploy several parts keep a driftwood `architecture.yaml`, checked in
   CI; never hand-draw the system diagram. No GitHub Pages.
@@ -45,15 +45,16 @@ own AGENTS.md/CLAUDE.md win where they are stricter.
   sorts new issues (keep, duplicate, close, merge) and changes nothing until I reply.
 
 ## Shipping
-- Never push to the default branch. Every PR links its issue with `Closes #N`
+- Never push to the default branch (except the first push to a brand-new, empty repo). Every PR links its issue with `Closes #N`
   or `Part of #N`, and ends with `## Release` (Impact none/patch/minor/major).
 - **Gates, in order:** self-review (code-review medium + simplify), CI green,
   the `reviewer` subagent posting `Reviewer: APPROVE` with the head SHA, the UX
   gate for anything a user sees, and a preview link at the top of the PR for site repos.
-- **Wireframe substantial UI first** (new page, screen, component, flow, or a
-  layout change; any size): phone 390px + desktop 1280px, shared with me,
-  `needs:anthony`, no code until my explicit OK (fleet README, "Wireframes
-  before build").
+- **Wireframe substantial UI first** on a live product (new page, screen,
+  component, flow, or a layout change; any size): phone 390px + desktop
+  1280px, shared with me, `needs:anthony`, no code until my explicit OK. A
+  brand-new repo before launch shows a private preview instead (fleet README,
+  "Wireframes before build").
 - **UI changes ship with before/after screenshots** (`ux-review` skill): shoot
   "before" when you start, "after" when done, look at them yourself, then put
   them in the thread reply and the PR body, phone first. Demo data only.
@@ -70,11 +71,17 @@ own AGENTS.md/CLAUDE.md win where they are stricter.
   merge also says what he's approving, the risk and the decisions made. Format:
   fleet README, "Asking Anthony".
 - No version bumps or releases without my "publish X".
-- **Homelab deploys:** cloud sessions can't reach CT 100. Any PR that needs a
-  deploy has a `## Deploy` section, and the merge reply repeats it: the exact
-  line in a code block, e.g. `hl-ssh -t "cd /root/homelab && claude '/deploy monitoring'"`
-  (name the stack; drop it to deploy all), plus whether CT 100 deploys it
-  automatically. Never just say "run /deploy".
+- **Homelab deploys:** auto-deploy on CT 100 covers most merges. For the
+  rest, the thread runs `/deploy <stack>` itself through Remote Control on
+  "docker (homelab)". Any PR that needs a deploy has a `## Deploy` section.
+- **New repos, settings and Cloudflare:** threads do them (the `repo-settings`
+  workflow, the Cloudflare API token). Every repo gets a plain one-sentence
+  description and its website link. Making a repo public is my step; making a
+  site public, or
+  deleting or transferring a repo, needs my yes first (fleet README, "Repos,
+  settings and deploys"). Never upload a Worker version or change an existing
+  Worker's routes, domains or Access outside a merge; deploys go through
+  Workers Builds.
 
 ## Always
 - **Remember what Anthony teaches.** When he states a durable fact or corrects

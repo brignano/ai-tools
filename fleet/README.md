@@ -43,7 +43,9 @@ every project.
 - **Guards:** a PreToolUse hook, [`plugin/guard.py`](plugin/guard.py), blocks
   a push to `main`/`master` (force pushes included) and any write to a
   secrets file (`.env`, `.env.local`; templates like `.env.example` are fine),
-  so those two hard rules hold without being remembered.
+  so those two hard rules hold without being remembered. The one push to
+  `main` it lets through is the first push to a brand-new repo whose remote
+  has no branches yet.
 - **Stale check:** the zip carries `fleet/plugin/BUILD`, the content hash of
   its sources at build time. If an uploaded copy is ever running, the start
   hook compares it with main's and, when they differ, has the session tell me
@@ -70,14 +72,17 @@ every project.
   old [`hook/`](hook/) still exists for repos that have it; it steps aside
   when the plugin is installed, so nothing loads twice.
 
-**New repo checklist** (the planner's first run does this):
+**New repo checklist** (the thread that creates the repo does all of it; see
+"Repos, settings and deploys"):
 
-1. Nothing to install: the plugin already reaches it.
-2. Labels arrive on their own: the `fleet-labels` workflow syncs every repo I
-   own on Mondays. Run it by hand to get them sooner.
-3. If it will have a real backlog, add it to [`board.yml`](board.yml).
-4. Add it to the Build project's repositories (I do this in the project's
-   settings). There is no new Claude project per repo.
+1. Create it with the `repo-settings` workflow (`create: true`): private, a
+   README on `main`, fleet merge settings, a clean description and its
+   website link.
+2. Add it to the Build project: call `add_repo` with `save_to_project: true`,
+   which shows me a card to tap. There is no new Claude project per repo.
+3. Labels: dispatch `fleet-labels` with `apply: true` (it also runs Mondays).
+4. If it will have a real backlog, add it to [`board.yml`](board.yml) in a PR.
+5. Nothing to install: the plugin already reaches it.
 
 ## Labels
 
@@ -145,11 +150,17 @@ never seen this repo implement it without choosing between two approaches?
 If not, the missing choice goes in Decisions first.
 
 Size S: the issue body is the spec. Size M: also a short proposal in the
-repo's `proposals/`, linked from the issue, which I approve before anything is
-built; proposal and build share one PR ("Design review before build"). Anything bigger is split before it is
-Ready.
-Substantial UI work of any size also gets a wireframe I approve first
+repo's `proposals/`, linked from the issue; proposal and build go up together
+in one PR and I review both at merge ("Design review before build"). Anything
+bigger is split before it is Ready.
+Substantial UI work on a live product also gets a wireframe I approve first
 ("Wireframes before build").
+
+**A missing Decision is not a stop.** If the spec leaves a reversible choice
+open, the thread makes it on its own recommendation, writes it into the
+issue's Decisions, and lists it under "Decisions made in this PR". It stops
+and asks only for a choice that changes what I asked for, costs money, or
+can't be undone.
 
 ## Proposals
 
@@ -188,9 +199,9 @@ keeps the reasoning and the alternatives; the ADR is the one-screen record of
 what was decided, and the index links the two.
 
 **Definition of ready:** open and not held (see "Ready by default"), which
-includes not claimed. If the spec is too thin to build from, the
-builder doesn't guess: it comments the question, adds `needs:anthony`, and
-stops.
+includes not claimed. If the spec is too thin to build from, the thread fills
+the gap as above; only a goal, money or one-way question gets
+`needs:anthony` and a stop.
 
 **Definition of done:** every acceptance box ticked in the PR body, the repo's
 checks green, the review gates passed (see "Review and merge"), and the PR
@@ -198,47 +209,32 @@ merged, by me or, where the merge rules allow it, by the builder.
 
 ## Design review before build
 
-Building the wrong thing wastes more tokens than any other mistake, so design
-is settled with me before code is written, and the build then does exactly
-what was agreed.
+The design is written down before the code so I can judge the reasoning, but
+waiting on me between the two cost more than the rare wrong build. So the
+thread writes the proposal, builds it, and I review both at once (ADR 0008).
 
-Substantial UI work also needs wireframes I approve first, at every size,
-including size S: see "Wireframes before build".
+Substantial UI work on a live product also needs wireframes I approve first:
+see "Wireframes before build".
 
-1. **The proposal lands first, in the issue's PR.** Any size M issue, or any
-   work whose Decisions can't settle every fork, opens its PR with
-   `proposals/<slug>.md` (`Status: proposed`) and **no code yet**. The same
-   PR later carries the build, so proposal and code ship together.
-2. **Then stop and explain it to me.** The agent adds `needs:anthony` to the
-   issue and the PR and posts a **Design review** in its thread (and
-   as a PR comment), in plain words:
-   - what will be built and what the user will see;
-   - the approach in a few sentences, plus a Mermaid diagram if it has moving
-     parts;
-   - the options it rejected and why, one line each;
-   - what it costs: build size (S/M), running cost, and maintenance;
-   - every open question as a choice with a recommendation, asked as a
-     question card when the app offers one (see "Asking Anthony").
-
-   Then it ends its turn. Nothing else on that issue runs until I answer.
-3. **My answer is the approval.** When I say yes (in the thread or on the
-   PR), the agent pushes `Status: accepted`, the index row and the ADR onto
-   the same PR and removes `needs:anthony` from the issue and the PR. Changes
-   I ask for go into the proposal and get a fresh Design review. A rejection
-   sets `Status: rejected` with an ADR on the same PR, which then merges with
-   no code (my rejection counts as "merge it" for that PR).
-4. **Only then build, in the same PR.** The build is pushed onto that PR
-   after the accepted proposal, and the PR then goes through the normal gates
-   and "Who merges" like any other. My approval of the design is not approval
-   to merge the code. If the proposal splits into several issues, the PR
-   stops at the design instead: my approval counts as "merge it" for it, and
-   the planner files the issues with Decisions taken from the proposal. A
-   builder whose issue links a proposal that isn't `accepted` or `building`
-   stops with `needs:anthony`.
-5. **Say the plan before the code.** On every claimed issue, the builder's
+1. **Proposal and build in one PR.** Any size M issue opens its PR with
+   `proposals/<slug>.md`, its index row and an ADR, then the build on top.
+   The proposal says what will be built and what the user will see, the
+   approach (a Mermaid diagram if it has moving parts), the options rejected
+   in one line each, and what it costs (size, running cost, maintenance).
+2. **Stop first only for a goal, money or one-way choice.** If the design
+   needs one of those from me, put it on a question card ("Asking Anthony")
+   and keep building the recommended option while I answer, unless the step
+   can't be undone. Every other call the thread makes itself and lists under
+   "Decisions made in this PR".
+3. **My "merge it" accepts the proposal.** Changes I ask for at review go
+   into the proposal and the build on the same PR. A rejection sets
+   `Status: rejected` with an ADR and drops the code from the PR, which then
+   merges (my rejection counts as "merge it" for it). If the proposal splits
+   into several issues, the PR carries the design only and the thread files
+   the issues with Decisions taken from it.
+4. **Say the plan before the code.** On every claimed issue, the thread's
    first comment is its plan: files it will touch, the steps, and what it
-   won't do. If that plan departs from the issue's Decisions or the accepted
-   proposal, it asks and stops instead of building.
+   won't do.
 
 Proposal and ADR PRs are never merged by an agent on its own say-so ("Who
 merges").
@@ -257,7 +253,10 @@ component; a new flow or interaction; a change to an existing page's or
 component's layout or structure.
 
 **Exempt:** copy edits, fixes that restore the intended design, small token
-nudges, a11y fixes that don't move anything, dependency bumps.
+nudges, a11y fixes that don't move anything, dependency bumps. Also exempt: a
+brand-new repo that hasn't launched. Its first version is shown to me as a
+private preview deploy (phone and desktop screenshots plus the link) on the
+PR instead of a separate wireframe.
 
 When in doubt, wireframe.
 
@@ -582,21 +581,17 @@ AGENTS.md "Planning & delegation".
 |---|---|---|---|
 | Planner | Opus | When I ask, in the Build project | [`roles/planner.md`](roles/planner.md) |
 | Builder | Sonnet; Haiku for searches and test runs | When I ask, in the Build project | [`roles/builder.md`](roles/builder.md) |
-| Builder (optional) | Codex via the [`codex-builder`](../agents/codex-builder.md) agent, Sonnet wrapper | Only when I say "use Codex" or the Claude weekly limit is low (trial, see below) | same prompt; the Claude session stays builder of record |
+| Builder (optional) | Codex via the [`codex-builder`](../agents/codex-builder.md) agent, Sonnet wrapper | Only when I say "use Codex" or the Claude weekly limit is low (see below) | same prompt; the Claude session stays builder of record |
 | Reviewer | Opus, fresh context | **Automatically**, started by the builder once CI is green | [`roles/reviewer.md`](roles/reviewer.md), as the [`reviewer`](../agents/reviewer.md) subagent |
 
-**Deciders decide, builders execute.** Every judgment call (approach,
-trade-offs, scope, what an ambiguous requirement means) is made by a thread on
-Opus: the planner, the coordinator, or me. A builder thread on a cheaper model
-only carries out the issue's Decisions section. If it hits a fork the spec
-doesn't settle, it does not choose: it comments the question and the options
-it sees on the issue, adds `needs:anthony`, removes `agent:working` and
-stops. The coordinator (or planner) answers by editing Decisions, then the
-issue is picked up again. Starting a thread, the coordinator states the role
-and model (Opus for plan, review, debugging an unknown cause and anything
-without a Decisions section; Sonnet for a build with Decisions; Haiku for
-searches and test runs). A build request for an issue with no Decisions
-section is routed to the planner first.
+**Threads decide reversible calls.** A thread that hits a fork the spec
+doesn't settle picks its recommended option, writes it into the issue's
+Decisions and lists it in the PR, then carries on. It stops with
+`needs:anthony` only for a choice that changes what I asked for, costs money,
+or can't be undone. Starting a thread, the coordinator states the role and
+model (Opus for plan, review, debugging an unknown cause and anything without
+a Decisions section; Sonnet for a build with Decisions; Haiku for searches and
+test runs).
 
 **How it is enforced.** `claude/settings.json` sets `"model": "opusplan"`, so
 main sessions on my devices plan on Opus (plan mode) and do everything else on
@@ -606,7 +601,8 @@ keep their own `model:` frontmatter. The `implementer` runs with
 planner's committed HEAD) and the planner reviews that diff before merging the branch. Cloud sessions take their model from the
 claude.ai project or thread, not a settings file; the coordinator pins it by role.
 
-**Codex as an optional builder (one-month trial, from 2026-11-03).** Fleet
+**Codex as an optional builder** (the one-month trial from 2026-11-03 has
+ended; it stays an option, with no `## Builder` bookkeeping). Fleet
 builds draw on the Claude weekly limit; ChatGPT Plus includes Codex CLI, a
 second usage pool at the same per-token price as Sonnet. When the Claude limit
 is running low (past about 70% of the week) or I say "use Codex", the builder
@@ -623,9 +619,6 @@ Rules:
   the normal gates (self-review, CI, `reviewer` APPROVE).
 - If Codex isn't installed or logged in, the agent stops and says so. There is
   no silent fallback, and no automatic routing: the session picks by hand.
-- The PR body gets a `## Builder` line: `Codex` or `Sonnet`, first-pass CI
-  green (y/n), reviewer change requests (count). After the month those lines
-  decide whether Codex stays.
 - Codex needs a ChatGPT login on the machine, so it works on my devices, not
   in claude.ai cloud threads.
 
@@ -715,6 +708,10 @@ order wherever they live, so an issue in the right repo is the message.
 - **Only when it's urgent** (it blocks something I asked for today, or
   something is broken in production) also tell the coordinator, so it can
   start a thread for #12 now.
+- **Small and blocking? Do it too.** If the other repo's change is size S and
+  your own work can't finish without it, you may build it yourself in the
+  same thread, as that repo's own issue and its own PR, linked both ways.
+  Anything bigger gets its own thread.
 - **Never for personal topics.** Nothing from `life` or `people` goes into an
   issue, and no project files issues in `life`, `people` or `ideas`. A new
   product idea is talked through with me in the Build project first; once I
@@ -1009,26 +1006,66 @@ Claude session, it just works. That ask is my approval for that PR, whatever
    deploy if the repo deploys on merge. It tells me in one line that it
    merged and that main is green, or what broke.
    **Homelab deploys** (homelab itself, or anything that runs on CT 100):
-   cloud sessions can't reach the box. The PR body gets a `## Deploy` section
-   and the merge reply ends with the same thing: whether CT 100 picks it up
-   automatically (homelab's auto-deploy, brignano/homelab#335, once it ships)
-   and the one line I paste into a terminal on the Mac or Windows to run it
-   myself, in a code block, naming the stack the change touched:
-
-   ```sh
-   hl-ssh -t "cd /root/homelab && claude '/deploy monitoring'"
-   ```
-
-   `hl-ssh` connects to CT 100, `-t` keeps the session interactive, and
-   `/deploy` is the homelab repo's deploy command (no stack = every stack).
-   If the change needs something `/deploy` doesn't cover (a new `.env` key, a
-   host step), say so above the line. Never just say "run /deploy".
+   CT 100's auto-deploy picks up most merges within 5 minutes. For what it
+   doesn't cover (proxy, matterbridge, stopped stacks), the thread deploys it
+   itself: it starts Remote Control on "docker (homelab)" and runs
+   `/deploy <stack>` there. The PR body's `## Deploy` section says which
+   applies. Only a new `.env` key or a step on the Proxmox host is mine, and
+   the merge reply says exactly what it is.
 4. If a gate fails, it doesn't merge. It says in one line what failed and
    what it's doing about it, fixes what it can in the PR, and merges once
    green without asking again.
 
 A merge I asked for still never skips a gate, and never covers a release,
 tag or publish (those need "publish X").
+
+## Repos, settings and deploys
+
+A thread takes a new build from empty repo to deployed preview by itself; I
+check the result. Design: [proposal](../proposals/agentic-repos-and-deploys.md),
+[ADR 0008](../decisions/0008-threads-own-repo-setup-and-deploys.md).
+
+**Repos and settings.** The cloud GitHub proxy refuses repo settings writes
+and public repos, so threads dispatch the
+[`repo-settings`](../.github/workflows/repo-settings.yml) workflow, which
+runs [`repo_settings.py`](repo_settings.py) with `REPO_ADMIN_TOKEN`:
+
+```sh
+gh api -X POST repos/brignano/ai-tools/actions/workflows/repo-settings.yml/dispatches \
+  -f ref=main -f 'inputs[repo]=standby' -f 'inputs[create]=true' \
+  -f 'inputs[description]=Keeps your Terraform runs going when HCP Terraform is down.' \
+  -f 'inputs[homepage]=https://standby.brignano.io'
+```
+
+- It creates repos private with a README on `main`, applies the fleet merge
+  settings (merge commits only, delete branches on merge) on every run, and
+  writes what it changed to the job summary. It never deletes, archives,
+  renames, transfers or changes an existing repo's visibility
+  (one-way on GitHub). `REPO_ADMIN_TOKEN` lives in the
+  `repo-admin` environment, which only `main` can deploy to.
+- **Every repo has a description and a website.** The description is one
+  plain sentence saying what it does for someone, no stack list. The website
+  is its live site if it has one, otherwise the page that best shows it (its
+  preview, its Artifact, or `https://brignano.io/projects`), private repos
+  included. Update both when they change.
+- **Changing a repo's visibility is my step.** The thread asks with one card
+  and gives me the repo's settings link; I flip it.
+- Without the token the job fails and says so. Fallback: Remote Control on
+  CT 100 running `gh` there.
+
+**Cloudflare.** Threads do the dashboard steps through the Cloudflare API:
+Workers Builds repo connection (user-scoped token; the Worker must exist
+first, so upload a placeholder), Worker secrets, KV, R2, D1, custom domains,
+DNS on `brignano.io`, and Access applications and policies. The token is a
+network secret for `api.cloudflare.com` in the Build cloud environment, so no
+session ever sees it. Follow the `hosting` skill: private by default, a
+public hostname needs my yes, and never a Worker-level bypass. Secret
+*values* (Resend keys and the like) are still mine to enter; the thread names
+the variable and where it goes.
+
+**My one-time steps** are in the proposal ("Anthony's one-time steps"). Until
+they're done, a thread says which one it is waiting on in one line and does
+everything else.
 
 ## Leads
 
@@ -1141,7 +1178,15 @@ don't match skip without using runner minutes).
 
 ## Hard rules for every agent
 
-- Never push to the default branch. Work on a branch, open a PR.
+- Never push to the default branch. Work on a branch, open a PR. (The only
+  exception is the first push to a brand-new repo with no branches.)
+- Never make a site public, or delete or transfer a repo, without my yes in
+  the thread. Making a repo public is my own step.
+- Never upload a Worker version, or change routes, custom domains or Access
+  on an existing Worker, outside a merge. The only direct upload allowed is a
+  placeholder for a Worker that doesn't exist yet; deploys go through Workers
+  Builds on merge. Removing or loosening an existing Access app counts as
+  making a site public.
 - Never merge a PR unless I asked for that PR to be merged or "Who merges" allows it, and never release, tag or publish without my explicit "publish X" for that version. Drafting the notes PR is fine (see the `releases` skill).
 - Never add a repo to `merge.yml`, and never skip, disable or weaken a check or test to get a PR through the gates.
 - Never bump a version outside a release I agreed to cut (see "Releases are planned").

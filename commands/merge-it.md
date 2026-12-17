@@ -18,9 +18,10 @@ Load the `fleet-standard` skill and follow "Merging when I ask":
 3. Merge with a merge commit (never squash) and delete the branch.
 4. Check the default branch's CI after the merge, and the deploy if the repo
    deploys on merge. Tell me in one line that it merged and main is green, or what broke.
-   If it needs a homelab deploy, end with the PR's `## Deploy` section: whether
-   CT 100 deploys it automatically, and the copy-paste line in a code block:
-   `hl-ssh -t "cd /root/homelab && claude '/deploy <stack>'"` (fill in the stack).
+   If it needs a homelab deploy that auto-deploy doesn't cover, run it
+   yourself: start Remote Control on "docker (homelab)" and run
+   `/deploy <stack>` there, then report the result. Only a new `.env` key or
+   a Proxmox host step goes back to me, named exactly.
 
 If a gate fails, don't merge: say in one line what failed and what you're doing,
 fix it in the PR, and merge once green without asking again. This never covers

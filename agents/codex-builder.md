@@ -63,8 +63,7 @@ PROMPT
 
 Short; the caller reads every word:
 
-- **Done / blocked**, in one line, and **Builder: Codex** (the caller copies
-  this into the PR's `## Builder` line).
+- **Done / blocked**, in one line.
 - **Worktree**: path and branch, so the caller can `git merge` it.
 - **Files changed**, one line each.
 - **Verification**: command and result.
