@@ -122,6 +122,10 @@ running the branch.
 
    Phone views first. Blob links with `?raw=true` render for anyone who can
    see a private repo. Use them alongside the `## Preview` link, not instead.
+   **Enforced:** `ui-check`'s `screenshots` job fails a PR that changes
+   visible files (pages, styles, images) when the body embeds no image from
+   this repo's `screenshots` branch. Screenshots only in the thread don't
+   count. After editing the body, re-run that job.
 7. **Can't run it?** If the UI only exists on a server you can't reach (CT 100)
    or needs a signed-in account, say so in the PR (`Screenshots: after
    deploy, <why>`) and the reply, then shoot the deployed page once it's live.

@@ -11,6 +11,12 @@ name: ui-check
 # A public site also sets `public: true`, which runs fleet/ui-check/launch.mjs
 # on the first page: icons, manifest, share preview, canonical, robots and
 # sitemap ("Public site launch checklist" in fleet/README.md).
+# On a pull request, the `screenshots` job also fails when the PR changes
+# visible files (pages, styles, images under `working-directory`) and its
+# body embeds no image from the repo's `screenshots` branch and has no
+# "Screenshots: after deploy, <why>" line (ux-review skill). It reads the
+# live PR body, so after adding screenshots, re-run the job (or call this
+# workflow on `pull_request: types: [opened, synchronize, reopened, edited]`).
 on:
   workflow_call:
     inputs:
@@ -55,6 +61,32 @@ permissions:
   contents: read
 
 jobs:
+  screenshots:
+    if: startsWith(github.event_name, 'pull_request')
+    runs-on: ${{ fromJSON(inputs.runs-on) }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          filter: blob:none
+      - uses: actions/checkout@v4
+        with:
+          repository: brignano/ai-tools
+          path: .fleet-ai-tools
+          sparse-checkout: fleet/ui-check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+      - name: Screenshots in the PR body
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          WORKDIR: ${{ inputs.working-directory }}
+        # HEAD is the PR's merge commit, so HEAD^1..HEAD is what the PR changes.
+        run: git diff --name-only HEAD^1 HEAD | node .fleet-ai-tools/fleet/ui-check/screenshots.mjs
+
   ui-check:
     runs-on: ${{ fromJSON(inputs.runs-on) }}
     timeout-minutes: 20
