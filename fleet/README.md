@@ -885,7 +885,9 @@ flowchart LR
    serious or critical accessibility violations, and the PR body and the
    thread reply carry before/after screenshots (phone first, then desktop,
    light and dark) that the builder captured with `fleet/ui-check/compare.mjs`
-   and looked at itself. "Before" is shot when the work starts, from the
+   and looked at itself. `ui-check` fails a PR that changes visible files
+   with no `screenshots`-branch image in its body
+   ([`screenshots.mjs`](ui-check/screenshots.mjs)). "Before" is shot when the work starts, from the
    default branch, with demo data only. The reviewer checks the skill's list
    against the diff.
 5. **Merge**, by the rules below.
