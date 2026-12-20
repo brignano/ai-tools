@@ -1,0 +1,140 @@
+name: design-audit
+
+# Reusable fleet design gate. A repo with a UI calls it with one job:
+#   jobs:
+#     design:
+#       uses: brignano/ai-tools/.github/workflows/design-audit.yml@main
+# It runs `npx @brignano/design audit`, which fails when the app styles
+# around the system: a colour, font, radius or shadow that isn't a token, or
+# a token name the package doesn't define. The rules live in brignano/design
+# (ADR-0021, previews/audit.html); this workflow only runs them.
+#
+# Cheap on purpose: no app install, no build, one dependency-free package from
+# npm (about 20 seconds). The audit reads token names from the version it runs
+# from, so it runs the app's own pinned @brignano/design (package-lock.json,
+# then package.json) when that version has the audit (0.18.0+), else `latest`.
+# `version` overrides that, for apps that copy the files in instead.
+#
+# Skip vendored copies of the package's files, wireframes and build output
+# with a `design-audit.ignore` file (one path or glob per line).
+# The one escape hatch is `/* design-exception: brignano/design#N */` on or
+# above the line; it passes while that issue is open.
+on:
+  workflow_call:
+    inputs:
+      paths:
+        description: Space-separated files or folders to scan, relative to `working-directory`.
+        type: string
+        default: "."
+      working-directory:
+        type: string
+        default: "."
+      version:
+        description: >-
+          @brignano/design version to audit against. Empty reads the app's
+          pinned version (falls back to `latest` when it predates the audit).
+        type: string
+        default: ""
+      spacing:
+        description: "`warn` (default) or `error` for spacing values that aren't tokens."
+        type: string
+        default: warn
+      advisory:
+        description: >-
+          True reports findings as annotations and in the summary without
+          failing the job. For a repo that still has findings to clean up.
+        type: boolean
+        default: false
+      runs-on:
+        description: >-
+          JSON for the runner. Private repos pass '["self-hosted","homelab"]'
+          so the job stops spending the shared Actions minutes. A reusable
+          workflow bills the CALLER, so a private caller pays for it.
+        type: string
+        default: '"ubuntu-latest"'
+
+permissions:
+  contents: read
+
+jobs:
+  design-audit:
+    runs-on: ${{ fromJSON(inputs.runs-on) }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Pick the version
+        id: version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          v="$VERSION"
+          if [ -z "$v" ]; then
+            v=$(node -e '
+              const fs = require("fs");
+              const read = (f) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return {}; } };
+              const lock = read("package-lock.json").packages?.["node_modules/@brignano/design"]?.version;
+              const pkg = read("package.json");
+              const range = { ...pkg.dependencies, ...pkg.devDependencies }["@brignano/design"];
+              process.stdout.write(lock || (range || "").replace(/^[\^~=v]+/, ""));
+            ')
+          fi
+          # The audit shipped in 0.18.0. An older pin can't run it.
+          if [ -n "$v" ] && [ "$v" != latest ] && ! printf '0.18.0\n%s\n' "$v" | sort -C -V; then
+            echo "::notice title=design-audit::@brignano/design $v predates the audit (0.18.0); auditing against latest. Upgrade the app to audit against what it ships."
+            v=latest
+          fi
+          echo "version=${v:-latest}" >> "$GITHUB_OUTPUT"
+      - name: Audit
+        env:
+          PKG: "@brignano/design@${{ steps.version.outputs.version }}"
+          PATHS: ${{ inputs.paths }}
+          SPACING: ${{ inputs.spacing }}
+          ADVISORY: ${{ inputs.advisory }}
+          INPUT_WD: ${{ inputs.working-directory }}
+          # For exception lookups once the audit reads it (brignano/design#235);
+          # unauthenticated lookups from shared runners often get a 403.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          # shellcheck disable=SC2086  # PATHS is a space-separated list on purpose
+          npx --yes "$PKG" audit $PATHS --spacing="$SPACING" --json > "$RUNNER_TEMP/audit.json"
+          code=$?
+          set -e
+          node - "$RUNNER_TEMP/audit.json" "$PKG" <<'JS'
+          const fs = require('fs');
+          const [file, pkg] = process.argv.slice(2);
+          let r;
+          try { r = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { process.exit(0); }
+          const esc = (s) => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+          const prefix = (process.env.INPUT_WD || '.').replace(/^\.\/?$/, '').replace(/^\.\//, '').replace(/([^/])$/, '$1/');
+          for (const f of r.findings.slice(0, 50)) { // GitHub shows only 10 of each level per step anyway
+            const level = f.severity === 'error' ? 'error' : 'warning';
+            console.log(`::${level} file=${prefix}${f.file},line=${f.line},col=${f.column},title=design-audit ${f.rule}::${esc(f.message)}`);
+          }
+          for (const w of r.warnings || []) console.log(`::warning title=design-audit::${esc(w)}`);
+          const s = r.summary;
+          const lines = [
+            `### Design audit (${pkg})`,
+            '',
+            `${s.files} files scanned: **${s.errors} errors**, ${s.warnings} warnings, ${s.openExceptions} open exceptions${(r.warnings || []).length ? `, ${r.warnings.length} lookup warnings` : ''}.`,
+            '',
+          ];
+          if (r.findings.length) {
+            lines.push('| File | Rule | Finding |', '| --- | --- | --- |');
+            for (const f of r.findings.slice(0, 100))
+              lines.push(`| \`${prefix}${f.file}:${f.line}\` | ${f.severity} ${f.rule} | ${String(f.message).replace(/\|/g, '\\|')} |`);
+            if (r.findings.length > 100) lines.push('', `…and ${r.findings.length - 100} more. Run \`npx ${pkg} audit\` locally for all of them.`);
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+          JS
+          if [ "$code" -eq 1 ] && [ "$ADVISORY" = "true" ]; then
+            echo "::warning title=design-audit::Findings reported, not failing (advisory). Fix them, then drop advisory: true."
+            exit 0
+          fi
+          exit "$code"

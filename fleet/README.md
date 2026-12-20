@@ -896,6 +896,16 @@ flowchart LR
    ([`screenshots.mjs`](ui-check/screenshots.mjs)). "Before" is shot when the work starts, from the
    default branch, with demo data only. The reviewer checks the skill's list
    against the diff.
+   UI repos also call the reusable
+   [`design-audit`](../.github/workflows/design-audit.yml) workflow next to
+   `ui-check` (one job: `uses: brignano/ai-tools/.github/workflows/design-audit.yml@main`).
+   It runs `npx @brignano/design audit` and fails on any colour, font, radius,
+   shadow or token that styles around the design system. A repo with findings
+   left to clean up calls it with `advisory: true` (reported, not failing) and
+   drops that in the PR that clears its last finding. The fix for a gap is an
+   issue in brignano/design plus `/* design-exception: brignano/design#N */`,
+   never a local workaround. Skip vendored copies of the design files,
+   wireframes and build output with a `design-audit.ignore` file.
 5. **Merge**, by the rules below.
 
 ### Preview links
