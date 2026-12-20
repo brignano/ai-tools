@@ -16,6 +16,16 @@ repos:
   - ai-tools
   - breakeven
   - card
+# Repos with a UI: the weekly health check adds a Design line for each
+# (pinned @brignano/design version, open design-exception count).
+ui:
+  - driftwood
+  - guidebook
+  - sites
+  - receipts
+  - brignano.io
+  - homelab
+  - breakeven
 never:
   - life
   - people

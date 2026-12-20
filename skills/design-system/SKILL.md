@@ -152,6 +152,13 @@ Artifact `files` map to publish with. Build on the starter: components from
 
 ## The rules that matter most
 
+- **Never style around a gap.** When an app needs something the system
+  lacks (a colour, radius, component, token), file an issue in
+  brignano/design, then wait for it or take an exception:
+  `/* design-exception: brignano/design#N */` on or above the line. The
+  exception expires the day that issue closes. CI enforces this with the
+  fleet `design-audit` workflow (`npx @brignano/design audit`); run it locally
+  before pushing UI changes.
 - **One hue, one meaning.** `--action-*` = you can act on this. `--success` =
   settled/done. `--attention` = this wants you (warning *and* now/next — they
   are the same message at different volumes). `--danger` = something broke.

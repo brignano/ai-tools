@@ -12,6 +12,11 @@ then edited in place each week, so it never piles up notifications):
   - Blocked with no reason: `blocked` but no "Blocked by" line in the body.
   - Idle: no update in IDLE_DAYS days.
 
+A "Design" section adds one line per UI repo (`ui:` in board.yml): the
+@brignano/design version its package.json files pin (or "vendored copy") and
+how many `design-exception` comments it carries, so a repo falling behind the
+design system shows up next to its backlog.
+
 It never labels, closes or comments on the issues it lists. Projects read
 their repo's section when I ask "what's next", and the Sunday review reads
 the whole thing.
@@ -20,10 +25,12 @@ the whole thing.
   python3 fleet/backlog-health.py --apply    # also write the health issue
 """
 import argparse
+import base64
 import json
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -35,6 +42,7 @@ HEALTH_TITLE = "Fleet backlog health"
 MARKER = "<!-- fleet:backlog-health -->"
 MAX_P1 = 2
 IDLE_DAYS = 30
+EXCEPTION = re.compile(r"design-exception:\s*([\w.-]+/[\w.-]+)#(\d+)")
 
 
 def gh(*args):
@@ -97,7 +105,53 @@ def check_repo(owner, repo, now):
     return len(issues), found
 
 
-def render(results, now):
+def file_text(owner, repo, path):
+    data = gh(f"repos/{owner}/{repo}/contents/{path}")
+    return base64.b64decode(data["content"]).decode("utf-8", "replace")
+
+
+def design_line(owner, repo, states):
+    """One line: the pinned @brignano/design version(s) and the exception count."""
+    default = gh(f"repos/{owner}/{repo}")["default_branch"]
+    tree = gh(f"repos/{owner}/{repo}/git/trees/{default}?recursive=1")["tree"]
+    pins = []
+    for t in tree:
+        p = t["path"]
+        if t["type"] != "blob" or not p.endswith("package.json") or "node_modules/" in p:
+            continue
+        if p != "package.json" and not p.endswith("/package.json"):
+            continue
+        try:
+            pkg = json.loads(file_text(owner, repo, p))
+        except (RuntimeError, ValueError):
+            continue
+        v = {**pkg.get("dependencies", {}), **pkg.get("devDependencies", {})}.get("@brignano/design")
+        if v:
+            where = p.rsplit("/", 1)[0] if "/" in p else ""
+            pins.append(f"{v} ({where})" if where else v)
+    version = ", ".join(pins) if pins else "vendored copy (no package.json pin)"
+
+    # Code search: 10 requests a minute, default branch only. One per repo.
+    time.sleep(7)
+    hits = gh("-X", "GET", "search/code", "-f", f"q=design-exception repo:{owner}/{repo}", "-f", "per_page=100")
+    open_n = closed_n = 0
+    for item in hits.get("items", []):
+        for r, n in EXCEPTION.findall(file_text(owner, repo, item["path"])):
+            key = f"{r}#{n}"
+            if key not in states:
+                states[key] = gh(f"repos/{r}/issues/{n}")["state"]
+            if states[key] == "closed":
+                closed_n += 1
+            else:
+                open_n += 1
+    line = f"- {repo}: @brignano/design {version}; {open_n} open design-exception"
+    line += "" if open_n == 1 else "s"
+    if closed_n:
+        line += f", **{closed_n} expired** (issue closed; the audit fails on these)"
+    return line
+
+
+def render(results, now, design=None):
     lines = [
         MARKER,
         f"Updated {now:%a %b %d, %Y} by the `fleet-backlog-health` workflow. "
@@ -117,6 +171,8 @@ def render(results, now):
         lines.append("")
     if clean:
         lines.append("Nothing to fix: " + ", ".join(clean) + ".")
+    if design:
+        lines += ["", "## Design", "Latest @brignano/design is the one on npm. Audit: `.github/workflows/design-audit.yml`.", *design]
     return "\n".join(lines)
 
 
@@ -154,7 +210,14 @@ def main():
         except RuntimeError as e:
             print(f"::warning title=backlog-health::{repo}: {str(e)[:500]}")
             failed = True
-    body = render(results, now)
+    design, states = [], {}
+    for repo in cfg.get("ui") or []:
+        try:
+            design.append(design_line(owner, repo, states))
+        except RuntimeError as e:
+            print(f"::warning title=backlog-health::{repo} design line: {str(e)[:500]}")
+            design.append(f"- {repo}: couldn't read ({str(e)[:120]})")
+    body = render(results, now, design)
     print(body)
     if args.apply:
         write_issue(owner, body)
