@@ -9,6 +9,15 @@
             "timeout": 120
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/fleet/plugin/session-state.sh\" working",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -32,6 +41,15 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/fleet/plugin/session-state.sh\" waiting",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "PreCompact": [
@@ -41,6 +59,39 @@
             "type": "command",
             "command": "command -v python3 >/dev/null 2>&1 || exit 0; exec python3 \"${CLAUDE_PLUGIN_ROOT}/fleet/plugin/memory-prompt.py\" precompact",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/fleet/plugin/session-state.sh\" working",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/fleet/plugin/session-state.sh\" needs_you",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/fleet/plugin/session-state.sh\" ended",
+            "timeout": 5
           }
         ]
       }
