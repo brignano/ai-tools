@@ -56,7 +56,10 @@ Wire it in from the first commit, not as a later restyle.
    comes from the attribute that makes it true (`disabled`, `aria-invalid`,
    `aria-current`), never a class. Use a component before writing your own;
    each one's page under `previews/` is its docs (snippet, when to use it,
-   when not to, accessibility).
+   when not to, accessibility). **Never a native dropdown:** for any choice
+   from a list, reach for the select menu (`.select-menu`, `.select-menu-inline`
+   for a toolbar) first; a `<select>` is allowed only as its no-script fallback
+   inside a `.field`.
 
    Tailwind v4 — this order, and use the bridged utilities (`bg-card`,
    `text-ink`, `bg-interactive`, `bg-danger-surface`, …), never the stock
