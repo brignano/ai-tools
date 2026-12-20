@@ -46,6 +46,12 @@ every project.
   so those two hard rules hold without being remembered. The one push to
   `main` it lets through is the first push to a brand-new repo whose remote
   has no branches yet.
+- **Session state:** [`plugin/session-state.sh`](plugin/session-state.sh) runs on
+  SessionStart, UserPromptSubmit, Stop, Notification and SessionEnd and tells
+  the homelab's Claude Code sessions dashboard (homelab#466) whether a session
+  is working, waiting on me or ended. It does nothing unless `secrets.env` sets
+  `CLAUDE_SESSIONS_URL` and `CLAUDE_SESSIONS_TOKEN` (Mac and PC only; see
+  `.env.example`), never blocks the session, and sends no prompt text.
 - **Stale check:** the zip carries `fleet/plugin/BUILD`, the content hash of
   its sources at build time. If an uploaded copy is ever running, the start
   hook compares it with main's and, when they differ, has the session tell me
