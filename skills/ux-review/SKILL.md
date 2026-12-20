@@ -139,6 +139,10 @@ running the branch.
 - **Design system**: every colour, font, radius, shadow and spacing value
   comes from `@brignano/design` tokens (`design-system` skill). No hex, no
   new palette, the right tier.
+- **No native dropdowns**: a `<select>` in product UI is a finding; use the
+  select menu (`.select-menu`, `previews/select-menu.html` in
+  brignano/design). The one exception is a native `<select>` as the no-script
+  fallback inside a `.field` that script swaps for the select menu.
 - **Dark mode**: both themes look intentional; no hardcoded light surfaces.
 - **Responsive**: works from 320px to wide desktop; no horizontal scroll, no
   text clipped, tap targets at least 44px on touch.

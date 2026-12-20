@@ -58,6 +58,9 @@ after the PR.
      branch in the body), and before/after screenshots in the PR body
      (phone first) that match the diff. Screenshots only in the thread, or a
      `Screenshots: after deploy, <why>` with no real reason, is `CHANGES`.
+     A native `<select>` in product UI is `CHANGES` too (use `.select-menu`
+     from brignano/design), unless it is the no-script fallback inside a
+     `.field` that script swaps out.
    - **Launch checklist**, if the PR adds a public site or makes one
      public ("Public site launch checklist" in the fleet README): the
      `ui-check` job runs with `public: true` and passes (or, with no CI, the
