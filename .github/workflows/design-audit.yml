@@ -117,11 +117,12 @@ jobs:
             const level = f.severity === 'error' ? 'error' : 'warning';
             console.log(`::${level} file=${prefix}${f.file},line=${f.line},col=${f.column},title=design-audit ${f.rule}::${esc(f.message)}`);
           }
+          for (const w of r.warnings || []) console.log(`::warning title=design-audit::${esc(w)}`);
           const s = r.summary;
           const lines = [
             `### Design audit (${pkg})`,
             '',
-            `${s.files} files scanned: **${s.errors} errors**, ${s.warnings} warnings, ${s.openExceptions} open exceptions.`,
+            `${s.files} files scanned: **${s.errors} errors**, ${s.warnings} warnings, ${s.openExceptions} open exceptions${(r.warnings || []).length ? `, ${r.warnings.length} lookup warnings` : ''}.`,
             '',
           ];
           if (r.findings.length) {
