@@ -97,6 +97,9 @@ jobs:
           SPACING: ${{ inputs.spacing }}
           ADVISORY: ${{ inputs.advisory }}
           INPUT_WD: ${{ inputs.working-directory }}
+          # For exception lookups once the audit reads it (brignano/design#235);
+          # unauthenticated lookups from shared runners often get a 403.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
           # shellcheck disable=SC2086  # PATHS is a space-separated list on purpose
