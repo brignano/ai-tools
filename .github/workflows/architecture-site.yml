@@ -24,7 +24,7 @@ concurrency: architecture-site
 
 env:
   # Pinned on purpose; bump it when driftwood is published.
-  DRIFTWOOD_VERSION: 0.17.0
+  DRIFTWOOD_VERSION: 0.17.1
   # Receipts stays off until it launches. Life is never on the page.
   REPOS: brignano.io breakeven card sites driftwood guidebook standby design
   BRANCH: architecture-site
