@@ -1,0 +1,16 @@
+# Tags for the public architecture page (architecture.brignano.io), read by
+# `driftwood scan --group-by tag:audience --public` in
+# .github/workflows/architecture-site.yml. A repo's own architecture.yaml wins.
+# `audience` values are the zone labels readers see, in this order.
+# `visibility: private` draws the repo as one closed box with nothing inside.
+# Receipts stays off until it launches; Life is never on it.
+repos:
+  brignano.io: { tags: { audience: For anyone } }
+  breakeven: { tags: { audience: For anyone } }
+  card: { tags: { audience: For anyone } }
+  sites: { tags: { audience: For small businesses } }
+  driftwood: { tags: { audience: For software teams } }
+  guidebook: { tags: { audience: For software teams } }
+  standby: { tags: { audience: For software teams, visibility: private } }
+  design: { tags: { audience: Shared foundation } }
+  homelab: { tags: { audience: Shared foundation, visibility: private } }
