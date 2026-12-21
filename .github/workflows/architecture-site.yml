@@ -24,7 +24,7 @@ concurrency: architecture-site
 
 env:
   # Pinned on purpose; bump it when driftwood is published.
-  DRIFTWOOD_VERSION: 0.17.1
+  DRIFTWOOD_VERSION: 0.18.0
   # Receipts stays off until it launches. Life is never on the page.
   REPOS: brignano.io breakeven card sites driftwood guidebook standby design
   BRANCH: architecture-site
@@ -76,12 +76,16 @@ jobs:
           set -euo pipefail
           prev=()
           [ -f previous/public/index.html ] && prev=(--previous previous/public)
+          # The sample change review uses the plan the package ships (driftwood#234).
+          npm pack --silent "@brignano/driftwood@$DRIFTWOOD_VERSION" >/dev/null
+          tar -xzf brignano-driftwood-*.tgz package/examples/orders-platform.plan.json
           npx --yes "@brignano/driftwood@$DRIFTWOOD_VERSION" scan fleet-src \
             --site --public --group-by tag:audience \
             --out-dir site/public \
             --base-url https://architecture.brignano.io \
             --title "How it is built" \
             --intro "Every project I build, redrawn from the code every night." \
+            --site-example package/examples/orders-platform.plan.json \
             "${prev[@]}" --no-open
           test -s site/public/index.html
 
