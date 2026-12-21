@@ -65,6 +65,10 @@ every project.
   [`plugin/cloud-setup.sh`](plugin/cloud-setup.sh), clones `main` into
   `~/.ai-tools` (about a second) and runs `claude plugin install fleet@brignano`
   from it, so every new thread loads what is merged, with nothing to upload.
+  The same script installs WakaTime's `claude-code-wakatime` plugin so cloud
+  coding time reaches WakaTime (ai-tools#152). Its key is the environment's
+  `WAKATIME_API_KEY` variable, which `wakatime-cli` reads when there is no
+  `~/.wakatime.cfg`; `api.wakatime.com` is on the environment's allowed hosts.
   Nothing is uploaded under Customize > Plugins; an uploaded copy would load
   twice. The [`fleet-plugin`](../.github/workflows/fleet-plugin.yml) workflow
   still builds a zip on the
