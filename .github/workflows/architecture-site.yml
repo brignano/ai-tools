@@ -1,0 +1,112 @@
+name: architecture-site
+
+# The public architecture page, architecture.brignano.io (ai-tools#154).
+# Every night: clone the build repos, draw them with Driftwood's own site
+# output (`scan --site --public`), and push the folder as one commit to the
+# `architecture-site` branch. Cloudflare Workers Builds deploys that branch to
+# the Worker `architecture`, so no Cloudflare token lives anywhere here.
+#
+# Safety: a failed scan, an empty site, or a page that mentions a private
+# hostname or address pushes nothing, so yesterday's page stays up. A failed
+# run emails Anthony like any failed workflow.
+#
+# Run it by hand: Actions > architecture-site > Run workflow.
+
+on:
+  schedule:
+    - cron: '10 10 * * *' # 5:10 AM ET
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the architecture-site branch with GITHUB_TOKEN
+
+concurrency: architecture-site
+
+env:
+  # Pinned on purpose; bump it when driftwood is published.
+  DRIFTWOOD_VERSION: 0.17.0
+  # Receipts stays off until it launches. Life is never on the page.
+  REPOS: brignano.io breakeven card sites driftwood guidebook standby design
+  BRANCH: architecture-site
+
+jobs:
+  publish:
+    # REPO_ADMIN_TOKEN lives here (main only). Only the clone step uses it.
+    environment: repo-admin
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false # the scan runs npm code; keep the token out of .git/config
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Clone the repos
+        env:
+          TOKEN: ${{ secrets.REPO_ADMIN_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p fleet-src
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          for r in $REPOS; do
+            git -c "http.extraheader=Authorization: Basic $auth" \
+              clone --quiet --depth 1 "https://github.com/brignano/$r.git" "fleet-src/$r"
+            rm -rf "fleet-src/$r/.git"
+          done
+          # Draw what each repo runs, not its samples: Driftwood's own examples
+          # and test fixtures would show up as fake systems.
+          find fleet-src -type d \( -name test -o -name tests -o -name __tests__ -o -name fixtures \
+            -o -name examples -o -name proposals -o -name docs \) -prune -exec rm -rf {} +
+          # Homelab is a closed box: its name only, nothing read from it.
+          mkdir -p fleet-src/homelab
+          cp fleet/architecture/driftwood.config.yaml fleet-src/
+
+      - name: Last night's page
+        run: |
+          set -euo pipefail
+          if git fetch --quiet --depth 1 "https://github.com/${{ github.repository }}.git" "$BRANCH"; then
+            mkdir -p previous
+            git archive FETCH_HEAD public | tar -x -C previous
+          fi
+
+      - name: Draw the site
+        run: |
+          set -euo pipefail
+          prev=()
+          [ -f previous/public/index.html ] && prev=(--previous previous/public)
+          npx --yes "@brignano/driftwood@$DRIFTWOOD_VERSION" scan fleet-src \
+            --site --public --group-by tag:audience \
+            --out-dir site/public \
+            --base-url https://architecture.brignano.io \
+            --title "How it is built" \
+            --intro "Every project I build, redrawn from the code every night." \
+            "${prev[@]}" --no-open
+          test -s site/public/index.html
+
+      - name: Check nothing private got in
+        run: |
+          set -euo pipefail
+          pattern='home\.brignano\.io|\.ts\.net|\.internal\b|\b(10|127)\.[0-9]+\.[0-9]+\.[0-9]+\b|\b192\.168\.[0-9]+\.[0-9]+\b|\b172\.(1[6-9]|2[0-9]|3[01])\.[0-9]+\.[0-9]+\b|receipts'
+          if grep -rIilE "$pattern" site/public; then
+            echo "::error::The page mentions a private hostname, address or an unlaunched project. Nothing was published."
+            exit 1
+          fi
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp fleet/architecture/wrangler.jsonc site/
+          cd site
+          git init --quiet -b "$BRANCH"
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Redraw $(date -u +%F)"
+          # One commit, replaced nightly, so the branch never grows.
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.extraheader=Authorization: Basic $auth" \
+            push --quiet --force "https://github.com/${{ github.repository }}.git" "HEAD:$BRANCH"
+          echo "Published https://architecture.brignano.io ($(date -u +%FT%TZ))" >> "$GITHUB_STEP_SUMMARY"
