@@ -11,6 +11,8 @@ name: ui-check
 # A public site also sets `public: true`, which runs fleet/ui-check/launch.mjs
 # on the first page: icons, manifest, share preview, canonical, robots and
 # sitemap ("Public site launch checklist" in fleet/README.md).
+# It then loads the same pages in WebKit, Safari's engine, at iPhone size
+# (fleet/ui-check/safari.mjs). Advisory unless the caller sets `safari: fail`.
 # On a pull request, the `screenshots` job also fails when the PR changes
 # visible files (pages, styles, images under `working-directory`) and its
 # body embeds no image from the repo's `screenshots` branch and has no
@@ -49,6 +51,12 @@ on:
           `pages` misses anything on the fleet launch checklist.
         type: boolean
         default: false
+      safari:
+        description: >-
+          The Safari (WebKit) check at iPhone size: `warn` reports problems
+          without failing the job, `fail` fails it, `off` skips it.
+        type: string
+        default: warn
       runs-on:
         description: >-
           JSON for the runner. Private repos pass '["self-hosted","homelab"]'
@@ -115,6 +123,7 @@ jobs:
           npm install --no-audit --no-fund playwright @axe-core/playwright
           npx playwright install --with-deps chromium
       - name: Serve
+        id: serve
         env:
           SERVE: ${{ inputs.serve }}
           URL: ${{ inputs.url }}
@@ -131,6 +140,30 @@ jobs:
         run: |
           mapfile -t paths < <(printf '%s\n' "$PAGES" | sed '/^[[:space:]]*$/d')
           node check.mjs "$URL" "${paths[@]}"
+      # Its own steps, after the Chromium ones: a WebKit install that breaks can
+      # not take the accessibility gate down with it unless the caller asked.
+      # Their own time limits too: continue-on-error covers a step that times
+      # out, but not the whole job hitting its limit.
+      - name: Install Safari's engine
+        id: webkit
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' && inputs.safari != 'off' }}
+        continue-on-error: ${{ inputs.safari != 'fail' }}
+        timeout-minutes: 4
+        working-directory: ${{ github.workspace }}/.fleet-ai-tools/fleet/ui-check
+        run: npx playwright install --with-deps webkit
+      - name: Check pages in Safari's engine
+        if: ${{ !cancelled() && steps.webkit.outcome == 'success' }}
+        continue-on-error: ${{ inputs.safari != 'fail' }}
+        timeout-minutes: 6
+        working-directory: ${{ github.workspace }}/.fleet-ai-tools/fleet/ui-check
+        env:
+          URL: ${{ inputs.url }}
+          PAGES: ${{ inputs.pages }}
+          UI_CHECK_OUT: ${{ github.workspace }}/ui-check
+          UI_CHECK_SAFARI: ${{ inputs.safari }}
+        run: |
+          mapfile -t paths < <(printf '%s\n' "$PAGES" | sed '/^[[:space:]]*$/d')
+          node safari.mjs "$URL" "${paths[@]}"
       - name: Launch checklist
         if: inputs.public
         working-directory: ${{ github.workspace }}/.fleet-ai-tools/fleet/ui-check
