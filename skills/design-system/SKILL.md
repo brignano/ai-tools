@@ -88,6 +88,10 @@ Wire it in from the first commit, not as a later restyle.
    paste one inline and size it with `.icon-sm`, `.icon` or `.icon-lg`. Need
    one that isn't there? Add it to design from Lucide; don't draw one or pull
    in another set.
+   Diagrams and screenshots people have to read open full screen with
+   `zoomable(images)` from `@brignano/design/image-viewer.mjs` (0.22.0 or later;
+   [live preview](https://design.brignano.io/previews/image-viewer.html)). Try a
+   better drawing first, and never write your own viewer.
 
 6. **Load the fonts yourself.** The tokens only name them: Geist (`--sans`)
    and IBM Plex Mono (`--mono`). Use `next/font`, Fontsource or the `geist`
