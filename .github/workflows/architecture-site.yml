@@ -87,7 +87,7 @@ jobs:
             --base-url https://architecture.brignano.io \
             --title "Architecture" \
             --headline "Everything I build, drawn from the code." \
-            --intro "From casino tools to websites for local shops. Every night a program reads the code and redraws these pages. Nobody draws them by hand." \
+            --intro "What I build and how the pieces connect. A program redraws these pages from the code every night." \
             --by "Anthony Brignano" --by-url https://brignano.io \
             --site-example package/examples/orders-platform.plan.json \
             --site-walkthrough package/examples/orders-platform.walkthrough.yaml \
