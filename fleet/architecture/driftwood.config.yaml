@@ -4,14 +4,16 @@
 # `audience` values are the zone labels readers see, in this order.
 # `visibility: private` draws the repo as one closed box with nothing inside.
 # `url` (https only) is the card's Visit link; private boxes never show one.
+# `summary` is the one line each project shows, in plain words (Driftwood 0.21+;
+# older versions ignore it and use the README).
 # Receipts stays off until it launches; Life is never on it.
 repos:
-  brignano.io: { tags: { audience: For anyone, url: "https://brignano.io" } }
-  breakeven: { tags: { audience: For anyone, url: "https://breakeven.brignano.io" } }
-  card: { tags: { audience: For anyone, url: "https://www.npmjs.com/package/brignano" } }
-  sites: { tags: { audience: For small businesses, url: "https://sites.brignano.io" } }
-  driftwood: { tags: { audience: For software teams, url: "https://driftwood.brignano.io" } }
-  guidebook: { tags: { audience: For software teams, url: "https://guidebook.brignano.io" } }
+  brignano.io: { tags: { audience: For anyone, url: "https://brignano.io", summary: "Anthony's personal site and portfolio." } }
+  breakeven: { tags: { audience: For anyone, url: "https://breakeven.brignano.io", summary: "Pot odds and card counting tools for casino games." } }
+  card: { tags: { audience: For anyone, url: "https://www.npmjs.com/package/brignano", summary: "A business card you open from the terminal." } }
+  sites: { tags: { audience: For small businesses, url: "https://sites.brignano.io", summary: "Websites for local businesses, which the owners can edit themselves." } }
+  driftwood: { tags: { audience: For software teams, url: "https://driftwood.brignano.io", summary: "Draws architecture diagrams from infrastructure code and checks them against what is deployed." } }
+  guidebook: { tags: { audience: For software teams, url: "https://guidebook.brignano.io", summary: "Turns written instructions into a guided walkthrough on a real website." } }
   standby: { tags: { audience: For software teams, visibility: private } }
-  design: { tags: { audience: Shared foundation, url: "https://design.brignano.io" } }
+  design: { tags: { audience: Shared foundation, url: "https://design.brignano.io", summary: "The shared design system: colours, type and components for every site." } }
   homelab: { tags: { audience: Shared foundation, visibility: private } }
