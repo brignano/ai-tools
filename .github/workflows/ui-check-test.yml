@@ -1,0 +1,30 @@
+name: ui-check-test
+
+# Runs the Safari check's own test in real WebKit. Cloud sessions can't
+# download WebKit, so this is where safari.mjs is proven.
+on:
+  pull_request:
+    paths:
+      - fleet/ui-check/**
+      - .github/workflows/ui-check.yml
+      - .github/workflows/ui-check-test.yml
+
+permissions:
+  contents: read
+
+jobs:
+  safari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Safari's engine
+        working-directory: fleet/ui-check
+        run: |
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps webkit
+      - run: node --test fleet/ui-check/safari.test.mjs

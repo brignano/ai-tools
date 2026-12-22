@@ -36,6 +36,13 @@ desktop (1280px) widths in light and dark, runs axe-core (WCAG 2.2 AA), and
 uploads screenshots as an artifact. It **fails on any serious or critical
 violation** and on console errors.
 
+It then loads the same pages in WebKit, Safari's engine, at iPhone size, and
+reports pages that don't load, script errors and sideways scrolling. That part
+is advisory: read its warnings on the PR's Checks tab and look at the `safari-*`
+screenshots. Once a repo is clean, set `safari: fail` there. It is the engine,
+not an iPhone, so the toolbar, the keyboard and native menus still need a look
+on the phone.
+
 A **public** site also passes `public: true`, which runs the launch check
 (`fleet/ui-check/launch.mjs`: icons, manifest, share image and tags,
 canonical, robots, sitemap). See "Public site launch checklist" in the
