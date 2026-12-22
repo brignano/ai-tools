@@ -123,6 +123,7 @@ jobs:
           npm install --no-audit --no-fund playwright @axe-core/playwright
           npx playwright install --with-deps chromium
       - name: Serve
+        id: serve
         env:
           SERVE: ${{ inputs.serve }}
           URL: ${{ inputs.url }}
@@ -141,15 +142,19 @@ jobs:
           node check.mjs "$URL" "${paths[@]}"
       # Its own steps, after the Chromium ones: a WebKit install that breaks can
       # not take the accessibility gate down with it unless the caller asked.
+      # Their own time limits too: continue-on-error covers a step that times
+      # out, but not the whole job hitting its limit.
       - name: Install Safari's engine
         id: webkit
-        if: ${{ !cancelled() && inputs.safari != 'off' }}
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' && inputs.safari != 'off' }}
         continue-on-error: ${{ inputs.safari != 'fail' }}
+        timeout-minutes: 4
         working-directory: ${{ github.workspace }}/.fleet-ai-tools/fleet/ui-check
         run: npx playwright install --with-deps webkit
       - name: Check pages in Safari's engine
         if: ${{ !cancelled() && steps.webkit.outcome == 'success' }}
         continue-on-error: ${{ inputs.safari != 'fail' }}
+        timeout-minutes: 6
         working-directory: ${{ github.workspace }}/.fleet-ai-tools/fleet/ui-check
         env:
           URL: ${{ inputs.url }}

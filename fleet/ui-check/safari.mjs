@@ -50,11 +50,14 @@ for (const path of paths) {
       const res = await page.goto(new URL(path, base).href, { waitUntil: "networkidle" });
       if (!res || res.status() >= 400) throw new Error(`HTTP ${res ? res.status() : "no response"}`);
       await page.screenshot({ path: join(out, `${slug}.png`), fullPage: true });
-      const [content, screen] = await page.evaluate(() => [
-        document.documentElement.scrollWidth,
-        document.documentElement.clientWidth,
-      ]);
-      if (content > screen + 1) problem(label, `page is ${content}px wide on a ${screen}px screen, so it scrolls sideways`);
+      const { content, screen, clipped } = await page.evaluate(() => ({
+        content: document.documentElement.scrollWidth,
+        screen: document.documentElement.clientWidth,
+        // A page that clips its overflow does not scroll, however wide it measures.
+        clipped: [document.documentElement, document.body].some((e) =>
+          ["hidden", "clip"].includes(getComputedStyle(e).overflowX)),
+      }));
+      if (!clipped && content > screen + 1) problem(label, `page is ${content}px wide on a ${screen}px screen, so it scrolls sideways`);
     } catch (e) {
       problem(label, e.message.split("\n")[0]);
     }

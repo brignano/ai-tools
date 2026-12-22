@@ -14,6 +14,7 @@ const head = '<!doctype html><meta name="viewport" content="width=device-width">
 const pages = {
   "/": `${head}<p>fine</p>`,
   "/wide": `${head}<div style="width:900px">wide</div>`,
+  "/clipped": `${head}<style>body{overflow-x:clip}</style><div style="width:900px">wide</div>`,
   "/broken": `${head}<script>throw new Error("boom")</script>`,
 };
 let server, base;
@@ -42,6 +43,11 @@ test("a good page passes in both schemes and is photographed", async () => {
   const r = await run(["/"], { UI_CHECK_SAFARI: "fail" });
   assert.equal(r.code, 0, r.log);
   assert.ok(existsSync(join(r.out, "safari-home-light.png")) && existsSync(join(r.out, "safari-home-dark.png")));
+});
+
+test("overflow a page clips on purpose is not a problem", async () => {
+  const r = await run(["/clipped"], { UI_CHECK_SAFARI: "fail" });
+  assert.equal(r.code, 0, r.log);
 });
 
 test("problems are reported but advisory by default", async () => {
