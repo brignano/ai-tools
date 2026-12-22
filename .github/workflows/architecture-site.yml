@@ -24,7 +24,7 @@ concurrency: architecture-site
 
 env:
   # Pinned on purpose; bump it when driftwood is published.
-  DRIFTWOOD_VERSION: 0.18.0
+  DRIFTWOOD_VERSION: 0.19.0
   # Receipts stays off until it launches. Life is never on the page.
   REPOS: brignano.io breakeven card sites driftwood guidebook standby design
   BRANCH: architecture-site
@@ -76,9 +76,11 @@ jobs:
           set -euo pipefail
           prev=()
           [ -f previous/public/index.html ] && prev=(--previous previous/public)
-          # The sample change review uses the plan the package ships (driftwood#234).
+          # The sample change review uses the plan the package ships (driftwood#234),
+          # and its walkthrough plays that plan step by step (driftwood#239).
           npm pack --silent "@brignano/driftwood@$DRIFTWOOD_VERSION" >/dev/null
-          tar -xzf brignano-driftwood-*.tgz package/examples/orders-platform.plan.json
+          tar -xzf brignano-driftwood-*.tgz package/examples/orders-platform.plan.json \
+            package/examples/orders-platform.walkthrough.yaml
           npx --yes "@brignano/driftwood@$DRIFTWOOD_VERSION" scan fleet-src \
             --site --public --group-by tag:audience \
             --out-dir site/public \
@@ -86,6 +88,7 @@ jobs:
             --title "How it is built" \
             --intro "Every project I build, redrawn from the code every night." \
             --site-example package/examples/orders-platform.plan.json \
+            --site-walkthrough package/examples/orders-platform.walkthrough.yaml \
             "${prev[@]}" --no-open
           test -s site/public/index.html
 
@@ -97,6 +100,11 @@ jobs:
             echo "::error::The page mentions a private hostname, address or an unlaunched project. Nothing was published."
             exit 1
           fi
+
+      # Only the published HTML changes: tomorrow's "what changed" compares
+      # snapshot.json, so this never shows up as a change (ai-tools#158).
+      - name: Count visits
+        run: python3 fleet/architecture/add-visits.py site/public
 
       - name: Publish
         env:
