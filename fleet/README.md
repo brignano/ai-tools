@@ -829,8 +829,9 @@ with reply codes when a card is available.
 
 ### On GitHub, or with no card tool: numbered blocks
 
-Issue and PR comments (`needs:anthony`, Ready to merge), and any channel
-without a card tool, use one block per decision, numbered, in this shape:
+When a choice needs its options spelled out in an issue or PR comment, or in
+any channel without a card tool, use one block per decision, numbered, in this
+shape. On GitHub it goes under the Work page's lines (next section):
 
 ```markdown
 ### Decision 1 of N: <the question, in plain words>
@@ -850,7 +851,9 @@ Reply with: "1A" (or your own answer)
 ### The card on the Work page
 
 Whenever you add `needs:anthony`, write these lines, one per line, in the
-comment that asks (or at the top of the description when there is no comment).
+comment that asks, or at the top of the description. The page reads only the
+**last** comment, then the description, so if anything is posted after the ask,
+repeat the lines there or keep them in the description.
 The homelab's Work page shows them as a card (homelab#538), and I answer from it
 without having followed the work. Without them the card can only offer "Explain
 it to me".
@@ -865,8 +868,6 @@ If you say yes: <what Claude does next, what it costs, and what still needs me>
   `If you say yes:`, saying what each answer leads to, then
   `Answers: Keep the promise / Count visits`. Up to four, a few words each, the
   recommended one first.
-- A numbered block still follows the lines when a choice needs its options
-  spelled out.
 - **Don't change the answers' order** once posted. A new question is a new comment.
 - **A press starts a thread** that can start, pause, explain, or carry out the
   named answer. It's never my approval to merge, deploy, release, spend, delete

@@ -51,9 +51,10 @@ after the PR.
      Decisions made in this PR, and reads
      without opening anything else; no decision is left open; and any open
      `needs:anthony` ask on the PR or its issue follows "Asking Anthony" in
-     the fleet README (on GitHub: numbered blocks, context, options, a
-     recommendation, reply codes; never a bare count) and opens with the
-     Work page card's lines. A miss is `CHANGES`.
+     the fleet README: on GitHub, always the Work page card's lines, plus a
+     numbered block (context, options, a recommendation, a reply code) only
+     when the options need spelling out; never a bare count. A miss is
+     `CHANGES`.
    - **UX**, if the PR changes what a user sees: the `ux-review` skill's
      checklist, the `ui-check` job green (its `screenshots` job fails a PR
      that changes visible files with no image from the repo's `screenshots`

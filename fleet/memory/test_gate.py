@@ -243,6 +243,13 @@ def stop_hook_asks_once():
     assert hook() == "", "asked twice after compaction"
 
 
+@test
+def ready_comment_carries_the_card_lines():
+    lines = gate.ready_comment("0" * 40, {"title": "t"}, ["it edits a memory"]).splitlines()
+    for start in ("What you're approving: ", "Why it matters: ", "If you say yes: "):
+        assert any(line.startswith(start) for line in lines), start
+
+
 def main():
     failed = 0
     for fn in TESTS:

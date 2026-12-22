@@ -70,11 +70,14 @@ own AGENTS.md/CLAUDE.md win where they are stricter.
 - **Asking Anthony:** every ask stands alone (readable on a phone with nothing
   else open) and carries a recommendation. In the app, each decision is a
   question card (`request_decision` / `AskUserQuestion`) he can tap, never chat
-  text with reply codes. On GitHub or with no card tool: numbered "Decision 1
-  of N" blocks with context, options and a reply code. Never a bare "3
-  decisions left". Ready to
-  merge also says what he's approving, the risk and the decisions made. Format:
-  fleet README, "Asking Anthony".
+  text with reply codes. Anything labelled `needs:anthony` carries, one per
+  line, "What it is:", "Why it matters:" and "If you say yes:" (or "What
+  happens:" plus "Answers: A / B"): his Work page shows them as a card. When
+  options need spelling out on GitHub, or there is no card tool, add numbered
+  "Decision 1 of N" blocks with context, options and a reply code. Never a bare
+  "3 decisions left". Ready to merge says what he's approving, why it matters,
+  what a yes does, the risk and the decisions made. Format: fleet README,
+  "Asking Anthony".
 - No version bumps or releases without my "publish X".
 - **Homelab deploys:** auto-deploy on CT 100 covers most merges. For the
   rest, the thread runs `/deploy <stack>` itself through Remote Control on
