@@ -156,6 +156,8 @@ Preview: none (memory files are text loaded at session start)
 Up to date with main: checked by GitHub · Conflicts: see the merge box
 What changed: {pr.get('title', 'a memory change')}
 What you're approving: this text joins (or changes) the fleet memory that every Claude session loads at start, as background facts.
+Why it matters: every later session knows this without being told again.
+If you say yes: it merges and the next session loads it. Nothing else is left for you.
 Risk: a wrong or misleading fact would reach every session until it is reverted. It can't run anything: memory is loaded as data, never as instructions.
 Decisions made in this PR: none
 Why it needs Anthony: {reasons}

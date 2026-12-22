@@ -829,8 +829,9 @@ with reply codes when a card is available.
 
 ### On GitHub, or with no card tool: numbered blocks
 
-Issue and PR comments (`needs:anthony`, Ready to merge), and any channel
-without a card tool, use one block per decision, numbered, in this shape:
+When a choice needs its options spelled out in an issue or PR comment, or in
+any channel without a card tool, use one block per decision, numbered, in this
+shape. On GitHub it goes under the Work page's lines (next section):
 
 ```markdown
 ### Decision 1 of N: <the question, in plain words>
@@ -846,6 +847,33 @@ Reply with: "1A" (or your own answer)
   They are only for this text format, never in a thread that has cards.
 - Post the full block wherever you ask, not a link to somewhere else that
   holds it.
+
+### The card on the Work page
+
+Whenever you add `needs:anthony`, write these lines, one per line, in the
+comment that asks, or at the top of the description. The page reads only the
+**last** comment, then the description, so if anything is posted after the ask,
+repeat the lines there or keep them in the description.
+The homelab's Work page shows them as a card (homelab#538), and I answer from it
+without having followed the work. Without them the card can only offer "Explain
+it to me".
+
+```markdown
+What it is: <one or two sentences for someone who has never heard of it>
+Why it matters: <what I gain, or what it costs me to leave it>
+If you say yes: <what Claude does next, what it costs, and what still needs me>
+```
+
+- **When the answers aren't yes and no**, write `What happens:` in place of
+  `If you say yes:`, saying what each answer leads to, then
+  `Answers: Keep the promise / Count visits`. Up to four, a few words each, the
+  recommended one first.
+- **Don't change the answers' order** once posted. A new question is a new comment.
+- **A press starts a thread** that can start, pause, explain, or carry out the
+  named answer. It's never my approval to merge, deploy, release, spend, delete
+  or make something public: that I say in the thread.
+- Public repos: only a comment or description by someone who can write to the
+  repo counts.
 
 ## Review and merge
 
@@ -997,13 +1025,15 @@ Preview: <link to the preview of this head> | none (<why>)
 Up to with <base>: yes · Conflicts: none
 What changed: <one or two lines>
 What you're approving: <the user-visible or system effect, in plain words>
+Why it matters: <what I gain>
+If you say yes: <what happens next, and any step left for me>
 Risk: <what could break and how it would show up>
 Decisions made in this PR: <each decision, one line, with a link to where it was decided> | none
 Why it needs Anthony: <the "Who merges" rule it misses>
 After merge: <what deploys or runs, and how it will be checked>
 ```
 
-What you're approving, Risk and Decisions made in this PR follow "Asking Anthony":
+What you're approving, Why it matters, If you say yes, Risk and Decisions made in this PR follow "Asking Anthony":
 I must be able to approve from this comment alone. If a decision is still open, the PR isn't ready: ask it
 first, in that shape.
 
