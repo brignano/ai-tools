@@ -101,6 +101,11 @@ jobs:
             exit 1
           fi
 
+      # Only the published HTML changes: tomorrow's "what changed" compares
+      # snapshot.json, so this never shows up as a change (ai-tools#158).
+      - name: Count visits
+        run: python3 fleet/architecture/add-visits.py site/public
+
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
