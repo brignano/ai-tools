@@ -24,7 +24,7 @@ concurrency: architecture-site
 
 env:
   # Pinned on purpose; bump it when driftwood is published.
-  DRIFTWOOD_VERSION: 0.19.0
+  DRIFTWOOD_VERSION: 0.20.0
   # Receipts stays off until it launches. Life is never on the page.
   REPOS: brignano.io breakeven card sites driftwood guidebook standby design
   BRANCH: architecture-site
@@ -85,8 +85,10 @@ jobs:
             --site --public --group-by tag:audience \
             --out-dir site/public \
             --base-url https://architecture.brignano.io \
-            --title "How it is built" \
-            --intro "Every project I build, redrawn from the code every night." \
+            --title "Architecture" \
+            --headline "Everything I build, drawn from the code." \
+            --intro "From casino tools to websites for local shops. Every night a program reads the code and redraws these pages. Nobody draws them by hand." \
+            --by "Anthony Brignano" --by-url https://brignano.io \
             --site-example package/examples/orders-platform.plan.json \
             --site-walkthrough package/examples/orders-platform.walkthrough.yaml \
             "${prev[@]}" --no-open
