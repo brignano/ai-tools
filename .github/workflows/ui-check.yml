@@ -171,10 +171,14 @@ jobs:
           URL: ${{ inputs.url }}
           PAGES: ${{ inputs.pages }}
         run: node launch.mjs "$URL" "$(printf '%s\n' "$PAGES" | sed '/^[[:space:]]*$/d' | head -n1)"
+      # Private repos share 0.5 GB of artifact storage a month, on homelab runners
+      # too, so sets expire fast, and a full quota must not fail the check.
       - name: Upload screenshots
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: ui-check
           path: ${{ github.workspace }}/ui-check
           if-no-files-found: ignore
+          retention-days: 3
