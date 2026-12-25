@@ -33,7 +33,7 @@ before build"; when in doubt, wireframe.
 Each repo with a UI calls the reusable workflow from brignano/ai-tools. It
 builds the site, serves it, loads each page in Chromium at mobile (390px) and
 desktop (1280px) widths in light and dark, runs axe-core (WCAG 2.2 AA), and
-uploads screenshots as an artifact. It **fails on any serious or critical
+uploads screenshots as an artifact (kept 3 days). It **fails on any serious or critical
 violation** and on console errors.
 
 It then loads the same pages in WebKit, Safari's engine, at iPhone size, and
