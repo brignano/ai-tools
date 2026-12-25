@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="en" data-mark="teal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review a change before it ships · Architecture</title>
+<meta name="description" content="What a pull request will change, drawn before anyone merges it.">
+<link rel="canonical" href="https://architecture.brignano.io/change-review/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../icon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Review a change before it ships · Architecture">
+<meta property="og:description" content="What a pull request will change, drawn before anyone merges it.">
+<meta property="og:url" content="https://architecture.brignano.io/change-review/">
+<meta property="og:image" content="https://architecture.brignano.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Review a change before it ships · Architecture: a map of how the projects fit together.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Review a change before it ships · Architecture">
+<meta name="twitter:description" content="What a pull request will change, drawn before anyone merges it.">
+<meta name="twitter:image" content="https://architecture.brignano.io/og.png">
+<meta name="twitter:image:alt" content="Review a change before it ships · Architecture: a map of how the projects fit together.">
+<style>
+
+
+
+:root {
+  color-scheme: light dark;
+}
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root {
+  
+  --n-0: light-dark(#ffffff, #0d0d0f);
+  --n-25: light-dark(#fafafb, #131316);
+  --n-50: light-dark(#f3f3f4, #17171a);
+  --n-100: light-dark(#ececee, #202024); 
+  --n-200: light-dark(#e1e1e4, #2a2a2f); 
+  --n-300: light-dark(#cbcbce, #3a3a41); 
+  --n-400: light-dark(#a9a9ae, #55555e);
+  --n-500: light-dark(#8a8a8f, #8b8b93); 
+  --n-600: light-dark(#6b6b73, #9c9ca4); 
+  --n-700: light-dark(#52525b, #a8a8b0); 
+  --n-800: light-dark(#33333a, #d0d0d5);
+  --n-900: light-dark(#111114, #f2f2f4); 
+
+  
+  --bg: light-dark(#fafafb, #0d0d0f); 
+  --card: light-dark(#ffffff, #17171a); 
+  --surface-hover: var(--n-100);
+  --surface-active: var(--n-200);
+  
+  --surface-sticky: light-dark(color-mix(in srgb, #ffffff 92%, transparent), color-mix(in srgb, #0d0d0f 92%, transparent)); 
+  --ink: var(--n-900);
+  --ink-soft: var(--n-700);
+  --slate: light-dark(#6b6b73, #8b8b93); 
+  --line: var(--n-100);
+  --line-soft: var(--n-50);
+  --line-strong: var(--n-300); 
+  
+  --line-control: light-dark(#8a8a8f, #6b6b73);
+  --on-dark: light-dark(#fafafb, #0d0d0f); 
+  
+  --device: light-dark(#111114, #3a3a41); 
+
+  
+  --i: light-dark(#076bd3, #0371e0);
+  --i-ink: light-dark(#0159b5, #6ba5f3);
+  --i-hover: light-dark(#014a97, #0062c7);
+  
+  --i-ink-hover: light-dark(#014a97, #98c4ff);
+  --i-pressed: light-dark(#003e82, #0553a6);
+  --i-surface: light-dark(color-mix(in srgb, #076bd3 12%, transparent), color-mix(in srgb, #0371e0 20%, transparent));
+  --i-line: light-dark(color-mix(in srgb, #076bd3 32%, transparent), color-mix(in srgb, #0371e0 44%, transparent));
+  --i-selection: light-dark(color-mix(in srgb, #076bd3 26%, transparent), color-mix(in srgb, #0371e0 30%, transparent));
+  --on-i: light-dark(#ffffff, #ffffff);
+  
+  --danger-fill: light-dark(#a4442c, #be563c);
+  --danger-fill-hover: light-dark(#8a3722, #ad472e);
+  --danger-fill-pressed: light-dark(#8a3722, #9d381e);
+  --on-danger: light-dark(#ffffff, #ffffff);
+  --i-disabled-bg: var(--n-200);
+  --i-disabled-ink: var(--n-400);
+
+  
+  --success: light-dark(#2f6b4f, #6fbf95);
+  --success-ink: light-dark(#245740, #8fd4ae);
+  --attention: light-dark(#b4741f, #e0a44f); 
+  --attention-ink: light-dark(#8a5714, #e0a44f); 
+  --danger: light-dark(#a4442c, #e07a5f);
+  --danger-ink: light-dark(#8a3722, #ec9880);
+  --info: var(--i);
+  --info-ink: var(--i-ink);
+
+  --success-surface: light-dark(color-mix(in srgb, #2f6b4f 12%, transparent), color-mix(in srgb, #6fbf95 20%, transparent));
+  --attention-surface: light-dark(color-mix(in srgb, #b4741f 12%, transparent), color-mix(in srgb, #e0a44f 20%, transparent));
+  --danger-surface: light-dark(color-mix(in srgb, #a4442c 12%, transparent), color-mix(in srgb, #e07a5f 20%, transparent));
+  --info-surface: var(--i-surface);
+  --success-line: light-dark(color-mix(in srgb, #2f6b4f 32%, transparent), color-mix(in srgb, #6fbf95 44%, transparent));
+  --attention-line: light-dark(color-mix(in srgb, #b4741f 32%, transparent), color-mix(in srgb, #e0a44f 44%, transparent));
+  --danger-line: light-dark(color-mix(in srgb, #a4442c 32%, transparent), color-mix(in srgb, #e07a5f 44%, transparent));
+  --info-line: var(--i-line);
+
+  
+  --diff-added: var(--success);
+  --diff-added-ink: var(--success-ink);
+  --diff-added-surface: var(--success-surface);
+  --diff-changed: var(--i);
+  --diff-changed-ink: var(--i-ink);
+  --diff-changed-surface: var(--i-surface);
+  --diff-removed: var(--danger);
+  --diff-removed-ink: var(--danger-ink);
+  --diff-removed-surface: var(--danger-surface);
+
+  
+  --code-surface: var(--bg);
+  --code-ink: var(--ink);
+  --code-keyword: var(--i-ink);
+  --code-string: var(--ink-soft);
+  --code-comment: var(--slate);
+  --code-highlight: var(--i-surface);
+
+  
+  --mark: light-dark(#b4741f, #e0a44f);
+  --mark-ink: light-dark(#8a5714, #e0a44f); 
+
+  
+  --mark-teal: light-dark(#0e7c86, #4cc0cb);
+  --mark-violet: light-dark(#7148c9, #a990f2);
+  --mark-magenta: light-dark(#b1366f, #ea7fb0);
+  
+  --mark-fill: light-dark(#a66707, #a06a05);
+  --mark-fill-hover: light-dark(#8c5602, #8e5d03);
+  --mark-fill-pressed: light-dark(#784903, #7c5102);
+  --mark-surface: light-dark(#fce7d3, #241807);
+  --mark-teal-fill: light-dark(#0e7c86, #19828a);
+  --mark-teal-fill-hover: light-dark(#03666f, #07737b);
+  --mark-teal-fill-pressed: light-dark(#01575e, #05646b);
+  --mark-teal-surface: light-dark(#d1f3f6, #021f22);
+  --mark-violet-fill: light-dark(#7148c9, #855cdf);
+  --mark-violet-fill-hover: light-dark(#5e31b1, #774ccd);
+  --mark-violet-fill-pressed: light-dark(#511ea1, #6a3dbe);
+  --mark-violet-surface: light-dark(#ebe8ff, #1c1729);
+  --mark-magenta-fill: light-dark(#b1366f, #c24986);
+  --mark-magenta-fill-hover: light-dark(#991d5b, #b23977);
+  --mark-magenta-fill-pressed: light-dark(#88024d, #a1296a);
+  --mark-magenta-surface: light-dark(#ffe3ec, #27141c);
+  --on-mark: light-dark(#ffffff, #ffffff);
+  
+  --mark-current: var(--mark);
+
+  
+  --forest: var(--success);
+  --forest-deep: var(--success-ink);
+  --larch: var(--attention);
+  --larch-deep: light-dark(#8a5714, #f0bd74);
+  --rust: var(--danger);
+  --rust-deep: var(--danger-ink);
+  --gold: var(--slate);
+
+  
+  --sans: 'Geist', 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --display: var(--sans);
+
+  
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-heavy: 800;
+  --leading-display: 1.15;
+  --leading-title: 1.3;
+  --leading-ui: 1.4;
+  --leading-body: 1.6;
+  --tracking-title: -0.01em;
+  --tracking-display: -0.025em;
+  --tracking-caps: 0.08em;
+
+  
+  --z-raised: 1;
+  --z-sticky: 10;
+  --z-float: 20;
+  --z-skip: 30;
+  --z-toast: 40;
+
+  
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 24px;
+  --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+
+  
+  --radius-sm: 6px;
+  --radius-control: 8px; 
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow-1: 0 1px 2px light-dark(rgba(17, 17, 17, 0.04), rgba(0, 0, 0, 0.45));
+  --shadow-2:
+    0 2px 8px light-dark(rgba(17, 17, 17, 0.07), transparent),
+    0 2px 10px light-dark(transparent, rgba(0, 0, 0, 0.55));
+  --shadow-3:
+    0 8px 24px light-dark(rgba(17, 17, 17, 0.10), transparent),
+    0 10px 28px light-dark(transparent, rgba(0, 0, 0, 0.65));
+  --scrim: light-dark(rgba(17, 17, 17, 0.55), rgba(0, 0, 0, 0.68));
+  --shadow: var(--shadow-1); 
+
+  
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-slow: 600ms;
+}
+
+:root {
+  
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --section-gap: var(--s6);
+  --measure: 780px;
+}
+
+
+@media (pointer: coarse) {
+  :root:not(.tier-marketing) {
+    --text-xs: 0.75rem;
+  }
+}
+
+
+.tier-marketing {
+  --display: 'Silkscreen', var(--mono);
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+  --text-4xl: clamp(2.75rem, 1rem + 4.5vw, 4rem); 
+  --section-gap: var(--s9);
+  --measure: 68ch;
+}
+
+
+[data-mark='teal'] {
+  --mark-current: var(--mark-teal);
+  --mark-fill: var(--mark-teal-fill);
+  --mark-fill-hover: var(--mark-teal-fill-hover);
+  --mark-fill-pressed: var(--mark-teal-fill-pressed);
+  --mark-surface: var(--mark-teal-surface);
+}
+[data-mark='violet'] {
+  --mark-current: var(--mark-violet);
+  --mark-fill: var(--mark-violet-fill);
+  --mark-fill-hover: var(--mark-violet-fill-hover);
+  --mark-fill-pressed: var(--mark-violet-fill-pressed);
+  --mark-surface: var(--mark-violet-surface);
+}
+[data-mark='magenta'] {
+  --mark-current: var(--mark-magenta);
+  --mark-fill: var(--mark-magenta-fill);
+  --mark-fill-hover: var(--mark-magenta-fill-hover);
+  --mark-fill-pressed: var(--mark-magenta-fill-pressed);
+  --mark-surface: var(--mark-magenta-surface);
+}
+
+::selection {
+  background: var(--i-selection);
+}
+
+
+:root {
+  accent-color: var(--i);
+}
+
+
+@media print {
+  :root,
+  [data-theme] {
+    color-scheme: light;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--text-base)/1.5 var(--sans); }
+a { color: var(--i-ink); }
+:focus-visible { outline: 2px solid var(--i-ink); outline-offset: 2px; }
+.body { max-width: 72rem; margin-inline: auto; min-width: 0; padding: var(--s6) var(--s4) var(--s6); }
+h1 { font-size: clamp(1.75rem, 6vw, 2.75rem); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 var(--s3); max-width: 22ch; }
+h2 { font-size: var(--text-lg); margin: var(--s6) 0 var(--s2); }
+.lede { font-size: var(--text-lg); color: var(--ink-soft); max-width: 56ch; margin: 0 0 var(--s2); }
+.back { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); text-decoration: none; }
+.zones { display: grid; gap: var(--s3); }
+.zone { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: var(--s3); }
+.zone > p { font: 500 var(--text-xs)/1.4 var(--mono); color: var(--ink-soft); margin: 0 0 var(--s2); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s2); list-style: none; margin: 0; padding: 0; }
+.card { position: relative; display: block; height: 100%; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg);
+  padding: var(--s3); color: var(--ink); text-decoration: none; min-height: 44px; }
+a.card { padding-right: calc(var(--s3) + 24px); }
+a.card:hover { border-color: var(--i-ink); }
+a.card:active { background: var(--i-surface); }
+/* A card that opens a page says so: a chevron, like a list row in iOS or GitHub mobile. */
+a.card::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--ink-soft);
+  border-bottom: 2px solid var(--ink-soft); transform: translateY(-50%) rotate(-45deg); }
+a.card:hover::after { border-color: var(--i-ink); }
+/* One with nothing to open is information, not a button: flat and quiet. */
+div.card { background: transparent; border-color: var(--line); }
+.card b { display: block; font-weight: 600; }
+.card span { display: block; font-size: var(--text-sm); color: var(--ink-soft); }
+.card small { display: block; font: var(--text-xs)/1.5 var(--mono); color: var(--ink-soft); margin-top: var(--s1); }
+.card small.runs { font: 500 var(--text-xs)/1.5 var(--sans); color: var(--ink); margin-top: var(--s2); }
+.card.private { border-style: dashed; background: transparent; }
+.where { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: 0; }
+.where div { border-top: 1px solid var(--line-strong); padding-top: var(--s2); }
+.where dt { font: 500 var(--text-xs)/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+.where dd { margin: var(--s1) 0 0; font-size: var(--text-sm); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--attention); }
+.card .dot { position: absolute; top: 10px; right: 10px; }
+a.card .dot { right: 14px; top: 12px; }
+.cap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s3); font-size: var(--text-xs); color: var(--ink-soft); margin: var(--s2) 0 0; }
+.cap a { min-height: 44px; display: inline-flex; align-items: center; font-size: var(--text-sm); }
+.two { display: grid; gap: 0 var(--s6); }
+@media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } }
+.changes { list-style: none; padding: 0; margin: 0; font-size: var(--text-sm); }
+.changes li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.changes b { font-weight: 600; }
+.quiet { color: var(--ink-soft); font-size: var(--text-sm); margin: 0; }
+.how { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); counter-reset: s; }
+.how li { border-top: 2px solid var(--ink); padding-top: var(--s2); counter-increment: s; font-size: var(--text-sm); color: var(--ink-soft); }
+.how li::before { content: counter(s); display: block; font: 600 var(--text-sm) var(--mono); color: var(--ink-soft); }
+.how b { display: block; color: var(--ink); }
+.picker { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s3); }
+.picker button { font: inherit; font-size: var(--text-sm); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink);
+  border-radius: var(--radius-sm); padding: 8px 12px; min-height: 44px; cursor: pointer; }
+.picker button[aria-pressed="true"] { border-color: var(--i); background: var(--i-surface); font-weight: 600; }
+.req[hidden] { display: none; }
+@media (min-width: 900px) { .req { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s5); align-items: start; } }
+.figure { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); padding-top: calc(var(--s3) + 44px); cursor: zoom-in; }
+.figure .full { position: absolute; top: var(--s2); right: var(--s2); display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); font: inherit; font-size: var(--text-xs); cursor: pointer; }
+.figure .full:hover { border-color: var(--i-ink); color: var(--i-ink); }
+/* Full screen is a sheet on this page, not a new tab: Safari offered to download the picture (#232). */
+dialog.sheet { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--ink); }
+dialog.sheet::backdrop { background: var(--bg); }
+dialog.sheet[open] { display: flex; flex-direction: column; }
+.sheet-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); }
+.sheet-bar b { flex: 1 1 auto; min-width: 0; font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet button { font: inherit; font-size: var(--text-sm); min-height: 44px; min-width: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  background: var(--card); color: var(--ink); cursor: pointer; }
+.sheet button:disabled { opacity: .45; cursor: default; }
+.sheet-stage { flex: 1 1 auto; min-height: 0; overflow: hidden; touch-action: none; cursor: grab; background: var(--bg);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 16px 16px; }
+.sheet-stage.diagram { max-height: none; border: 0; border-radius: 0; overflow: hidden; }
+.sheet-stage svg { display: block; width: 100%; height: 100%; }
+.sheet-steps { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3) calc(var(--s2) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: var(--text-sm); }
+.sheet-steps[hidden] { display: none; }
+.sheet-steps span { flex: 1 1 auto; min-width: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.figure svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+.steps { list-style: none; margin: var(--s3) 0 0; padding: 0; font-size: var(--text-sm); }
+.steps li { display: flex; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.steps .n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--i); color: var(--on-i); font: 600 var(--text-xs)/22px var(--mono); text-align: center; }
+.steps em { font-style: normal; color: var(--ink-soft); }
+.steps li > span:not(.n) { flex: 1; min-width: 0; }
+.steps li:has(small.tech) { flex-wrap: wrap; }
+.steps small.tech { flex: 1 0 100%; padding-left: calc(22px + var(--s3)); font: var(--text-xs)/1.5 var(--mono); color: var(--ink-soft); }
+.steps small.tech b { font-weight: 500; }
+/* The picture zooms to the request picked and fades the rest (#244). */
+.diagram.focus .node:not(.on-path), .diagram.focus .edge:not(.on-path), .diagram.focus .cluster { opacity: .3; }
+.review { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: var(--s4); margin: 0 0 var(--s5); }
+.review h2 { margin-top: 0; }
+.review p { margin: 0 0 var(--s3); max-width: 60ch; }
+.counts { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; margin: 0 0 var(--s3); padding: 0; }
+.counts li { font: 500 var(--text-sm)/1 var(--mono); padding: 6px 10px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); }
+.counts .create { color: var(--diff-added-ink); border-color: var(--diff-added); }
+.counts .update { color: var(--diff-changed-ink); border-color: var(--diff-changed); }
+.counts .replace { color: var(--attention-ink); border-color: var(--attention); }
+.counts .destroy { color: var(--danger-ink); border-color: var(--danger); border-style: dashed; }
+.loses { border: 1px solid var(--attention-line); background: var(--attention-surface); border-radius: var(--radius-sm); padding: var(--s2) var(--s3); font-size: var(--text-sm); }
+.loses b { color: var(--attention-ink); }
+.review > a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); font-weight: 600; }
+.verbs { display: grid; gap: 0 var(--s5); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.verbs ul { list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
+.verbs li { padding: var(--s1) 0; border-bottom: 1px solid var(--line); }
+.verbs li small { color: var(--ink-soft); margin-left: var(--s1); }
+.foot { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); font-size: var(--text-sm); color: var(--ink-soft); }
+.foot code { font: var(--text-xs) var(--mono); background: var(--code-surface); color: var(--code-ink); padding: 2px 6px; border-radius: var(--radius-sm); overflow-wrap: anywhere; }
+.foot p { margin: 0 0 var(--s2); }
+
+/* Diagram: repaint Graphviz's light-theme literals from tokens. */
+.diagram .graph > polygon { fill: transparent; stroke: none; }
+.diagram .dw-canvas { display: none; }
+.diagram .cluster > path, .diagram .cluster > polygon { fill: var(--i-surface); stroke: var(--i-line); }
+.diagram .cluster > text { fill: var(--ink-soft); }
+.diagram .node { cursor: pointer; transition: opacity var(--dur-fast) var(--ease); }
+.diagram .node > path, .diagram .node > polygon { fill: var(--card); stroke: var(--line-strong); stroke-width: 1; filter: drop-shadow(var(--shadow-1)); }
+.diagram .node > text:not(.dw-tag) { fill: var(--ink); }
+.diagram .node > text:not(.dw-tag) ~ text:not(.dw-tag) { fill: var(--ink-soft); }
+.diagram rect.dw-tag { fill: var(--card); stroke: var(--line-strong); }
+.diagram text.dw-tag { fill: var(--ink-soft); font-family: var(--mono); }
+.diagram rect.dw-tag-added { stroke: var(--diff-added); } .diagram text.dw-tag-added { fill: var(--diff-added-ink); }
+.diagram rect.dw-tag-changed { stroke: var(--diff-changed); } .diagram text.dw-tag-changed { fill: var(--diff-changed-ink); }
+.diagram rect.dw-tag-removed { stroke: var(--diff-removed); } .diagram text.dw-tag-removed { fill: var(--diff-removed-ink); }
+.diagram rect.dw-tag-replaced, .diagram rect.dw-tag-degraded { stroke: var(--attention); }
+.diagram text.dw-tag-replaced, .diagram text.dw-tag-degraded { fill: var(--attention-ink); }
+.diagram rect.dw-tag-down { stroke: var(--danger); } .diagram text.dw-tag-down { fill: var(--danger-ink); }
+.diagram .node .driftwood-icon { stroke: var(--ink-soft); color: var(--ink-soft); }
+.diagram .edge { transition: opacity var(--dur-fast) var(--ease); }
+.diagram .edge > path:first-of-type { stroke: var(--slate); }
+.diagram .edge > polygon { fill: var(--slate); stroke: var(--slate); }
+.diagram .edge > text { fill: var(--ink-soft); font-family: var(--mono); }
+.diagram .dw-degraded > path, .diagram .dw-degraded > polygon { fill: var(--attention-surface); stroke: var(--attention); stroke-width: 1.6; }
+.diagram .dw-down > path, .diagram .dw-down > polygon { fill: var(--danger-surface); stroke: var(--danger); stroke-width: 1.6; }
+.diagram .dw-unknown > path, .diagram .dw-unknown > polygon { stroke-dasharray: 4 3; stroke: var(--slate); }
+.diagram rect.dw-tag-unknown { stroke: var(--slate); stroke-dasharray: 3 2; } .diagram text.dw-tag-unknown { fill: var(--ink-soft); }
+.diagram .dw-added > path, .diagram .dw-added > polygon { stroke: var(--diff-added); stroke-width: 1.8; }
+.diagram .dw-changed > path, .diagram .dw-changed > polygon { stroke: var(--diff-changed); stroke-width: 1.8; }
+.dw-focus .node, .dw-focus .edge { opacity: .3; }
+.dw-focus .node.dw-on, .dw-focus .edge.dw-on { opacity: 1; }
+.dw-focus .edge.dw-on > path:first-of-type { stroke: var(--ink); stroke-width: 1.6; }
+.dw-focus .edge.dw-on > polygon { fill: var(--ink); stroke: var(--ink); }
+.diagram .node.dw-selected > path, .diagram .node.dw-selected > polygon { stroke: var(--i-ink); stroke-width: 3.5; }
+/* Flow: the Internet, the Host network and the "not in <source>" marker are outside what was observed. */
+.diagram .node.dw-outside > path, .diagram .node.dw-outside > polygon { fill: transparent; stroke-dasharray: 5 3; filter: none; }
+.diagram .node.dw-outside > text:not(.dw-tag) { fill: var(--ink-soft); }
+.diagram rect.dw-tag-neutral { stroke: var(--line-strong); } .diagram text.dw-tag-neutral { fill: var(--ink-soft); }
+/* A step number's ring on a flow arrow: the card behind it, a --line-strong ring, the number in --ink. */
+.diagram .edge > path:not([fill="none"]) { fill: var(--card); stroke: none; }
+.diagram .edge > path ~ path[fill="none"] { stroke: var(--line-strong); }
+.diagram .edge > text[font-weight="bold"] { fill: var(--ink); }
+.diagram .edge.dw-on.dw-now > path:first-of-type { stroke: var(--i-ink); stroke-width: 2.4; }
+.diagram .edge.dw-on.dw-now > polygon { fill: var(--i-ink); stroke: var(--i-ink); }
+.diagram .node.dw-now > path, .diagram .node.dw-now > polygon { stroke: var(--i-ink); stroke-width: 2.4; }
+.diagram.fit.flow svg { width: min(100%, var(--flow-width, 100%)); max-width: none; }
+.diagram svg.dw-sequence [fill="#ffffff"] { fill: light-dark(#ffffff, #17171a); }
+.diagram svg.dw-sequence [stroke="#ffffff"] { stroke: light-dark(#ffffff, #17171a); }
+.diagram svg.dw-sequence [fill="#fafafb"] { fill: light-dark(#fafafb, #0d0d0f); }
+.diagram svg.dw-sequence [stroke="#fafafb"] { stroke: light-dark(#fafafb, #0d0d0f); }
+.diagram svg.dw-sequence [fill="#111114"] { fill: light-dark(#111114, #f2f2f4); }
+.diagram svg.dw-sequence [stroke="#111114"] { stroke: light-dark(#111114, #f2f2f4); }
+.diagram svg.dw-sequence [fill="#52525b"] { fill: light-dark(#52525b, #a8a8b0); }
+.diagram svg.dw-sequence [stroke="#52525b"] { stroke: light-dark(#52525b, #a8a8b0); }
+.diagram svg.dw-sequence [fill="#6b6b73"] { fill: light-dark(#6b6b73, #8b8b93); }
+.diagram svg.dw-sequence [stroke="#6b6b73"] { stroke: light-dark(#6b6b73, #8b8b93); }
+.diagram svg.dw-sequence [fill="#ececee"] { fill: light-dark(#ececee, #202024); }
+.diagram svg.dw-sequence [stroke="#ececee"] { stroke: light-dark(#ececee, #202024); }
+.diagram svg.dw-sequence [fill="#cbcbce"] { fill: light-dark(#cbcbce, #3a3a41); }
+.diagram svg.dw-sequence [stroke="#cbcbce"] { stroke: light-dark(#cbcbce, #3a3a41); }
+.diagram svg.dw-sequence [fill="#dde9f6"] { fill: light-dark(#dde9f6, #0b2139); }
+.diagram svg.dw-sequence [stroke="#dde9f6"] { stroke: light-dark(#dde9f6, #0b2139); }
+.diagram svg.dw-sequence [fill="#acccee"] { fill: light-dark(#acccee, #09396b); }
+.diagram svg.dw-sequence [stroke="#acccee"] { stroke: light-dark(#acccee, #09396b); }
+.diagram svg.dw-sequence [fill="#076bd3"] { fill: light-dark(#076bd3, #0371e0); }
+.diagram svg.dw-sequence [stroke="#076bd3"] { stroke: light-dark(#076bd3, #0371e0); }
+.diagram svg.dw-sequence [fill="#e1edfa"] { fill: light-dark(#e1edfa, #132942); }
+.diagram svg.dw-sequence [stroke="#e1edfa"] { stroke: light-dark(#e1edfa, #132942); }
+.diagram svg.dw-sequence [fill="#2f6b4f"] { fill: light-dark(#2f6b4f, #6fbf95); }
+.diagram svg.dw-sequence [stroke="#2f6b4f"] { stroke: light-dark(#2f6b4f, #6fbf95); }
+.diagram svg.dw-sequence [fill="#e6edea"] { fill: light-dark(#e6edea, #293933); }
+.diagram svg.dw-sequence [stroke="#e6edea"] { stroke: light-dark(#e6edea, #293933); }
+.diagram svg.dw-sequence [fill="#b4741f"] { fill: light-dark(#b4741f, #e0a44f); }
+.diagram svg.dw-sequence [stroke="#b4741f"] { stroke: light-dark(#b4741f, #e0a44f); }
+.diagram svg.dw-sequence [fill="#f6eee4"] { fill: light-dark(#f6eee4, #3f3325); }
+.diagram svg.dw-sequence [stroke="#f6eee4"] { stroke: light-dark(#f6eee4, #3f3325); }
+.diagram svg.dw-sequence [fill="#a4442c"] { fill: light-dark(#a4442c, #e07a5f); }
+.diagram svg.dw-sequence [stroke="#a4442c"] { stroke: light-dark(#a4442c, #e07a5f); }
+.diagram svg.dw-sequence [fill="#f4e9e6"] { fill: light-dark(#f4e9e6, #3f2b28); }
+.diagram svg.dw-sequence [stroke="#f4e9e6"] { stroke: light-dark(#f4e9e6, #3f2b28); }
+.diagram svg.dw-sequence [fill="#245740"] { fill: light-dark(#245740, #8fd4ae); }
+.diagram svg.dw-sequence [stroke="#245740"] { stroke: light-dark(#245740, #8fd4ae); }
+.diagram svg.dw-sequence [fill="#0159b5"] { fill: light-dark(#0159b5, #6ba5f3); }
+.diagram svg.dw-sequence [stroke="#0159b5"] { stroke: light-dark(#0159b5, #6ba5f3); }
+.diagram svg.dw-sequence [fill="#8a3722"] { fill: light-dark(#8a3722, #ec9880); }
+.diagram svg.dw-sequence [stroke="#8a3722"] { stroke: light-dark(#8a3722, #ec9880); }
+.diagram svg.dw-sequence [fill="#8a5714"] { fill: light-dark(#8a5714, #e0a44f); }
+.diagram svg.dw-sequence [stroke="#8a5714"] { stroke: light-dark(#8a5714, #e0a44f); }
+
+.diagram .node { cursor: default; }
+
+.hero { background: var(--bg); color: var(--ink); margin: calc(-1 * var(--s6)) calc(-1 * var(--s4)) var(--s5); padding: var(--s6) var(--s4) var(--s5); border-bottom: 1px solid var(--line); }
+.hero .kicker { font: var(--text-xs)/1.5 var(--mono); color: var(--ink-soft); margin: 0 0 var(--s3); }
+.hero .kicker a { color: var(--ink); }
+.hero .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--success); margin-right: 8px; vertical-align: 1px; }
+.hero h1 { font-family: var(--mono); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 var(--s3); max-width: 24ch; text-wrap: balance; }
+.hero h1 u { text-decoration: underline; text-decoration-color: var(--i); text-decoration-thickness: .12em; text-underline-offset: .12em; }
+.hero .lede { color: var(--ink-soft); max-width: 50ch; margin: 0 0 var(--s3); }
+.hero .back, .hero .visit { color: var(--i-ink); }
+.hero .stats { list-style: none; padding: var(--s3) 0 0; margin: var(--s3) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5em, 1fr)); gap: var(--s2); border-top: 1px solid var(--line); }
+.hero .stats li { font: var(--text-xs)/1.4 var(--mono); color: var(--ink-soft); }
+.hero .stats b { display: block; font-size: var(--text-lg); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* The overview (#243): a drawing of every project, the big ones as cards with their own drawing, the rest in a list. */
+.atlas { display: grid; gap: var(--s3); margin: var(--s4) 0; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.atlas section { border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: var(--s2) var(--s3) var(--s3); }
+.atlas section.base { grid-column: 1 / -1; }
+.atlas p { font: var(--text-xs)/1.5 var(--mono); color: var(--ink-soft); margin: 0 0 var(--s2); }
+.atlas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.atlas li > * { display: block; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--card);
+  padding: var(--s2) var(--s3); color: var(--ink); text-decoration: none; font: var(--text-sm)/1.3 var(--mono); }
+.atlas li > * small { display: block; font-size: var(--text-xs); color: var(--ink-soft); }
+.atlas li > a:hover, .atlas li > a:focus-visible { border-color: var(--i); }
+.atlas .page { border-color: var(--i); border-width: 1.5px; }
+.atlas .private { border-style: dashed; background: transparent; }
+.feat { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.feat li { display: flex; flex-direction: column; }
+.fcard { display: block; flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); color: var(--ink); text-decoration: none; overflow: hidden; }
+.fcard:hover, .fcard:focus-visible { border-color: var(--i); }
+.fcard .thumb { height: 150px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--line);
+  margin: calc(-1 * var(--s4)) calc(-1 * var(--s4)) var(--s3); padding: var(--s3); background: var(--bg); }
+.fcard .thumb svg { display: block; width: 100%; height: 100%; }
+.fcard .kick { display: block; font: var(--text-xs)/1.5 var(--mono); color: var(--ink-soft); }
+.fcard b { display: block; font-size: var(--text-lg); }
+.fcard span { display: block; color: var(--ink-soft); font-size: var(--text-sm); margin-top: var(--s1); }
+.fcard small { display: block; font: var(--text-xs)/1.5 var(--mono); color: var(--ink-soft); margin-top: var(--s1); }
+.fcard small.runs { font: 500 var(--text-xs)/1.5 var(--sans); color: var(--ink); margin-top: var(--s2); }
+.fcard .dot { float: right; margin-top: 6px; }
+.visit { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); }
+.rows { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.rows li { display: flex; flex-wrap: wrap; gap: 0 var(--s3); align-items: baseline; padding: var(--s2) 0; min-height: 44px; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
+.rows b { min-width: 7.5em; font-weight: 600; }
+.rows span { flex: 1; color: var(--ink-soft); min-width: 12em; }
+.rows a { min-height: 44px; display: inline-flex; align-items: center; }
+.log { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); font-size: var(--text-sm); }
+.log li { display: flex; gap: var(--s3); align-items: baseline; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); }
+.log li:last-child { border-bottom: 0; }
+.log code { font: 700 var(--text-sm) var(--mono); width: 1ch; }
+.log .add code { color: var(--diff-added-ink); }
+.log .change code { color: var(--diff-changed-ink); }
+.log .remove code { color: var(--danger-ink); }
+.log time { font: var(--text-xs)/1.5 var(--mono); color: var(--ink-soft); min-width: 4.5em; }
+.log span { flex: 1; }
+
+header.top { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--s3);
+  padding: 0 var(--s4); background: var(--surface-sticky); border-bottom: 1px solid var(--line); }
+header.top .brand { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 600; font-size: var(--text-sm); color: var(--ink); text-decoration: none; min-height: 52px; min-width: 0; }
+header.top .brand img { width: 20px; height: 20px; flex: none; }
+nav.tabs { display: flex; gap: var(--s1); flex: none; max-width: none; padding: 0; border: 0; background: none; }
+nav.tabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border-radius: var(--radius-sm); font-size: var(--text-sm); color: var(--ink-soft); text-decoration: none; }
+nav.tabs a:hover { color: var(--ink); background: var(--surface-hover); }
+nav.tabs a[aria-current] { color: var(--ink); background: var(--surface-active); font-weight: 600; }
+nav.side { display: none; }
+@media (min-width: 960px) {
+  .frame { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
+  nav.side { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 53px; max-height: calc(100vh - 53px); overflow: auto;
+    max-width: none; padding: var(--s4) var(--s3); border: 0; border-right: 1px solid var(--line); background: none; }
+  nav.side p { font: 500 var(--text-xs)/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin: 0 0 var(--s2); padding: 0 10px; }
+  nav.side a { display: flex; align-items: center; min-height: 44px; padding: 6px 10px; border-radius: var(--radius-sm); font-size: var(--text-sm); color: var(--ink); text-decoration: none; }
+  nav.side a:hover { background: var(--surface-hover); }
+  nav.side a[aria-current] { background: var(--i-surface); color: var(--i-ink); font-weight: 500; }
+}
+
+
+.walk { container-type: inline-size; margin: var(--s5) 0 var(--s6); }
+.walk > h2 { font-size: var(--text-xl); margin: 0 0 var(--s1); }
+.walk > .quiet { max-width: 68ch; }
+.walk-player { margin: var(--s3) 0; scroll-margin-top: 57px; }
+.walk-stage { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s1) var(--s2); }
+.walk-stage[hidden], .walk-bars[hidden], .walk-buttons[hidden] { display: none; }
+.walk-stage svg { display: block; width: 100%; max-width: 860px; height: auto; margin-inline: auto; }
+.walk-bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--s1); }
+.walk-bars button { height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+.walk-bars i { display: block; height: 4px; border-radius: 2px; background: var(--line-strong); overflow: hidden; }
+.walk-bars b { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+.walk-words { margin: 0; padding: 0 0 0 1.4em; }
+.walk-words > li { margin-bottom: var(--s4); }
+.walk-words h3 { margin: 0 0 var(--s1); font-size: var(--text-lg); line-height: 1.25; }
+.walk-words p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+.walk-words code { display: block; margin-top: var(--s2); padding: var(--s2) var(--s3); font: 500 var(--text-sm)/1.5 var(--mono); color: var(--diff-added-ink);
+  background: var(--diff-added-surface); border-radius: var(--radius-sm); overflow-wrap: anywhere; }
+.walk-words ul { margin: 0; padding: 0; list-style: none; font-size: 1rem; }
+.walk-words ul li { padding: var(--s1) 0; border-top: 1px solid var(--line); }
+/* Playing: every step shares one cell, so the buttons never move between steps. */
+.walk.on .walk-words { display: grid; list-style: none; padding: 0; }
+.walk.on .walk-words > li { grid-area: 1 / 1; min-width: 0; margin: 0; visibility: hidden; }
+.walk.on .walk-words > li.now { visibility: visible; }
+/* On a phone the buttons stay in reach under the thumb while the player is on screen. */
+.walk-buttons { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: var(--s2); background: var(--bg); padding: var(--s2) 0; }
+.walk-buttons button { font: 500 var(--text-sm)/1.2 var(--sans); min-height: 48px; padding: 0 var(--s2); border: 1px solid var(--line-control); border-radius: var(--radius-control); background: var(--bg); color: var(--ink); cursor: pointer; }
+.walk-buttons button:hover { background: var(--surface-hover); }
+.walk-buttons .play { border-color: transparent; background: var(--i); color: var(--on-i); }
+.walk-buttons .play:hover { background: var(--i-hover); }
+.walk-buttons button:disabled { border-color: transparent; background: var(--i-disabled-bg); color: var(--i-disabled-ink); cursor: default; }
+@container (min-width: 860px) {
+  .walk-player { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; grid-template-rows: auto 1fr auto; column-gap: var(--s5); }
+  .walk-stage { grid-row: 1 / 4; display: grid; align-items: center; padding: var(--s4); }
+  .walk:not(.on) .walk-player { display: block; }
+  .walk-buttons { position: static; }
+}
+.walk .part rect.box { fill: var(--card); stroke: var(--line-strong); }
+.walk .part .name { font: 600 13px var(--sans); fill: var(--ink); }
+.walk .part .kind { font: 400 11px var(--mono); fill: var(--ink-soft); }
+.walk .part .ico { color: var(--ink-soft); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.walk .held { fill: var(--ink-soft); }
+.walk .ring { fill: none; stroke: var(--i-ink); stroke-width: 2; }
+.walk .link { fill: none; stroke: var(--slate); stroke-width: 1.4; }
+.walk .head { fill: var(--slate); }
+.walk .cut .link { stroke: var(--danger); stroke-dasharray: 4 4; }
+.walk .cut .head { fill: var(--danger); }
+.walk .unlinked .link { stroke-dasharray: 4 4; }
+.walk .bead { fill: var(--ink); stroke: var(--card); stroke-width: 2; }
+.walk .bead.bad { fill: var(--danger); }
+.walk .tag rect { fill: var(--card); }
+.walk .tag text { font: 500 11px var(--mono); }
+.walk .tag.create rect, .walk .part.create .box { stroke: var(--diff-added); }
+.walk .tag.create text { fill: var(--diff-added-ink); }
+.walk .tag.update rect, .walk .part.update .box { stroke: var(--diff-changed); }
+.walk .tag.update text { fill: var(--diff-changed-ink); }
+.walk .tag.replace rect, .walk .part.replace .box, .walk .tag.wait rect { stroke: var(--attention); }
+.walk .tag.replace text, .walk .tag.wait text { fill: var(--attention-ink); }
+.walk .part.wait .box { stroke: var(--attention-line); }
+.walk .tag.destroy rect, .walk .part.destroy .box, .walk .tag.stop rect, .walk .part.stop .box, .walk .part.gone .box { stroke: var(--danger); }
+.walk .tag.destroy text, .walk .tag.stop text { fill: var(--danger-ink); }
+.walk .tag.destroy rect, .walk .part.destroy .box, .walk .part.gone .box { stroke-dasharray: 4 3; }
+.walk .part.destroy .name { text-decoration: line-through; }
+.walk .part.gone .name, .walk .part.gone .kind, .walk .part.gone .ico { opacity: .35; }
+
+</style>
+<script>
+// Counts visits with Google Analytics, in the one property every
+// *.brignano.io site reports to (brignano/ai-tools#158), so we can see how many
+// people come back. Only on the public hostname: previews and local copies send
+// nothing. Neither does a browser that opened
+// https://brignano.io/api/visits?count=off, which sets the visits=off cookie.
+(() => {
+  const ID = 'G-QGJLCCQ9X8';
+  if (location.hostname !== 'architecture.brignano.io' || /(^|; )visits=off/.test(document.cookie)) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', ID);
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`;
+  document.head.append(s);
+})();
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../favicon.svg" alt="">Architecture</a>
+  <nav class="tabs" aria-label="Site"><a href="../" aria-current="true">Projects</a><a href="../explore.html">Full map</a></nav>
+</header>
+<div class="frame">
+<nav class="side" aria-label="Projects"><p>Projects</p><a href="../">All projects</a><a href="../driftwood/">driftwood</a><a href="../guidebook/">guidebook</a><a href="../sites/">sites</a></nav>
+<main class="body">
+<a class="back" href="../">‹ All projects</a>
+<h1>Review a change before it ships</h1>
+<p class="lede">A pull request on an AWS system called orders-platform (46 parts), drawn from its Terraform plan before anyone merges it. This is what a reviewer sees on the pull request.</p>
+<section class="walk" id="walk" aria-labelledby="walk-h">
+<h2 id="walk-h">See what a change would break</h2>
+<p class="quiet">One small update to an online shop.</p>
+<div class="walk-player">
+<div class="walk-stage" hidden><svg role="img" aria-label="The system, drawn. Each step is described in words next to it."></svg></div>
+<div class="walk-bars" hidden></div>
+<ol class="walk-words"><li><h3>The shop today</h3><p>The orders service saves every order in the database. Then it tells the parts that finish the job.</p></li><li><h3>Someone suggests a change</h3><p>It adds a queue for payments and runs four copies of the orders service in place of two. Looks routine.</p></li><li><h3>It has one more line</h3><p>The same change encrypts the database. It reads like an easy yes.</p><code>+ storage_encrypted = true</code></li><li><h3>That line wipes the database</h3><p>Amazon can’t encrypt this database where it is. It would be deleted and made again, empty. Without a backup, every saved order is gone.</p></li><li><h3>Meanwhile, the shop stops</h3><p>Until the new database is up, the orders service can’t save new orders. Everything after it sits waiting.</p></li><li><h3>And one alarm goes quiet</h3><p>The change also removes the alarm on failed messages. Failed payments would pile up and nobody would be told.</p></li><li><h3>Caught before it ships</h3><p>None of that happened. Driftwood warned first:</p><ul><li><b>Loses data:</b> the orders database</li><li><b>Removed:</b> the alarm on failed messages</li></ul></li></ol>
+<div class="walk-buttons" hidden><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+</div>
+<p class="quiet">Sample system, simplified from 46 parts to 8.</p>
+<script type="application/json" id="walk-data">{"parts":{"api":{"id":"aws_ecs_service.orders_api","name":"Orders service","words":"2 copies","after":"4 copies","phone":[0,0],"wide":[0,0],"icon":"service","holdsData":false,"verb":"update"},"db":{"id":"aws_db_instance.orders","name":"Orders database","words":"saved orders","called":"the orders database","phone":[1,0],"wide":[0,1],"icon":"database","holdsData":true,"verb":"replace"},"events":{"id":"aws_sns_topic.order_events","name":"Order events","words":"spreads the word","phone":[0,1],"wide":[1,0],"icon":"topic","holdsData":false},"orders":{"id":"aws_sqs_queue.orders","name":"Orders queue","words":"orders to do","phone":[0,2],"wide":[2,0],"icon":"queue","holdsData":false},"payments":{"id":"aws_sqs_queue.payments","name":"Payments queue","words":"payments to do","phone":[1,2],"wide":[2,1],"icon":"queue","holdsData":false,"verb":"create"},"worker":{"id":"aws_lambda_function.order_worker","name":"Order worker","words":"does the work","phone":[0,3],"wide":[3,0],"icon":"function","holdsData":false},"failed":{"id":"aws_sqs_queue.orders_dlq","name":"Failed messages","words":"none waiting","phone":[1,3],"wide":[3,1],"icon":"queue","holdsData":false},"alarm":{"id":"aws_cloudwatch_metric_alarm.dlq_depth","name":"Alarm","words":"tells a person","called":"the alarm on failed messages","phone":[1,4],"wide":[3,2],"icon":"monitoring","holdsData":false,"verb":"destroy"}},"links":[["api","db"],["api","events"],["events","orders"],["events","payments"],["orders","worker"],["orders","failed"],["payments","failed"],["failed","alarm"]],"steps":[{"title":"The shop today","text":"The orders service saves every order in the database. Then it tells the parts that finish the job.","seconds":8,"system":"now","look":[],"plan":[],"send":[{"along":["api","db"],"times":4,"fails":false},{"along":["api","events","orders","worker"],"times":4,"fails":false}],"gone":[],"stopped":{},"waiting":[],"findings":false},{"title":"Someone suggests a change","text":"It adds a queue for payments and runs four copies of the orders service in place of two. Looks routine.","seconds":8,"system":"changed","look":[],"plan":["payments","api"],"send":[],"gone":[],"stopped":{},"waiting":[],"findings":false},{"title":"It has one more line","text":"The same change encrypts the database. It reads like an easy yes.","code":"+ storage_encrypted = true","seconds":6.5,"system":"changed","look":["db"],"plan":[],"send":[],"gone":[],"stopped":{},"waiting":[],"findings":false},{"title":"That line wipes the database","text":"Amazon can’t encrypt this database where it is. It would be deleted and made again, empty. Without a backup, every saved order is gone.","seconds":9,"system":"changed","look":["db"],"plan":["db"],"send":[],"loses":"db","gone":[],"stopped":{},"waiting":[],"findings":false},{"title":"Meanwhile, the shop stops","text":"Until the new database is up, the orders service can’t save new orders. Everything after it sits waiting.","seconds":8.5,"system":"changed","look":[],"plan":["db"],"send":[{"along":["api","db"],"times":2,"fails":true}],"gone":["db"],"stopped":{"api":"can’t save"},"waiting":["events","orders","payments","worker"],"findings":false},{"title":"And one alarm goes quiet","text":"The change also removes the alarm on failed messages. Failed payments would pile up and nobody would be told.","seconds":9,"system":"changed","look":["payments","failed","alarm"],"plan":["alarm"],"send":[{"along":["payments","failed"],"times":4,"fails":true,"counts":"waiting"}],"gone":[],"stopped":{},"waiting":[],"findings":false},{"title":"Caught before it ships","text":"None of that happened. Driftwood warned first:","seconds":10,"system":"now","look":[],"plan":["db","alarm","api","payments"],"send":[{"along":["api","db"],"times":4,"fails":false},{"along":["api","events","orders","worker"],"times":4,"fails":false}],"gone":[],"stopped":{},"waiting":[],"findings":true}],"icons":{"service":"\u003cpath d=\"M12 2.6 20.6 7v10L12 21.4 3.4 17V7Z\"/>\u003cpath d=\"M8.4 12h7.2M12 8.4v7.2\"/>","database":"\u003cellipse cx=\"12\" cy=\"6\" rx=\"8\" ry=\"3.2\"/>\u003cpath d=\"M4 6v12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V6\"/>\u003cpath d=\"M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2\"/>","topic":"\u003ccircle cx=\"12\" cy=\"12\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/>\u003cpath d=\"M8 8.2a5.4 5.4 0 0 0 0 7.6M16 8.2a5.4 5.4 0 0 1 0 7.6\"/>\u003cpath d=\"M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6\"/>","queue":"\u003crect x=\"2.4\" y=\"6\" width=\"19.2\" height=\"12\" rx=\"2\"/>\u003cpath d=\"M8.8 6v12M15.2 6v12\"/>","function":"\u003cpath d=\"M13.6 2.4 5.2 13.6h5.6L10.4 21.6l8.4-11.2h-5.6Z\"/>","monitoring":"\u003cpath d=\"M3.4 3.4v17.2h17.2\"/>\u003cpath d=\"M6.6 16.6 11 11.2l3.4 2.8 5.4-7\"/>"}}</script>
+</section>
+<ul class="counts"><li class="create">+2 added</li><li class="update">~2 changed</li><li class="replace">1 replaced</li><li class="destroy">−1 removed</li></ul>
+<p class="loses" role="note"><b>Loses data:</b> shop-orders-prod (RDS) is deleted and made again, so what it holds is gone unless backed up.</p>
+<h2>What this change touches</h2>
+<div class="figure diagram" data-title="What the change touches in orders-platform"><div role="img" aria-label="What the change touches in orders-platform"><svg style="max-width:989px" width="742pt" height="447pt"
+ viewBox="0.00 0.00 742.00 447.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs><pattern id="dw-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#cbcbce"/></pattern></defs>
+<rect class="dw-canvas" width="742.00" height="447.00" fill="#fafafb"/>
+<rect class="dw-canvas" width="742.00" height="447.00" fill="url(#dw-grid)"/>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 425.6)">
+<title>terraform</title>
+<polygon fill="#fafafb" stroke="none" points="-21.6,21.6 -21.6,-425.6 720.4,-425.6 720.4,21.6 -21.6,21.6"/>
+<g id="clust1" class="cluster">
+<title>cluster_0</title>
+<path fill="#dde9f6" stroke="#acccee" d="M20,-8C20,-8 250.6,-8 250.6,-8 256.6,-8 262.6,-14 262.6,-20 262.6,-20 262.6,-87 262.6,-87 262.6,-93 256.6,-99 250.6,-99 250.6,-99 20,-99 20,-99 14,-99 8,-93 8,-87 8,-87 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-87" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">cloudwatch</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_1</title>
+<path fill="#dde9f6" stroke="#acccee" d="M300.6,-305C300.6,-305 469.2,-305 469.2,-305 475.2,-305 481.2,-311 481.2,-317 481.2,-317 481.2,-384 481.2,-384 481.2,-390 475.2,-396 469.2,-396 469.2,-396 300.6,-396 300.6,-396 294.6,-396 288.6,-390 288.6,-384 288.6,-384 288.6,-317 288.6,-317 288.6,-311 294.6,-305 300.6,-305"/>
+<text xml:space="preserve" text-anchor="start" x="296.6" y="-384" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">db</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_2</title>
+<path fill="#dde9f6" stroke="#acccee" d="M55.5,-305C55.5,-305 215.1,-305 215.1,-305 221.1,-305 227.1,-311 227.1,-317 227.1,-317 227.1,-384 227.1,-384 227.1,-390 221.1,-396 215.1,-396 215.1,-396 55.5,-396 55.5,-396 49.5,-396 43.5,-390 43.5,-384 43.5,-384 43.5,-317 43.5,-317 43.5,-311 49.5,-305 55.5,-305"/>
+<text xml:space="preserve" text-anchor="start" x="51.5" y="-384" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">ecs</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_3</title>
+<path fill="#dde9f6" stroke="#acccee" d="M30,-107C30,-107 240.6,-107 240.6,-107 246.6,-107 252.6,-113 252.6,-119 252.6,-119 252.6,-186 252.6,-186 252.6,-192 246.6,-198 240.6,-198 240.6,-198 30,-198 30,-198 24,-198 18,-192 18,-186 18,-186 18,-119 18,-119 18,-113 24,-107 30,-107"/>
+<text xml:space="preserve" text-anchor="start" x="26" y="-186" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">iam</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_4</title>
+<path fill="#dde9f6" stroke="#acccee" d="M520.7,-206C520.7,-206 677.3,-206 677.3,-206 683.3,-206 689.3,-212 689.3,-218 689.3,-218 689.3,-285 689.3,-285 689.3,-291 683.3,-297 677.3,-297 677.3,-297 520.7,-297 520.7,-297 514.7,-297 508.7,-291 508.7,-285 508.7,-285 508.7,-218 508.7,-218 508.7,-212 514.7,-206 520.7,-206"/>
+<text xml:space="preserve" text-anchor="start" x="516.7" y="-285" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">kms</text>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_5</title>
+<path fill="#dde9f6" stroke="#acccee" d="M42.59,-206C42.59,-206 473.2,-206 473.2,-206 479.2,-206 485.2,-212 485.2,-218 485.2,-218 485.2,-285 485.2,-285 485.2,-291 479.2,-297 473.2,-297 473.2,-297 42.59,-297 42.59,-297 36.59,-297 30.59,-291 30.59,-285 30.59,-285 30.59,-218 30.59,-218 30.59,-212 36.59,-206 42.59,-206"/>
+<text xml:space="preserve" text-anchor="start" x="38.59" y="-285" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">sns</text>
+</g>
+<g id="clust7" class="cluster">
+<title>cluster_6</title>
+<path fill="#dde9f6" stroke="#acccee" d="M306.1,-107C306.1,-107 678.8,-107 678.8,-107 684.8,-107 690.8,-113 690.8,-119 690.8,-119 690.8,-186 690.8,-186 690.8,-192 684.8,-198 678.8,-198 678.8,-198 306.1,-198 306.1,-198 300.1,-198 294.1,-192 294.1,-186 294.1,-186 294.1,-119 294.1,-119 294.1,-113 300.1,-107 306.1,-107"/>
+<text xml:space="preserve" text-anchor="start" x="302.1" y="-186" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">sqs</text>
+</g>
+<g id="edge9" class="edge">
+<title>aws_cloudwatch_metric_alarm.dlq_depth&#45;&gt;aws_sns_topic.order_events</title>
+<path fill="none" stroke="#a4442c" stroke-width="1.6" stroke-dasharray="5,2" d="M214.13,-66.45C232.2,-74.68 249.85,-85.87 262.6,-101 293.03,-137.1 257.65,-168.34 288.6,-204 292.95,-209.01 298.04,-213.39 303.57,-217.21"/>
+<polygon fill="#a4442c" stroke="#a4442c" stroke-width="1.6" points="302.07,-219.16 309.3,-220.81 304.67,-215.01 302.07,-219.16"/>
+</g>
+<g id="edge10" class="edge">
+<title>aws_cloudwatch_metric_alarm.dlq_depth&#45;&gt;aws_sqs_queue.orders_dlq</title>
+<path fill="none" stroke="#a4442c" stroke-width="1.6" stroke-dasharray="5,2" d="M247.28,-63.14C316.13,-75.1 406.23,-92.03 485.2,-111 496.82,-113.79 509.03,-117.03 520.95,-120.37"/>
+<polygon fill="#a4442c" stroke="#a4442c" stroke-width="1.6" points="520.26,-122.72 527.66,-122.28 521.59,-118.01 520.26,-122.72"/>
+</g>
+<g id="edge1" class="edge">
+<title>aws_db_instance.orders&#45;&gt;aws_kms_key.data</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M443.87,-320.52C457.55,-315.1 471.99,-309.08 485.2,-303 508.17,-292.42 533.05,-279.37 553.58,-268.14"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="554.53,-270.42 559.48,-264.9 552.17,-266.12 554.53,-270.42"/>
+</g>
+<g id="edge2" class="edge">
+<title>aws_iam_role_policy.orders_api&#45;&gt;aws_sns_topic.order_events</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M190.03,-165.48C229.23,-181.16 282.41,-202.42 323.15,-218.71"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="322.17,-220.96 329.58,-221.28 323.99,-216.41 322.17,-220.96"/>
+</g>
+<g id="edge3" class="edge">
+<title>aws_iam_role_policy.orders_api&#45;&gt;aws_sqs_queue.payments</title>
+<path fill="none" stroke="#2f6b4f" stroke-width="2.2" d="M237.37,-144C257.86,-144 279.22,-144 299.09,-144"/>
+<polygon fill="#2f6b4f" stroke="#2f6b4f" stroke-width="2.2" points="299,-146.45 306,-144 299,-141.55 299,-146.45"/>
+</g>
+<g id="edge4" class="edge">
+<title>aws_sns_topic_subscription.payments&#45;&gt;aws_sns_topic.order_events</title>
+<path fill="none" stroke="#2f6b4f" stroke-width="2.2" d="M224.64,-243C245.86,-243 268.6,-243 290.06,-243"/>
+<polygon fill="#2f6b4f" stroke="#2f6b4f" stroke-width="2.2" points="289.82,-245.45 296.82,-243 289.82,-240.55 289.82,-245.45"/>
+</g>
+<g id="edge5" class="edge">
+<title>aws_sns_topic_subscription.payments&#45;&gt;aws_sqs_queue.payments</title>
+<path fill="none" stroke="#2f6b4f" stroke-width="2.2" d="M212.79,-221.54C229.39,-216.28 246.72,-210.33 262.6,-204 287.23,-194.18 313.73,-181.35 335.65,-170.08"/>
+<polygon fill="#2f6b4f" stroke="#2f6b4f" stroke-width="2.2" points="336.71,-172.29 341.79,-166.89 334.45,-167.94 336.71,-172.29"/>
+</g>
+<g id="edge6" class="edge">
+<title>aws_sns_topic.order_events&#45;&gt;aws_kms_key.data</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M469.42,-243C484.78,-243 500.8,-243 516.1,-243"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="515.86,-245.45 522.86,-243 515.86,-240.55 515.86,-245.45"/>
+</g>
+<g id="edge7" class="edge">
+<title>aws_sqs_queue.payments&#45;&gt;aws_kms_key.data</title>
+<path fill="none" stroke="#2f6b4f" stroke-width="2.2" d="M428.59,-165.42C452.11,-177.07 481.89,-191.6 508.7,-204 518.58,-208.57 529.12,-213.3 539.39,-217.83"/>
+<polygon fill="#2f6b4f" stroke="#2f6b4f" stroke-width="2.2" points="538.26,-220.01 545.65,-220.58 540.23,-215.52 538.26,-220.01"/>
+</g>
+<g id="edge8" class="edge">
+<title>aws_sqs_queue.payments&#45;&gt;aws_sqs_queue.orders_dlq</title>
+<path fill="none" stroke="#2f6b4f" stroke-width="2.2" d="M460.38,-144C477.34,-144 495.49,-144 512.86,-144"/>
+<polygon fill="#2f6b4f" stroke="#2f6b4f" stroke-width="2.2" points="512.65,-146.45 519.65,-144 512.65,-141.55 512.65,-146.45"/>
+</g>
+<!-- aws_cloudwatch_metric_alarm.dlq_depth -->
+<g id="node1" class="node">
+<title>aws_cloudwatch_metric_alarm.dlq_depth</title>
+<path fill="#ffffff" stroke="#a4442c" stroke-width="1.8" stroke-dasharray="5,2" d="M234.6,-65.6C234.6,-65.6 36,-65.6 36,-65.6 30,-65.6 24,-59.6 24,-53.6 24,-53.6 24,-36.4 24,-36.4 24,-30.4 30,-24.4 36,-24.4 36,-24.4 234.6,-24.4 234.6,-24.4 240.6,-24.4 246.6,-30.4 246.6,-36.4 246.6,-36.4 246.6,-53.6 246.6,-53.6 246.6,-59.6 240.6,-65.6 234.6,-65.6"/>
+<g class="driftwood-icon" transform="translate(35.8 -54.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 3.4v17.2h17.2"/><path d="M6.6 16.6 11 11.2l3.4 2.8 5.4-7"/></g>
+<text xml:space="preserve" text-anchor="start" x="64.8" y="-48.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;orders&#45;dlq&#45;not&#45;empty</text>
+<text xml:space="preserve" text-anchor="start" x="64.8" y="-34.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_cloudwatch_metric_alarm</text>
+<rect class="dw-tag dw-tag-removed" x="182.6" y="-72.1" width="54" height="13" rx="3" fill="#ffffff" stroke="#a4442c"/>
+<text class="dw-tag dw-tag-removed" text-anchor="middle" x="209.6" y="-62.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8" font-weight="500" fill="#8a3722">- destroy</text>
+</g>
+<!-- aws_sns_topic.order_events -->
+<g id="node7" class="node">
+<title>aws_sns_topic.order_events</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M457.2,-263.6C457.2,-263.6 312.6,-263.6 312.6,-263.6 306.6,-263.6 300.6,-257.6 300.6,-251.6 300.6,-251.6 300.6,-234.4 300.6,-234.4 300.6,-228.4 306.6,-222.4 312.6,-222.4 312.6,-222.4 457.2,-222.4 457.2,-222.4 463.2,-222.4 469.2,-228.4 469.2,-234.4 469.2,-234.4 469.2,-251.6 469.2,-251.6 469.2,-257.6 463.2,-263.6 457.2,-263.6"/>
+<g class="driftwood-icon" transform="translate(312.4 -252.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M8 8.2a5.4 5.4 0 0 0 0 7.6M16 8.2a5.4 5.4 0 0 1 0 7.6"/><path d="M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/></g>
+<text xml:space="preserve" text-anchor="start" x="341.4" y="-246.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;order&#45;events</text>
+<text xml:space="preserve" text-anchor="start" x="341.4" y="-232.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_sns_topic</text>
+</g>
+<!-- aws_sqs_queue.orders_dlq -->
+<g id="node8" class="node">
+<title>aws_sqs_queue.orders_dlq</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M662.8,-164.6C662.8,-164.6 535.2,-164.6 535.2,-164.6 529.2,-164.6 523.2,-158.6 523.2,-152.6 523.2,-152.6 523.2,-135.4 523.2,-135.4 523.2,-129.4 529.2,-123.4 535.2,-123.4 535.2,-123.4 662.8,-123.4 662.8,-123.4 668.8,-123.4 674.8,-129.4 674.8,-135.4 674.8,-135.4 674.8,-152.6 674.8,-152.6 674.8,-158.6 668.8,-164.6 662.8,-164.6"/>
+<g class="driftwood-icon" transform="translate(535 -153.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="6" width="19.2" height="12" rx="2"/><path d="M8.8 6v12M15.2 6v12"/></g>
+<text xml:space="preserve" text-anchor="start" x="564" y="-147.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;orders&#45;dlq</text>
+<text xml:space="preserve" text-anchor="start" x="564" y="-133.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_sqs_queue</text>
+</g>
+<!-- aws_db_instance.orders -->
+<g id="node2" class="node">
+<title>aws_db_instance.orders</title>
+<path fill="#ffffff" stroke="#b4741f" stroke-width="1.8" d="M453.2,-362.6C453.2,-362.6 316.6,-362.6 316.6,-362.6 310.6,-362.6 304.6,-356.6 304.6,-350.6 304.6,-350.6 304.6,-333.4 304.6,-333.4 304.6,-327.4 310.6,-321.4 316.6,-321.4 316.6,-321.4 453.2,-321.4 453.2,-321.4 459.2,-321.4 465.2,-327.4 465.2,-333.4 465.2,-333.4 465.2,-350.6 465.2,-350.6 465.2,-356.6 459.2,-362.6 453.2,-362.6"/>
+<g class="driftwood-icon" transform="translate(316.4 -351.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3.2"/><path d="M4 6v12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V6"/><path d="M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="345.4" y="-345.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;orders&#45;prod</text>
+<text xml:space="preserve" text-anchor="start" x="345.4" y="-331.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_db_instance</text>
+<rect class="dw-tag dw-tag-replaced" x="392.2" y="-369.1" width="63" height="13" rx="3" fill="#ffffff" stroke="#b4741f"/>
+<text class="dw-tag dw-tag-replaced" text-anchor="middle" x="423.7" y="-359.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8" font-weight="500" fill="#8a5714">-/+ replace</text>
+</g>
+<!-- aws_kms_key.data -->
+<g id="node5" class="node">
+<title>aws_kms_key.data</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M661.3,-263.6C661.3,-263.6 536.7,-263.6 536.7,-263.6 530.7,-263.6 524.7,-257.6 524.7,-251.6 524.7,-251.6 524.7,-234.4 524.7,-234.4 524.7,-228.4 530.7,-222.4 536.7,-222.4 536.7,-222.4 661.3,-222.4 661.3,-222.4 667.3,-222.4 673.3,-228.4 673.3,-234.4 673.3,-234.4 673.3,-251.6 673.3,-251.6 673.3,-257.6 667.3,-263.6 661.3,-263.6"/>
+<g class="driftwood-icon" transform="translate(536.5 -252.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.4" cy="8.4" r="4.6"/><path d="M11.7 11.7 20.4 20.4M15.6 19.2l2-2M18.1 16.7l2-2"/></g>
+<text xml:space="preserve" text-anchor="start" x="565.5" y="-246.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;prod&#45;data</text>
+<text xml:space="preserve" text-anchor="start" x="565.5" y="-232.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_kms_key</text>
+</g>
+<!-- aws_ecs_service.orders_api -->
+<g id="node3" class="node">
+<title>aws_ecs_service.orders_api</title>
+<path fill="#ffffff" stroke="#076bd3" stroke-width="1.8" d="M199.1,-362.6C199.1,-362.6 71.5,-362.6 71.5,-362.6 65.5,-362.6 59.5,-356.6 59.5,-350.6 59.5,-350.6 59.5,-333.4 59.5,-333.4 59.5,-327.4 65.5,-321.4 71.5,-321.4 71.5,-321.4 199.1,-321.4 199.1,-321.4 205.1,-321.4 211.1,-327.4 211.1,-333.4 211.1,-333.4 211.1,-350.6 211.1,-350.6 211.1,-356.6 205.1,-362.6 199.1,-362.6"/>
+<g class="driftwood-icon" transform="translate(71.3 -351.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.6 7v10L12 21.4 3.4 17V7Z"/><path d="M8.4 12h7.2M12 8.4v7.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="100.3" y="-345.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;orders&#45;api</text>
+<text xml:space="preserve" text-anchor="start" x="100.3" y="-331.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_ecs_service</text>
+<rect class="dw-tag dw-tag-changed" x="152.1" y="-369.1" width="49" height="13" rx="3" fill="#ffffff" stroke="#076bd3"/>
+<text class="dw-tag dw-tag-changed" text-anchor="middle" x="176.6" y="-359.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8" font-weight="500" fill="#0159b5">~ update</text>
+</g>
+<!-- aws_iam_role_policy.orders_api -->
+<g id="node4" class="node">
+<title>aws_iam_role_policy.orders_api</title>
+<path fill="#ffffff" stroke="#076bd3" stroke-width="1.8" d="M224.6,-164.6C224.6,-164.6 46,-164.6 46,-164.6 40,-164.6 34,-158.6 34,-152.6 34,-152.6 34,-135.4 34,-135.4 34,-129.4 40,-123.4 46,-123.4 46,-123.4 224.6,-123.4 224.6,-123.4 230.6,-123.4 236.6,-129.4 236.6,-135.4 236.6,-135.4 236.6,-152.6 236.6,-152.6 236.6,-158.6 230.6,-164.6 224.6,-164.6"/>
+<g class="driftwood-icon" transform="translate(45.8 -153.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="3.2" width="18.4" height="17.6" rx="3"/><circle cx="12" cy="10.2" r="2.9"/><path d="M7.2 17.9a4.9 4.9 0 0 1 9.6 0"/></g>
+<text xml:space="preserve" text-anchor="start" x="74.8" y="-147.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;orders&#45;api&#45;publish</text>
+<text xml:space="preserve" text-anchor="start" x="74.8" y="-133.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_iam_role_policy</text>
+<rect class="dw-tag dw-tag-changed" x="177.6" y="-171.1" width="49" height="13" rx="3" fill="#ffffff" stroke="#076bd3"/>
+<text class="dw-tag dw-tag-changed" text-anchor="middle" x="202.1" y="-161.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8" font-weight="500" fill="#0159b5">~ update</text>
+</g>
+<!-- aws_sqs_queue.payments -->
+<g id="node9" class="node">
+<title>aws_sqs_queue.payments</title>
+<path fill="#ffffff" stroke="#2f6b4f" stroke-width="1.8" d="M447.7,-164.6C447.7,-164.6 322.1,-164.6 322.1,-164.6 316.1,-164.6 310.1,-158.6 310.1,-152.6 310.1,-152.6 310.1,-135.4 310.1,-135.4 310.1,-129.4 316.1,-123.4 322.1,-123.4 322.1,-123.4 447.7,-123.4 447.7,-123.4 453.7,-123.4 459.7,-129.4 459.7,-135.4 459.7,-135.4 459.7,-152.6 459.7,-152.6 459.7,-158.6 453.7,-164.6 447.7,-164.6"/>
+<g class="driftwood-icon" transform="translate(321.9 -153.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="6" width="19.2" height="12" rx="2"/><path d="M8.8 6v12M15.2 6v12"/></g>
+<text xml:space="preserve" text-anchor="start" x="350.9" y="-147.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;payments</text>
+<text xml:space="preserve" text-anchor="start" x="350.9" y="-133.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_sqs_queue</text>
+<rect class="dw-tag dw-tag-added" x="400.7" y="-171.1" width="49" height="13" rx="3" fill="#ffffff" stroke="#2f6b4f"/>
+<text class="dw-tag dw-tag-added" text-anchor="middle" x="425.2" y="-161.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8" font-weight="500" fill="#245740">+ create</text>
+</g>
+<!-- aws_sns_topic_subscription.payments -->
+<g id="node6" class="node">
+<title>aws_sns_topic_subscription.payments</title>
+<path fill="#ffffff" stroke="#2f6b4f" stroke-width="1.8" d="M212.01,-263.6C212.01,-263.6 58.59,-263.6 58.59,-263.6 52.59,-263.6 46.59,-257.6 46.59,-251.6 46.59,-251.6 46.59,-234.4 46.59,-234.4 46.59,-228.4 52.59,-222.4 58.59,-222.4 58.59,-222.4 212.01,-222.4 212.01,-222.4 218.01,-222.4 224.01,-228.4 224.01,-234.4 224.01,-234.4 224.01,-251.6 224.01,-251.6 224.01,-257.6 218.01,-263.6 212.01,-263.6"/>
+<g class="driftwood-icon" transform="translate(58.39 -252.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M8 8.2a5.4 5.4 0 0 0 0 7.6M16 8.2a5.4 5.4 0 0 1 0 7.6"/><path d="M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/></g>
+<text xml:space="preserve" text-anchor="start" x="87.39" y="-246.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">payments</text>
+<text xml:space="preserve" text-anchor="start" x="87.39" y="-232.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_sns_topic_subscription</text>
+<rect class="dw-tag dw-tag-added" x="165.01" y="-270.1" width="49" height="13" rx="3" fill="#ffffff" stroke="#2f6b4f"/>
+<text class="dw-tag dw-tag-added" text-anchor="middle" x="189.51" y="-260.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8" font-weight="500" fill="#245740">+ create</text>
+</g>
+</g>
+</svg>
+</div>
+<button class="full" type="button">Full screen<span class="sr">: What the change touches in orders-platform</span></button></div>
+<p class="quiet">Green is added, blue changed, amber replaced, dashed red removed. Parts with no colour are drawn because the change connects to them.</p>
+<div class="verbs"><section><h2>Added</h2><ul><li>payments<small>SNS subscription</small></li><li>shop-payments<small>SQS</small></li></ul></section><section><h2>Changed</h2><ul><li>shop-orders-api<small>ECS service</small></li><li>shop-orders-api-publish<small>IAM policy</small></li></ul></section><section><h2>Replaced</h2><ul><li>shop-orders-prod<small>RDS</small></li></ul></section><section><h2>Removed</h2><ul><li>shop-orders-dlq-not-empty<small>CloudWatch alarm</small></li></ul></section></div>
+<h2>See it on a bigger system</h2>
+<p class="quiet">The whole of orders-platform once this change is applied.</p>
+<div class="figure diagram" data-title="The whole orders-platform after the change"><div role="img" aria-label="The whole orders-platform after the change"><svg style="max-width:2344px" width="1758pt" height="509pt"
+ viewBox="0.00 0.00 1758.00 509.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs><pattern id="dw-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#cbcbce"/></pattern></defs>
+<rect class="dw-canvas" width="1758.00" height="509.00" fill="#fafafb"/>
+<rect class="dw-canvas" width="1758.00" height="509.00" fill="url(#dw-grid)"/>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 487.8)">
+<title>terraform</title>
+<polygon fill="#fafafb" stroke="none" points="-21.6,21.6 -21.6,-487.8 1736.2,-487.8 1736.2,21.6 -21.6,21.6"/>
+<g id="edge1" class="edge">
+<title>aws_acm_certificate.edge&#45;&gt;aws_route53_zone.primary</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M867.23,-305.67C879.07,-309.14 890.81,-313.1 901.8,-317.6 927.83,-328.26 931.67,-336.16 955.8,-350.6 986.22,-368.81 1020.72,-389.02 1047.2,-404.44"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1045.73,-406.42 1053.01,-407.82 1048.19,-402.18 1045.73,-406.42"/>
+</g>
+<g id="edge2" class="edge">
+<title>aws_cloudfront_distribution.cdn&#45;&gt;aws_acm_certificate.edge</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M465.14,-107.51C491.3,-142.96 549.41,-214.61 616.2,-251.6 622.16,-254.9 628.44,-257.87 634.9,-260.55"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="633.6,-262.67 641.01,-262.95 635.39,-258.11 633.6,-262.67"/>
+</g>
+<g id="edge3" class="edge">
+<title>aws_cloudfront_distribution.cdn&#45;&gt;aws_s3_bucket.assets</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M562.32,-86.6C587.32,-86.6 613.92,-86.6 639.19,-86.6"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="639.04,-89.05 646.04,-86.6 639.04,-84.15 639.04,-89.05"/>
+</g>
+<g id="edge4" class="edge">
+<title>aws_cloudfront_distribution.cdn&#45;&gt;aws_wafv2_web_acl.edge</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M548.57,-65.54C590.92,-56.45 639.78,-45.97 679.64,-37.41"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="680.05,-39.83 686.38,-35.97 679.02,-35.04 680.05,-39.83"/>
+</g>
+<g id="edge5" class="edge">
+<title>aws_db_instance.orders&#45;&gt;aws_secretsmanager_secret.db_password</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M839.61,-152.6C885.3,-152.6 943.06,-152.6 991.66,-152.6"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="991.64,-155.05 998.64,-152.6 991.64,-150.15 991.64,-155.05"/>
+</g>
+<g id="edge6" class="edge">
+<title>aws_ecs_service.orders_api&#45;&gt;aws_ecs_cluster.main</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M835.09,-234.49C856.74,-239.5 880.32,-245.36 901.8,-251.6 944.12,-263.88 990.87,-280.21 1027.27,-293.55"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1026.37,-295.82 1033.78,-295.94 1028.06,-291.23 1026.37,-295.82"/>
+</g>
+<g id="edge7" class="edge">
+<title>aws_ecs_service.orders_api&#45;&gt;aws_secretsmanager_secret.db_password</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M835.02,-203.62C881.58,-194.33 941.92,-182.28 992.28,-172.23"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="992.58,-174.67 998.96,-170.89 991.62,-169.86 992.58,-174.67"/>
+</g>
+<g id="edge8" class="edge">
+<title>aws_ecs_service.orders_api&#45;&gt;aws_sns_topic.order_events</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M835.02,-218.6C883.47,-218.6 946.86,-218.6 998.38,-218.6"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="998.21,-221.05 1005.21,-218.6 998.21,-216.15 998.21,-221.05"/>
+</g>
+<g id="edge9" class="edge">
+<title>aws_ecs_service.storefront&#45;&gt;aws_ecs_cluster.main</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M834.61,-343.15C890.28,-337.6 965.84,-330.05 1020.43,-324.6"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1020.62,-327.05 1027.34,-323.91 1020.14,-322.17 1020.62,-327.05"/>
+</g>
+<g id="edge10" class="edge">
+<title>aws_lambda_function.order_worker&#45;&gt;aws_dynamodb_table.carts</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M1177.01,-86.6C1220.96,-86.6 1274.31,-86.6 1317.13,-86.6"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1316.88,-89.05 1323.88,-86.6 1316.88,-84.15 1316.88,-89.05"/>
+</g>
+<g id="edge11" class="edge">
+<title>aws_lambda_function.order_worker&#45;&gt;aws_s3_bucket.uploads</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M1177.01,-68.13C1211.93,-60.49 1252.77,-51.55 1289.56,-43.5"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1289.89,-45.93 1296.21,-42.04 1288.85,-41.15 1289.89,-45.93"/>
+</g>
+<g id="edge12" class="edge">
+<title>aws_lambda_function.order_worker&#45;&gt;aws_sqs_queue.orders</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M1177.01,-105.07C1223.02,-115.14 1279.32,-127.46 1323.07,-137.03"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1322.38,-139.39 1329.74,-138.49 1323.43,-134.6 1322.38,-139.39"/>
+</g>
+<g id="edge13" class="edge">
+<title>aws_lb_listener.https&#45;&gt;aws_acm_certificate.edge</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M511.91,-337.4C551.77,-328.85 604.75,-317.48 651.34,-307.48"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="651.71,-309.91 658.04,-306.05 650.68,-305.12 651.71,-309.91"/>
+</g>
+<g id="edge14" class="edge">
+<title>aws_lb_listener.https&#45;&gt;aws_ecs_service.storefront</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M511.91,-350.6C558.66,-350.6 623.46,-350.6 674.84,-350.6"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="674.62,-353.05 681.62,-350.6 674.62,-348.15 674.62,-353.05"/>
+</g>
+<g id="edge15" class="edge">
+<title>aws_lb_listener.https&#45;&gt;aws_lb.api</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M511.91,-363.8C560.59,-374.24 628.84,-388.89 681.12,-400.1"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="680.38,-402.45 687.74,-401.52 681.41,-397.66 680.38,-402.45"/>
+</g>
+<g id="edge16" class="edge">
+<title>aws_route53_record.apex&#45;&gt;aws_cloudfront_distribution.cdn</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M282.81,-86.6C297.78,-86.6 312.92,-86.6 327.64,-86.6"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="327.59,-89.05 334.59,-86.6 327.59,-84.15 327.59,-89.05"/>
+</g>
+<g id="edge17" class="edge">
+<title>aws_route53_record.api&#45;&gt;aws_lb.api</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M546.04,-436.58C589.34,-432.5 639.86,-427.74 680.71,-423.89"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="680.88,-426.33 687.62,-423.24 680.42,-421.45 680.88,-426.33"/>
+</g>
+<g id="edge18" class="edge">
+<title>aws_route53_record.api&#45;&gt;aws_route53_zone.primary</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M545.96,-448.3C568.96,-448.84 593.46,-449.33 616.2,-449.6 743.12,-451.13 775.04,-456.3 901.8,-449.6 916.45,-448.83 931.71,-447.72 946.93,-446.41"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="946.96,-448.87 953.72,-445.81 946.53,-443.99 946.96,-448.87"/>
+</g>
+<g id="edge19" class="edge">
+<title>aws_sns_topic.order_events&#45;&gt;aws_sqs_queue.orders</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M1176.21,-200.3C1222.23,-190.23 1278.75,-177.86 1322.7,-168.25"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1323.09,-170.67 1329.41,-166.78 1322.05,-165.88 1323.09,-170.67"/>
+</g>
+<g id="edge20" class="edge">
+<title>aws_sns_topic.order_events&#45;&gt;aws_sqs_queue.payments</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M1176.21,-218.6C1218.37,-218.6 1269.34,-218.6 1311.39,-218.6"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1311.28,-221.05 1318.28,-218.6 1311.28,-216.15 1311.28,-221.05"/>
+</g>
+<g id="edge21" class="edge">
+<title>aws_sqs_queue.orders&#45;&gt;aws_sqs_queue.orders_dlq</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M1459.36,-161.23C1488.37,-165.19 1523.16,-169.94 1554.3,-174.19"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1553.63,-176.58 1560.9,-175.1 1554.29,-171.72 1553.63,-176.58"/>
+</g>
+<g id="edge22" class="edge">
+<title>aws_sqs_queue.payments&#45;&gt;aws_sqs_queue.orders_dlq</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M1470.33,-208.47C1496.85,-204.85 1526.92,-200.74 1554.19,-197.02"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1554.31,-199.48 1560.91,-196.1 1553.64,-194.62 1554.31,-199.48"/>
+</g>
+<!-- aws_acm_certificate.edge -->
+<g id="node1" class="node">
+<title>aws_acm_certificate.edge</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M889.8,-305.2C889.8,-305.2 628.2,-305.2 628.2,-305.2 622.2,-305.2 616.2,-299.2 616.2,-293.2 616.2,-293.2 616.2,-276 616.2,-276 616.2,-270 622.2,-264 628.2,-264 628.2,-264 889.8,-264 889.8,-264 895.8,-264 901.8,-270 901.8,-276 901.8,-276 901.8,-293.2 901.8,-293.2 901.8,-299.2 895.8,-305.2 889.8,-305.2"/>
+<g class="driftwood-icon" transform="translate(628 -294.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6.1"/><path d="M8.4 14.2v7.3L12 19.4l3.6 2.1v-7.3"/><path d="M9.7 9l1.7 1.8 3-3.4"/></g>
+<text xml:space="preserve" text-anchor="start" x="657" y="-288.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">acm certificate · shop.example.com</text>
+<text xml:space="preserve" text-anchor="start" x="657" y="-273.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_acm_certificate</text>
+</g>
+<!-- aws_route53_zone.primary -->
+<g id="node14" class="node">
+<title>aws_route53_zone.primary</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1215.4,-450.2C1215.4,-450.2 967.8,-450.2 967.8,-450.2 961.8,-450.2 955.8,-444.2 955.8,-438.2 955.8,-438.2 955.8,-421 955.8,-421 955.8,-415 961.8,-409 967.8,-409 967.8,-409 1215.4,-409 1215.4,-409 1221.4,-409 1227.4,-415 1227.4,-421 1227.4,-421 1227.4,-438.2 1227.4,-438.2 1227.4,-444.2 1221.4,-450.2 1215.4,-450.2"/>
+<g class="driftwood-icon" transform="translate(967.6 -439.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.2 12h17.6M5 7h14M5 17h14"/></g>
+<text xml:space="preserve" text-anchor="start" x="996.6" y="-433.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">route53 zone · shop.example.com</text>
+<text xml:space="preserve" text-anchor="start" x="996.6" y="-418.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_route53_zone</text>
+</g>
+<!-- aws_cloudfront_distribution.cdn -->
+<g id="node2" class="node">
+<title>aws_cloudfront_distribution.cdn</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M550.2,-107.2C550.2,-107.2 348.6,-107.2 348.6,-107.2 342.6,-107.2 336.6,-101.2 336.6,-95.2 336.6,-95.2 336.6,-78 336.6,-78 336.6,-72 342.6,-66 348.6,-66 348.6,-66 550.2,-66 550.2,-66 556.2,-66 562.2,-72 562.2,-78 562.2,-78 562.2,-95.2 562.2,-95.2 562.2,-101.2 556.2,-107.2 550.2,-107.2"/>
+<g class="driftwood-icon" transform="translate(348.4 -96.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 8.4V4M12 15.6V20M8.9 10.2 5.1 8M15.1 13.8l3.8 2.2M8.9 13.8 5.1 16M15.1 10.2 18.9 8"/><circle cx="12" cy="3" r="1.6"/><circle cx="12" cy="21" r="1.6"/><circle cx="3.9" cy="7.3" r="1.6"/><circle cx="20.1" cy="16.7" r="1.6"/><circle cx="3.9" cy="16.7" r="1.6"/><circle cx="20.1" cy="7.3" r="1.6"/></g>
+<text xml:space="preserve" text-anchor="start" x="377.4" y="-90.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">d29fexample.cloudfront.net</text>
+<text xml:space="preserve" text-anchor="start" x="377.4" y="-75.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_cloudfront_distribution</text>
+</g>
+<!-- aws_s3_bucket.assets -->
+<g id="node15" class="node">
+<title>aws_s3_bucket.assets</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M857.8,-107.2C857.8,-107.2 660.2,-107.2 660.2,-107.2 654.2,-107.2 648.2,-101.2 648.2,-95.2 648.2,-95.2 648.2,-78 648.2,-78 648.2,-72 654.2,-66 660.2,-66 660.2,-66 857.8,-66 857.8,-66 863.8,-66 869.8,-72 869.8,-78 869.8,-78 869.8,-95.2 869.8,-95.2 869.8,-101.2 863.8,-107.2 857.8,-107.2"/>
+<g class="driftwood-icon" transform="translate(660 -96.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.2" rx="8" ry="2.6"/><path d="M4 6.2 5.9 19a6.2 6.2 0 0 0 12.2 0L20 6.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="689" y="-90.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;example&#45;com&#45;assets</text>
+<text xml:space="preserve" text-anchor="start" x="689" y="-75.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_s3_bucket</text>
+</g>
+<!-- aws_wafv2_web_acl.edge -->
+<g id="node22" class="node">
+<title>aws_wafv2_web_acl.edge</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M817.8,-41.2C817.8,-41.2 700.2,-41.2 700.2,-41.2 694.2,-41.2 688.2,-35.2 688.2,-29.2 688.2,-29.2 688.2,-12 688.2,-12 688.2,-6 694.2,0 700.2,0 700.2,0 817.8,0 817.8,0 823.8,0 829.8,-6 829.8,-12 829.8,-12 829.8,-29.2 829.8,-29.2 829.8,-35.2 823.8,-41.2 817.8,-41.2"/>
+<g class="driftwood-icon" transform="translate(700 -30.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20 5.4v6.2c0 4.9-3.4 8-8 9.9-4.6-1.9-8-5-8-9.9V5.4Z"/><path d="M8.4 12.1 11 14.7l4.6-5"/></g>
+<text xml:space="preserve" text-anchor="start" x="729" y="-24.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;edge&#45;acl</text>
+<text xml:space="preserve" text-anchor="start" x="729" y="-9.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_wafv2_web_acl</text>
+</g>
+<!-- aws_db_instance.orders -->
+<g id="node3" class="node">
+<title>aws_db_instance.orders</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M827.3,-173.2C827.3,-173.2 690.7,-173.2 690.7,-173.2 684.7,-173.2 678.7,-167.2 678.7,-161.2 678.7,-161.2 678.7,-144 678.7,-144 678.7,-138 684.7,-132 690.7,-132 690.7,-132 827.3,-132 827.3,-132 833.3,-132 839.3,-138 839.3,-144 839.3,-144 839.3,-161.2 839.3,-161.2 839.3,-167.2 833.3,-173.2 827.3,-173.2"/>
+<g class="driftwood-icon" transform="translate(690.5 -162.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3.2"/><path d="M4 6v12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V6"/><path d="M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="719.5" y="-156.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;orders&#45;prod</text>
+<text xml:space="preserve" text-anchor="start" x="719.5" y="-141.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_db_instance</text>
+</g>
+<!-- aws_secretsmanager_secret.db_password -->
+<g id="node17" class="node">
+<title>aws_secretsmanager_secret.db_password</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1170.4,-173.2C1170.4,-173.2 1012.8,-173.2 1012.8,-173.2 1006.8,-173.2 1000.8,-167.2 1000.8,-161.2 1000.8,-161.2 1000.8,-144 1000.8,-144 1000.8,-138 1006.8,-132 1012.8,-132 1012.8,-132 1170.4,-132 1170.4,-132 1176.4,-132 1182.4,-138 1182.4,-144 1182.4,-144 1182.4,-161.2 1182.4,-161.2 1182.4,-167.2 1176.4,-173.2 1170.4,-173.2"/>
+<g class="driftwood-icon" transform="translate(1012.6 -162.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.4" cy="8.4" r="4.6"/><path d="M11.7 11.7 20.4 20.4M15.6 19.2l2-2M18.1 16.7l2-2"/></g>
+<text xml:space="preserve" text-anchor="start" x="1041.6" y="-156.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop/prod/orders&#45;db</text>
+<text xml:space="preserve" text-anchor="start" x="1041.6" y="-141.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_secretsmanager_secret</text>
+</g>
+<!-- aws_dynamodb_table.carts -->
+<g id="node4" class="node">
+<title>aws_dynamodb_table.carts</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1452.71,-107.2C1452.71,-107.2 1337.69,-107.2 1337.69,-107.2 1331.69,-107.2 1325.69,-101.2 1325.69,-95.2 1325.69,-95.2 1325.69,-78 1325.69,-78 1325.69,-72 1331.69,-66 1337.69,-66 1337.69,-66 1452.71,-66 1452.71,-66 1458.71,-66 1464.71,-72 1464.71,-78 1464.71,-78 1464.71,-95.2 1464.71,-95.2 1464.71,-101.2 1458.71,-107.2 1452.71,-107.2"/>
+<g class="driftwood-icon" transform="translate(1337.49 -96.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3.2"/><path d="M4 6v12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V6"/><path d="M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="1366.49" y="-90.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;carts</text>
+<text xml:space="preserve" text-anchor="start" x="1366.49" y="-75.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_dynamodb_table</text>
+</g>
+<!-- aws_ecs_cluster.main -->
+<g id="node5" class="node">
+<title>aws_ecs_cluster.main</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1141.91,-338.2C1141.91,-338.2 1041.29,-338.2 1041.29,-338.2 1035.29,-338.2 1029.29,-332.2 1029.29,-326.2 1029.29,-326.2 1029.29,-309 1029.29,-309 1029.29,-303 1035.29,-297 1041.29,-297 1041.29,-297 1141.91,-297 1141.91,-297 1147.91,-297 1153.91,-303 1153.91,-309 1153.91,-309 1153.91,-326.2 1153.91,-326.2 1153.91,-332.2 1147.91,-338.2 1141.91,-338.2"/>
+<g class="driftwood-icon" transform="translate(1041.09 -327.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.6 7v10L12 21.4 3.4 17V7Z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 8.8V4.6M14.8 13.8l3.6 2.1M9.2 13.8l-3.6 2.1"/></g>
+<text xml:space="preserve" text-anchor="start" x="1070.09" y="-321.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;prod</text>
+<text xml:space="preserve" text-anchor="start" x="1070.09" y="-306.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_ecs_cluster</text>
+</g>
+<!-- aws_ecs_service.orders_api -->
+<g id="node6" class="node">
+<title>aws_ecs_service.orders_api</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M822.8,-239.2C822.8,-239.2 695.2,-239.2 695.2,-239.2 689.2,-239.2 683.2,-233.2 683.2,-227.2 683.2,-227.2 683.2,-210 683.2,-210 683.2,-204 689.2,-198 695.2,-198 695.2,-198 822.8,-198 822.8,-198 828.8,-198 834.8,-204 834.8,-210 834.8,-210 834.8,-227.2 834.8,-227.2 834.8,-233.2 828.8,-239.2 822.8,-239.2"/>
+<g class="driftwood-icon" transform="translate(695 -228.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.6 7v10L12 21.4 3.4 17V7Z"/><path d="M8.4 12h7.2M12 8.4v7.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="724" y="-222.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;orders&#45;api</text>
+<text xml:space="preserve" text-anchor="start" x="724" y="-207.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_ecs_service</text>
+</g>
+<!-- aws_sns_topic.order_events -->
+<g id="node18" class="node">
+<title>aws_sns_topic.order_events</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1163.9,-239.2C1163.9,-239.2 1019.3,-239.2 1019.3,-239.2 1013.3,-239.2 1007.3,-233.2 1007.3,-227.2 1007.3,-227.2 1007.3,-210 1007.3,-210 1007.3,-204 1013.3,-198 1019.3,-198 1019.3,-198 1163.9,-198 1163.9,-198 1169.9,-198 1175.9,-204 1175.9,-210 1175.9,-210 1175.9,-227.2 1175.9,-227.2 1175.9,-233.2 1169.9,-239.2 1163.9,-239.2"/>
+<g class="driftwood-icon" transform="translate(1019.1 -228.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M8 8.2a5.4 5.4 0 0 0 0 7.6M16 8.2a5.4 5.4 0 0 1 0 7.6"/><path d="M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/></g>
+<text xml:space="preserve" text-anchor="start" x="1048.1" y="-222.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;order&#45;events</text>
+<text xml:space="preserve" text-anchor="start" x="1048.1" y="-207.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_sns_topic</text>
+</g>
+<!-- aws_ecs_service.storefront -->
+<g id="node7" class="node">
+<title>aws_ecs_service.storefront</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M822.3,-371.2C822.3,-371.2 695.7,-371.2 695.7,-371.2 689.7,-371.2 683.7,-365.2 683.7,-359.2 683.7,-359.2 683.7,-342 683.7,-342 683.7,-336 689.7,-330 695.7,-330 695.7,-330 822.3,-330 822.3,-330 828.3,-330 834.3,-336 834.3,-342 834.3,-342 834.3,-359.2 834.3,-359.2 834.3,-365.2 828.3,-371.2 822.3,-371.2"/>
+<g class="driftwood-icon" transform="translate(695.5 -360.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.6 7v10L12 21.4 3.4 17V7Z"/><path d="M8.4 12h7.2M12 8.4v7.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="724.5" y="-354.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;storefront</text>
+<text xml:space="preserve" text-anchor="start" x="724.5" y="-339.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_ecs_service</text>
+</g>
+<!-- aws_elasticache_cluster.sessions -->
+<g id="node8" class="node">
+<title>aws_elasticache_cluster.sessions</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M210.81,-173.2C210.81,-173.2 71.79,-173.2 71.79,-173.2 65.79,-173.2 59.79,-167.2 59.79,-161.2 59.79,-161.2 59.79,-144 59.79,-144 59.79,-138 65.79,-132 71.79,-132 71.79,-132 210.81,-132 210.81,-132 216.81,-132 222.81,-138 222.81,-144 222.81,-144 222.81,-161.2 222.81,-161.2 222.81,-167.2 216.81,-173.2 210.81,-173.2"/>
+<g class="driftwood-icon" transform="translate(71.59 -162.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.6" y="9.6" width="4.8" height="4.8" rx="1"/><path d="M9.2 6V2.8M14.8 6V2.8M9.2 18v3.2M14.8 18v3.2M6 9.2H2.8M6 14.8H2.8M18 9.2h3.2M18 14.8h3.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="100.59" y="-156.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;sessions</text>
+<text xml:space="preserve" text-anchor="start" x="100.59" y="-141.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_elasticache_cluster</text>
+</g>
+<!-- aws_lambda_function.order_worker -->
+<g id="node9" class="node">
+<title>aws_lambda_function.order_worker</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1164.9,-107.2C1164.9,-107.2 1018.3,-107.2 1018.3,-107.2 1012.3,-107.2 1006.3,-101.2 1006.3,-95.2 1006.3,-95.2 1006.3,-78 1006.3,-78 1006.3,-72 1012.3,-66 1018.3,-66 1018.3,-66 1164.9,-66 1164.9,-66 1170.9,-66 1176.9,-72 1176.9,-78 1176.9,-78 1176.9,-95.2 1176.9,-95.2 1176.9,-101.2 1170.9,-107.2 1164.9,-107.2"/>
+<g class="driftwood-icon" transform="translate(1018.1 -96.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 2.4 5.2 13.6h5.6L10.4 21.6l8.4-11.2h-5.6Z"/></g>
+<text xml:space="preserve" text-anchor="start" x="1047.1" y="-90.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;order&#45;worker</text>
+<text xml:space="preserve" text-anchor="start" x="1047.1" y="-75.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_lambda_function</text>
+</g>
+<!-- aws_s3_bucket.uploads -->
+<g id="node16" class="node">
+<title>aws_s3_bucket.uploads</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1497,-41.2C1497,-41.2 1293.4,-41.2 1293.4,-41.2 1287.4,-41.2 1281.4,-35.2 1281.4,-29.2 1281.4,-29.2 1281.4,-12 1281.4,-12 1281.4,-6 1287.4,0 1293.4,0 1293.4,0 1497,0 1497,0 1503,0 1509,-6 1509,-12 1509,-12 1509,-29.2 1509,-29.2 1509,-35.2 1503,-41.2 1497,-41.2"/>
+<g class="driftwood-icon" transform="translate(1293.2 -30.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.2" rx="8" ry="2.6"/><path d="M4 6.2 5.9 19a6.2 6.2 0 0 0 12.2 0L20 6.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="1322.2" y="-24.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;example&#45;com&#45;uploads</text>
+<text xml:space="preserve" text-anchor="start" x="1322.2" y="-9.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_s3_bucket</text>
+</g>
+<!-- aws_sqs_queue.orders -->
+<g id="node19" class="node">
+<title>aws_sqs_queue.orders</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1447,-173.2C1447,-173.2 1343.4,-173.2 1343.4,-173.2 1337.4,-173.2 1331.4,-167.2 1331.4,-161.2 1331.4,-161.2 1331.4,-144 1331.4,-144 1331.4,-138 1337.4,-132 1343.4,-132 1343.4,-132 1447,-132 1447,-132 1453,-132 1459,-138 1459,-144 1459,-144 1459,-161.2 1459,-161.2 1459,-167.2 1453,-173.2 1447,-173.2"/>
+<g class="driftwood-icon" transform="translate(1343.2 -162.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="6" width="19.2" height="12" rx="2"/><path d="M8.8 6v12M15.2 6v12"/></g>
+<text xml:space="preserve" text-anchor="start" x="1372.2" y="-156.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;orders</text>
+<text xml:space="preserve" text-anchor="start" x="1372.2" y="-141.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_sqs_queue</text>
+</g>
+<!-- aws_lb_listener.https -->
+<g id="node10" class="node">
+<title>aws_lb_listener.https</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M499.71,-371.2C499.71,-371.2 399.09,-371.2 399.09,-371.2 393.09,-371.2 387.09,-365.2 387.09,-359.2 387.09,-359.2 387.09,-342 387.09,-342 387.09,-336 393.09,-330 399.09,-330 399.09,-330 499.71,-330 499.71,-330 505.71,-330 511.71,-336 511.71,-342 511.71,-342 511.71,-359.2 511.71,-359.2 511.71,-365.2 505.71,-371.2 499.71,-371.2"/>
+<g class="driftwood-icon" transform="translate(398.89 -360.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="5" rx="1.5"/><path d="M12 7.5v3M4 13.5v-3h16v3M12 10.5v3"/><rect x="1.5" y="13.5" width="5" height="5" rx="1.5"/><rect x="9.5" y="13.5" width="5" height="5" rx="1.5"/><rect x="17.5" y="13.5" width="5" height="5" rx="1.5"/></g>
+<text xml:space="preserve" text-anchor="start" x="427.89" y="-354.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">https</text>
+<text xml:space="preserve" text-anchor="start" x="427.89" y="-339.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_lb_listener</text>
+</g>
+<!-- aws_lb.api -->
+<g id="node11" class="node">
+<title>aws_lb.api</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M816.3,-437.2C816.3,-437.2 701.7,-437.2 701.7,-437.2 695.7,-437.2 689.7,-431.2 689.7,-425.2 689.7,-425.2 689.7,-408 689.7,-408 689.7,-402 695.7,-396 701.7,-396 701.7,-396 816.3,-396 816.3,-396 822.3,-396 828.3,-402 828.3,-408 828.3,-408 828.3,-425.2 828.3,-425.2 828.3,-431.2 822.3,-437.2 816.3,-437.2"/>
+<g class="driftwood-icon" transform="translate(701.5 -426.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="5" rx="1.5"/><path d="M12 7.5v3M4 13.5v-3h16v3M12 10.5v3"/><rect x="1.5" y="13.5" width="5" height="5" rx="1.5"/><rect x="9.5" y="13.5" width="5" height="5" rx="1.5"/><rect x="17.5" y="13.5" width="5" height="5" rx="1.5"/></g>
+<text xml:space="preserve" text-anchor="start" x="730.5" y="-420.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;prod&#45;alb</text>
+<text xml:space="preserve" text-anchor="start" x="730.5" y="-405.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_lb</text>
+</g>
+<!-- aws_route53_record.apex -->
+<g id="node12" class="node">
+<title>aws_route53_record.apex</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M270.6,-107.2C270.6,-107.2 12,-107.2 12,-107.2 6,-107.2 0,-101.2 0,-95.2 0,-95.2 0,-78 0,-78 0,-72 6,-66 12,-66 12,-66 270.6,-66 270.6,-66 276.6,-66 282.6,-72 282.6,-78 282.6,-78 282.6,-95.2 282.6,-95.2 282.6,-101.2 276.6,-107.2 270.6,-107.2"/>
+<g class="driftwood-icon" transform="translate(11.8 -96.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.2 12h17.6M5 7h14M5 17h14"/></g>
+<text xml:space="preserve" text-anchor="start" x="40.8" y="-90.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">route53 record · shop.example.com</text>
+<text xml:space="preserve" text-anchor="start" x="40.8" y="-75.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_route53_record</text>
+</g>
+<!-- aws_route53_record.api -->
+<g id="node13" class="node">
+<title>aws_route53_record.api</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M533.7,-466.2C533.7,-466.2 365.1,-466.2 365.1,-466.2 359.1,-466.2 353.1,-460.2 353.1,-454.2 353.1,-454.2 353.1,-437 353.1,-437 353.1,-431 359.1,-425 365.1,-425 365.1,-425 533.7,-425 533.7,-425 539.7,-425 545.7,-431 545.7,-437 545.7,-437 545.7,-454.2 545.7,-454.2 545.7,-460.2 539.7,-466.2 533.7,-466.2"/>
+<g class="driftwood-icon" transform="translate(364.9 -455.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.2 12h17.6M5 7h14M5 17h14"/></g>
+<text xml:space="preserve" text-anchor="start" x="393.9" y="-449.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">api.shop.example.com</text>
+<text xml:space="preserve" text-anchor="start" x="393.9" y="-434.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_route53_record</text>
+</g>
+<!-- aws_sqs_queue.payments -->
+<g id="node21" class="node">
+<title>aws_sqs_queue.payments</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1458,-239.2C1458,-239.2 1332.4,-239.2 1332.4,-239.2 1326.4,-239.2 1320.4,-233.2 1320.4,-227.2 1320.4,-227.2 1320.4,-210 1320.4,-210 1320.4,-204 1326.4,-198 1332.4,-198 1332.4,-198 1458,-198 1458,-198 1464,-198 1470,-204 1470,-210 1470,-210 1470,-227.2 1470,-227.2 1470,-233.2 1464,-239.2 1458,-239.2"/>
+<g class="driftwood-icon" transform="translate(1332.2 -228.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="6" width="19.2" height="12" rx="2"/><path d="M8.8 6v12M15.2 6v12"/></g>
+<text xml:space="preserve" text-anchor="start" x="1361.2" y="-222.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;payments</text>
+<text xml:space="preserve" text-anchor="start" x="1361.2" y="-207.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_sqs_queue</text>
+</g>
+<!-- aws_sqs_queue.orders_dlq -->
+<g id="node20" class="node">
+<title>aws_sqs_queue.orders_dlq</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1702.6,-206.2C1702.6,-206.2 1575,-206.2 1575,-206.2 1569,-206.2 1563,-200.2 1563,-194.2 1563,-194.2 1563,-177 1563,-177 1563,-171 1569,-165 1575,-165 1575,-165 1702.6,-165 1702.6,-165 1708.6,-165 1714.6,-171 1714.6,-177 1714.6,-177 1714.6,-194.2 1714.6,-194.2 1714.6,-200.2 1708.6,-206.2 1702.6,-206.2"/>
+<g class="driftwood-icon" transform="translate(1574.8 -195.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="6" width="19.2" height="12" rx="2"/><path d="M8.8 6v12M15.2 6v12"/></g>
+<text xml:space="preserve" text-anchor="start" x="1603.8" y="-189.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">shop&#45;orders&#45;dlq</text>
+<text xml:space="preserve" text-anchor="start" x="1603.8" y="-174.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">aws_sqs_queue</text>
+</g>
+</g>
+</svg>
+</div>
+<button class="full" type="button">Full screen<span class="sr">: The whole orders-platform after the change</span></button></div>
+<footer class="foot">
+  <p>Drawn from the code by <a href="https://driftwood.brignano.io">Driftwood</a>.</p>
+  <p>Draw your own: <code>npx @brignano/driftwood scan --site</code></p>
+  <p>This page counts visits with Google Analytics, which uses a cookie. <a href="https://brignano.io/api/visits?count=off">Don't count me</a>.</p>
+</footer>
+</main>
+</div>
+<dialog class="sheet" id="sheet" aria-label="Picture, full screen">
+<div class="sheet-bar"><b></b><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="fit">Fit</button><button type="button" data-close aria-label="Close">✕</button></div>
+<div class="sheet-stage diagram"></div>
+<div class="sheet-steps" hidden><button type="button" data-step="-1">◀ Back</button><span aria-live="polite"></span><button type="button" data-step="1">Next ▶</button></div>
+</dialog>
+<script>(function () {
+  var t = document.getElementById('redrawn'); if (!t) return;
+  var d = new Date(t.getAttribute('datetime')); if (isNaN(d)) return;
+  var now = new Date(), day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+  var diff = Math.round((day(now) - day(d)) / 864e5);
+  var time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  var when = diff === 0 ? 'today' : diff === 1 ? 'yesterday' : d.toLocaleDateString([], { month: 'short', day: 'numeric', year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric' });
+  t.textContent = when + ', ' + time;
+})();</script>
+<script>(function () {
+  // Zoom a request's picture to the parts it moves through and fade the rest (#244).
+  // Done once the picture is on screen, from where the parts were drawn.
+  function focus(req) {
+    var fig = req.querySelector('.figure'), svg = fig && fig.querySelector('svg');
+    if (!svg || svg.getAttribute('data-focused')) return;
+    var s = svg.getBoundingClientRect(), vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!s.width || !vb || !vb.width) return;
+    var want = {};
+    req.querySelectorAll('.steps li').forEach(function (li) { want[li.getAttribute('data-from')] = 1; want[li.getAttribute('data-to')] = 1; });
+    var k = vb.width / s.width, box = null;
+    svg.querySelectorAll('g.node').forEach(function (g) {
+      var t = g.querySelector('title'); if (!t || !want[t.textContent]) return;
+      g.classList.add('on-path');
+      var r = g.getBoundingClientRect(), x = vb.x + (r.left - s.left) * k, y = vb.y + (r.top - s.top) * k;
+      box = box ? [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x + r.width * k), Math.max(box[3], y + r.height * k)] : [x, y, x + r.width * k, y + r.height * k];
+    });
+    svg.querySelectorAll('g.edge').forEach(function (g) {
+      var t = g.querySelector('title'), p = t ? t.textContent.split('->') : [];
+      if (p.length === 2 && want[p[0]] && want[p[1]]) g.classList.add('on-path');
+    });
+    if (!box) return;
+    var pad = 24, w = box[2] - box[0] + 2 * pad, h = box[3] - box[1] + 2 * pad;
+    // Only zoom when it helps: a request that already fills the picture stays as drawn.
+    if (w * h > vb.width * vb.height * 0.6) { svg.setAttribute('data-focused', '1'); fig.classList.add('focus'); return; }
+    svg.setAttribute('viewBox', [box[0] - pad, box[1] - pad, w, h].map(function (n) { return +n.toFixed(1); }).join(' '));
+    svg.style.maxWidth = ''; svg.removeAttribute('height'); svg.removeAttribute('width');
+    svg.setAttribute('data-focused', '1');
+    fig.classList.add('focus');
+  }
+  function shown() { document.querySelectorAll('section.req:not([hidden])').forEach(focus); }
+  var buttons = document.querySelectorAll('.picker button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      buttons.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      document.querySelectorAll('section.req').forEach(function (r) { r.hidden = r.id !== b.getAttribute('aria-controls'); });
+      shown();
+    });
+  });
+  if (document.readyState === 'complete') shown(); else window.addEventListener('load', shown);
+  var sheet = document.getElementById('sheet');
+  if (!sheet || !sheet.showModal) return;
+  var stage = sheet.querySelector('.sheet-stage'), title = sheet.querySelector('.sheet-bar b');
+  var bar = sheet.querySelector('.sheet-steps'), label = bar.querySelector('span');
+  var back = sheet.querySelector('[data-step="-1"]'), next = sheet.querySelector('[data-step="1"]');
+  var svg = null, fit = null, view = null, steps = [], at = -1, opener = null;
+  function setView(v) { view = v; svg.setAttribute('viewBox', v.map(function (n) { return +n.toFixed(2); }).join(' ')); }
+  function toSvg(x, y) {
+    var r = svg.getBoundingClientRect(), k = Math.min(r.width / view[2], r.height / view[3]);
+    return { x: view[0] + (x - r.left - (r.width - view[2] * k) / 2) / k, y: view[1] + (y - r.top - (r.height - view[3] * k) / 2) / k, k: k };
+  }
+  function zoomBy(f, cx, cy) {
+    var w = Math.min(fit[2] * 2, Math.max(fit[2] / 12, view[2] / f)); f = view[2] / w;
+    var r = svg.getBoundingClientRect();
+    var p = toSvg(cx === undefined ? r.left + r.width / 2 : cx, cy === undefined ? r.top + r.height / 2 : cy);
+    setView([p.x - (p.x - view[0]) / f, p.y - (p.y - view[1]) / f, view[2] / f, view[3] / f]);
+  }
+  function light() {
+    svg.querySelectorAll('.dw-on, .dw-now').forEach(function (n) { n.classList.remove('dw-on', 'dw-now'); });
+    svg.classList.toggle('dw-focus', at >= 0);
+    var nodes = {};
+    svg.querySelectorAll('g.node').forEach(function (g) { var t = g.querySelector('title'); if (t) nodes[t.textContent] = g; });
+    steps.slice(0, at + 1).forEach(function (s, i) {
+      var now = i === at;
+      [s.from, s.to].forEach(function (id) { if (nodes[id]) nodes[id].classList.add('dw-on'); });
+      if (now && nodes[s.to]) nodes[s.to].classList.add('dw-now');
+      svg.querySelectorAll('g.edge').forEach(function (g) {
+        var t = g.querySelector('title');
+        if (t && t.textContent === s.from + '->' + s.to) { g.classList.add('dw-on'); if (now) g.classList.add('dw-now'); }
+      });
+    });
+    label.textContent = at < 0 ? steps.length + ' steps. Press Next to follow the request.' : 'Step ' + (at + 1) + ' of ' + steps.length + ': ' + steps[at].text;
+    back.disabled = at < 0; next.disabled = at >= steps.length - 1;
+    // A button that disables itself would drop keyboard focus to the page.
+    if (next.disabled && document.activeElement === next) back.focus();
+    if (back.disabled && document.activeElement === back) next.focus();
+  }
+  function open(fig) {
+    opener = document.activeElement;
+    var src = fig.querySelector('svg');
+    if (!src) return;
+    svg = src.cloneNode(true);
+    svg.removeAttribute('style'); svg.removeAttribute('width'); svg.removeAttribute('height');
+    stage.replaceChildren(svg);
+    stage.classList.toggle('focus', fig.classList.contains('focus'));
+    title.textContent = fig.getAttribute('data-title') || '';
+    var req = fig.closest('.req');
+    steps = req ? Array.from(req.querySelectorAll('.steps li')).map(function (li) {
+      return { from: li.getAttribute('data-from'), to: li.getAttribute('data-to'), text: (li.querySelector('.n + span') || li).textContent };
+    }) : [];
+    at = -1; bar.hidden = !steps.length;
+    sheet.showModal();
+    fit = (svg.getAttribute('viewBox') || '0 0 100 100').split(/[ ,]+/).map(Number); setView(fit.slice());
+    // It opens on the request's first step, already lit (#244).
+    if (steps.length) { at = 0; light(); }
+  }
+  document.querySelectorAll('.figure').forEach(function (f) {
+    f.addEventListener('click', function () { open(f); });
+  });
+  sheet.querySelector('[data-close]').addEventListener('click', function () { sheet.close(); });
+  sheet.querySelector('[data-zoom="in"]').addEventListener('click', function () { zoomBy(1.4); });
+  sheet.querySelector('[data-zoom="out"]').addEventListener('click', function () { zoomBy(1 / 1.4); });
+  sheet.querySelector('[data-zoom="fit"]').addEventListener('click', function () { setView(fit.slice()); });
+  back.addEventListener('click', function () { at = Math.max(-1, at - 1); light(); });
+  next.addEventListener('click', function () { at = Math.min(steps.length - 1, at + 1); light(); });
+  sheet.addEventListener('close', function () { if (opener && opener.focus) opener.focus(); });
+  sheet.addEventListener('keydown', function (e) {
+    if (e.key === '+' || e.key === '=') zoomBy(1.4); else if (e.key === '-') zoomBy(1 / 1.4); else if (e.key === '0') setView(fit.slice());
+    else if (steps.length && e.key === 'ArrowRight') next.click(); else if (steps.length && e.key === 'ArrowLeft') back.click();
+  });
+  var pts = new Map(), pinch = 0;
+  function dist() { var a = Array.from(pts.values()); return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
+  stage.addEventListener('pointerdown', function (e) { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); pinch = pts.size === 2 ? dist() : 0; try { stage.setPointerCapture(e.pointerId); } catch (x) {} });
+  stage.addEventListener('pointermove', function (e) {
+    var prev = pts.get(e.pointerId); if (!prev || !svg) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { var d = dist(), a = Array.from(pts.values()); if (pinch) zoomBy(d / pinch, (a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2); pinch = d; return; }
+    var k = toSvg(0, 0).k; setView([view[0] - (e.clientX - prev.x) / k, view[1] - (e.clientY - prev.y) / k, view[2], view[3]]);
+  });
+  function up(e) { pts.delete(e.pointerId); pinch = 0; }
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', function (e) { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * (e.deltaMode === 1 ? 16 : 1) * 0.0015), e.clientX, e.clientY); }, { passive: false });
+})();</script>
+<script>(function () {
+  var root = document.getElementById('walk'), source = document.getElementById('walk-data');
+  if (!root || !source || !window.ResizeObserver) return;
+  var W = JSON.parse(source.textContent), P = W.parts, S = W.steps, NS = 'http://www.w3.org/2000/svg', HELD = 9;
+  var TAG = { create: '+ added', update: '~ changed', replace: '\u00B1 replaced', destroy: '\u2212 removed' };
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function one(q) { return root.querySelector(q); }
+  var stage = one('.walk-stage'), svg = stage.querySelector('svg'), barBox = one('.walk-bars');
+  var words = Array.from(one('.walk-words').children), back = one('.prev'), play = one('.play'), next = one('.next');
+
+  function clamp(x) { return Math.max(0, Math.min(1, x)); }
+  function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); }
+  function el(parent, name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    parent.append(e);
+    return e;
+  }
+
+  // ---- The drawing, built once per screen shape ----
+  var node, link, beads, screen = '';
+  function route(a, b) {
+    if (a.col === b.col) return ['M' + a.cx + ' ' + a.b + 'V' + (b.y - 6), 90, b.cx, b.y];
+    if (a.row === b.row) return ['M' + a.r + ' ' + a.cy + 'H' + (b.x - 6), 0, b.x, b.cy];
+    // Along, then down onto the top of it, unless another part is in the way there.
+    var clear = b.row > a.row && !Object.keys(node).some(function (k) { var p = node[k].p; return p.col === b.col && p.row >= a.row && p.row < b.row; });
+    if (clear) return ['M' + a.r + ' ' + a.cy + 'H' + (b.cx - 6) + 'q6 0 6 6V' + (b.y - 6), 90, b.cx, b.y];
+    var mid = b.x - (b.gap / 2), s = b.row > a.row ? 6 : -6;
+    return ['M' + a.r + ' ' + a.cy + 'H' + (mid - 6) + 'q6 0 6 ' + s + 'V' + (b.cy - s) + 'q0 ' + s + ' 6 ' + s + 'H' + (b.x - 6), 0, b.x, b.cy];
+  }
+  function build(shape) {
+    screen = shape; svg.replaceChildren();
+    var phone = shape === 'phone', w = phone ? 156 : 166, h = phone ? 50 : 58, tall = phone ? 70 : 84, gap = phone ? 24 : 32;
+    var keys = Object.keys(P), cols = 0, rows = [], y = phone ? 13 : 16, tops = [];
+    keys.forEach(function (k) {
+      var at = P[k][shape]; cols = Math.max(cols, at[0] + 1);
+      rows[at[1]] = Math.max(rows[at[1]] || 0, P[k].holdsData ? tall : h);
+    });
+    for (var i = 0; i < rows.length; i++) { tops[i] = y; y += phone ? Math.max(h + 21, (rows[i] || 0) + 10) : 126; }
+    var last = rows.length - 1;
+    svg.setAttribute('viewBox', '0 0 ' + (cols * (w + gap) - gap + 8) + ' ' + (tops[last] + rows[last] + (phone ? 4 : 14)));
+    var lines = el(svg, 'g', {});
+    node = {}; link = {};
+    keys.forEach(function (k) {
+      var at = P[k][shape], x = 4 + at[0] * (w + gap), t = tops[at[1]], H = P[k].holdsData ? tall : h;
+      var p = { col: at[0], row: at[1], x: x, y: t, r: x + w, b: t + H, cx: x + w / 2, cy: t + h / 2, gap: gap };
+      var g = el(svg, 'g', { class: 'part' }), n = { g: g, p: p, held: [] };
+      el(g, 'rect', { class: 'box', x: x, y: t, width: w, height: H, rx: 12 });
+      el(g, 'g', { class: 'ico', transform: 'translate(' + (x + 9) + ' ' + (p.cy - 10) + ') scale(.84)' }).innerHTML = W.icons[P[k].icon];
+      el(g, 'text', { class: 'name', x: x + 36, y: p.cy - 2 }, P[k].name);
+      n.kind = el(g, 'text', { class: 'kind', x: x + 36, y: p.cy + 13 }, P[k].words);
+      if (P[k].holdsData) for (var i = 0; i < HELD; i++) n.held.push(el(g, 'rect', { class: 'held', x: x + 12 + i * ((w - 32) / (HELD - 1)), y: p.b - 18, width: 8, height: 8, rx: 2 }));
+      n.ring = el(g, 'rect', { class: 'ring', x: x - 3, y: t - 3, width: w + 6, height: H + 6, rx: 15 });
+      n.tag = el(g, 'g', {}); n.tagBox = el(n.tag, 'rect', { rx: 5, height: 18, y: t - 10 }); n.tagText = el(n.tag, 'text', { y: t + 3, 'text-anchor': 'middle' });
+      node[k] = n;
+    });
+    W.links.forEach(function (l) {
+      var r = route(node[l[0]].p, node[l[1]].p), g = el(lines, 'g', {});
+      var line = el(g, 'path', { d: r[0], class: 'link' });
+      el(g, 'path', { d: 'M0 0L-7 -3.5V3.5Z', class: 'head', transform: 'translate(' + r[2] + ' ' + r[3] + ') rotate(' + r[1] + ')' });
+      link[l.join('>')] = { g: g, line: line, len: line.getTotalLength(), from: l[0], to: l[1] };
+    });
+    beads = []; for (var b = 0; b < 16; b++) beads.push(el(svg, 'circle', { class: 'bead', r: 5.5 }));
+  }
+
+  // ---- What one moment looks like ----
+  function draw(i, t) {
+    var s = S[i], before = S[i - 1], arriving = s.system === 'changed' && (!before || before.system === 'now');
+    var look = {}, moving = [], k;
+    for (k in P) look[k] = { on: P[k].verb === 'create' && (s.system === 'now' || arriving) ? 0 : 1, dim: 1, cls: '', tag: null,
+      words: s.system === 'now' || (arriving && s.plan.includes(k)) ? P[k].words : P[k].after || P[k].words, held: HELD, ring: 0 };
+    function tag(k, cls, text, from) {
+      var o = ease((t - from) / .5);
+      if (o > 0) { look[k].cls = cls; look[k].tag = { cls: cls, text: text, o: o }; }
+      return o;
+    }
+    // Several changes land one at a time when they're new, and together when they're a summary.
+    s.plan.forEach(function (k, n) {
+      var from = s.gone.includes(k) ? -1 : arriving ? 1 + n * 1.5 : .4, o = tag(k, P[k].verb, TAG[P[k].verb], from);
+      if (P[k].verb === 'create') look[k].on = Math.max(look[k].on, o);
+      if (arriving && o > 0) look[k].words = P[k].after || P[k].words;
+    });
+    if (s.look.length) {
+      var same = before && before.look.join() === s.look.join(), o = 1 - .7 * (same ? 1 : ease(t / .5));
+      for (k in P) if (!s.look.includes(k)) look[k].dim = o;
+      if (!s.plan.length && !s.send.length) s.look.forEach(function (k) { look[k].ring = ease((t - .3) / .4); });
+    }
+    if (s.loses) {
+      var L = look[s.loses], again = P[s.loses].verb === 'replace';
+      L.held = HELD - Math.floor(clamp((t - 1.2) / 2.2) * HELD);
+      if (t > 3.7 && (!again || t < 5)) { L.cls = 'gone'; L.words = 'deleted'; } else if (t >= 5) L.words = 'new and empty';
+    }
+    s.gone.forEach(function (k) { look[k].cls = 'gone'; look[k].held = 0; look[k].words = P[k].verb === 'replace' ? 'being rebuilt' : 'gone'; });
+    Object.keys(s.stopped).forEach(function (k) { tag(k, 'stop', '\u2715 ' + s.stopped[k], 1.2); });
+    s.waiting.forEach(function (k, n) { tag(k, 'wait', '\u25B2 waiting', 2.8 + n * .6); });
+    s.send.forEach(function (send, n) {
+      var hop = .85, start = (send.counts ? 1.8 : .4) + n * .25, every = send.counts ? 1 : 1.3, end = send.along[send.along.length - 1], arrived = 0;
+      for (var j = 0; j < send.times; j++) {
+        var at = (t - start - j * every) / hop, h = Math.floor(at);
+        if (at >= send.along.length - 1) arrived++;
+        else if (at >= 0) moving.push({ on: send.along[h] + '>' + send.along[h + 1], at: ease(at - h), bad: send.fails, lost: s.gone.includes(send.along[h + 1]) });
+      }
+      if (send.counts && arrived) { look[end].words = arrived + ' ' + send.counts; if (send.fails && !look[end].cls) look[end].cls = 'stop'; }
+      if (P[end].holdsData && !send.fails && !s.loses && !s.gone.includes(end)) look[end].held = Math.max(0, HELD - send.times + arrived);
+    });
+
+    for (k in node) {
+      var n = node[k], q = look[k];
+      n.g.setAttribute('class', 'part ' + q.cls); n.g.setAttribute('opacity', q.on * q.dim);
+      if (n.kind.textContent !== q.words) n.kind.textContent = q.words;
+      n.ring.setAttribute('opacity', q.ring); n.tag.setAttribute('opacity', q.tag ? q.tag.o : 0);
+      if (q.tag) {
+        var w = q.tag.text.length * 6.6 + 8;
+        n.tag.setAttribute('class', 'tag ' + q.tag.cls); n.tagText.textContent = q.tag.text;
+        n.tagBox.setAttribute('width', w); n.tagBox.setAttribute('x', n.p.r - w - 5); n.tagText.setAttribute('x', n.p.r - 5 - w / 2);
+      }
+      n.held.forEach(function (r, i) { r.setAttribute('opacity', i < q.held ? 1 : .14); });
+    }
+    for (k in link) {
+      var e = link[k], a = look[e.from], b = look[e.to];
+      e.g.setAttribute('opacity', Math.min(a.on * a.dim, b.on * b.dim));
+      e.g.setAttribute('class', s.gone.includes(e.to) ? 'cut' : b.cls === 'destroy' ? 'unlinked' : '');
+    }
+    beads.forEach(function (d, i) {
+      var m = moving[i];
+      if (!m) { d.setAttribute('opacity', 0); return; }
+      var pt = link[m.on].line.getPointAtLength(link[m.on].len * m.at);
+      d.setAttribute('cx', pt.x); d.setAttribute('cy', pt.y); d.setAttribute('class', m.bad ? 'bead bad' : 'bead');
+      d.setAttribute('opacity', m.lost ? 1 - ease((m.at - .6) / .4) : 1);
+    });
+  }
+
+  // ---- Playing it ----
+  var N = S.length, at = 0, t = S[0].seconds, playing = false, started = false, frame = 0, timer = 0, last = 0;
+  words.forEach(function (w, i) {
+    var b = document.createElement('button'); b.type = 'button';
+    b.setAttribute('aria-label', 'Step ' + (i + 1) + ' of ' + N + ': ' + w.querySelector('h3').textContent);
+    b.innerHTML = '<i><b></b></i>'; b.addEventListener('click', function () { show(i); });
+    barBox.append(b);
+  });
+  var bars = Array.from(barBox.children);
+  function paint() {
+    draw(at, t);
+    bars.forEach(function (b, i) { b.querySelector('b').style.transform = 'scaleX(' + (i < at ? 1 : i > at || !started ? 0 : t / S[at].seconds) + ')'; });
+  }
+  function label() {
+    words.forEach(function (w, i) { w.classList.toggle('now', i === at); });
+    bars.forEach(function (b, i) { if (i === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    // A button that disables itself would drop keyboard focus to the page.
+    if ((at === 0 && document.activeElement === back) || (at === N - 1 && document.activeElement === next)) play.focus();
+    back.disabled = at === 0; next.disabled = at === N - 1;
+    play.textContent = playing ? 'Pause' : at === N - 1 && t >= S[at].seconds ? 'Play again' : 'Play';
+  }
+  function stop() { cancelAnimationFrame(frame); clearTimeout(timer); }
+  function tick(now) {
+    t += Math.min(.1, (now - last) / 1000); last = now;
+    if (t >= S[at].seconds) {
+      if (playing && at < N - 1) { at++; t = 0; label(); }
+      else { t = S[at].seconds; playing = false; label(); paint(); return; }
+    }
+    paint(); frame = requestAnimationFrame(tick);
+  }
+  function go() {
+    stop();
+    if (!calm.matches) { label(); paint(); last = performance.now(); frame = requestAnimationFrame(tick); return; }
+    // Reduced motion: each step's finished picture, one after another.
+    t = S[at].seconds; label(); paint();
+    if (playing) timer = setTimeout(function () { if (at < N - 1) { at++; go(); } else { playing = false; label(); } }, S[at].seconds * 1000);
+  }
+  // The buttons can be on screen before the words are. Bring the player up under the
+  // header, without its heading: a small phone has room for the drawing and the words only.
+  function reveal() {
+    var below = one('.walk-words').getBoundingClientRect().bottom > innerHeight - (getComputedStyle(one('.walk-buttons')).position === 'sticky' ? 64 : 0);
+    if (below) one('.walk-player').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+  }
+  function show(i) { if (i < 0 || i >= N) return; reveal(); at = i; t = 0; started = true; go(); }
+  play.addEventListener('click', function () {
+    if (playing) { playing = false; stop(); label(); return; }
+    playing = true; reveal();
+    if (!started) { started = true; t = 0; }
+    else if (t >= S[at].seconds) { at = at === N - 1 ? 0 : at + 1; t = 0; }
+    go();
+  });
+  back.addEventListener('click', function () { show(at - 1); });
+  next.addEventListener('click', function () { show(at + 1); });
+  one('.walk-player').addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') show(at + 1); else if (e.key === 'ArrowLeft') show(at - 1);
+  });
+
+  stage.hidden = barBox.hidden = one('.walk-buttons').hidden = false;
+  root.classList.add('on'); one('.walk-words').setAttribute('aria-live', 'polite');
+  function fit() { var shape = stage.clientWidth >= 600 ? 'wide' : 'phone'; if (shape !== screen) { build(shape); paint(); } }
+  fit(); label();
+  new ResizeObserver(fit).observe(stage);
+})();</script>
+</body>
+</html>

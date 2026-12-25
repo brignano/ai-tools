@@ -1,0 +1,1196 @@
+{
+  "snapshot": 1,
+  "subject": {
+    "app": "Architecture",
+    "environment": "site"
+  },
+  "observation": {
+    "observation": 1,
+    "observedAt": "2026-12-25T17:14:01.154Z",
+    "origin": {},
+    "sources": [
+      {
+        "provider": "wrangler:breakeven/wrangler.jsonc",
+        "kind": "declarative",
+        "entities": 1,
+        "edges": 0
+      },
+      {
+        "provider": "wrangler:design/wrangler.jsonc",
+        "kind": "declarative",
+        "entities": 1,
+        "edges": 0
+      },
+      {
+        "provider": "model:driftwood/architecture.yaml",
+        "kind": "declarative",
+        "entities": 17,
+        "edges": 15
+      },
+      {
+        "provider": "wrangler:driftwood/wrangler.jsonc",
+        "kind": "declarative",
+        "entities": 3,
+        "edges": 2
+      },
+      {
+        "provider": "model:guidebook/architecture.yaml",
+        "kind": "declarative",
+        "entities": 13,
+        "edges": 12
+      },
+      {
+        "provider": "model:sites/architecture.yaml",
+        "kind": "declarative",
+        "entities": 11,
+        "edges": 12
+      },
+      {
+        "provider": "wrangler:sites/editor/wrangler.toml",
+        "kind": "declarative",
+        "entities": 3,
+        "edges": 2
+      }
+    ],
+    "model": {
+      "version": 1,
+      "name": "fleet-src",
+      "entities": [
+        {
+          "id": "access",
+          "kind": "cloudflare_access",
+          "name": "Cloudflare Access (login for /edit)",
+          "group": "Editor",
+          "platform": "cloudflare",
+          "source": "model:sites/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "action",
+          "kind": "github_action",
+          "name": "GitHub Action",
+          "group": "GitHub",
+          "source": "model:driftwood/architecture.yaml+model:guidebook/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "assets/driftwood",
+          "kind": "cloudflare_workers_assets",
+          "name": "Product page and demo",
+          "group": "Cloudflare",
+          "platform": "cloudflare",
+          "source": "model:driftwood/architecture.yaml+wrangler:driftwood/wrangler.jsonc",
+          "level": "container"
+        },
+        {
+          "id": "assets/sites",
+          "kind": "cloudflare_workers_assets",
+          "name": "static assets (./public)",
+          "group": "Editor",
+          "platform": "cloudflare",
+          "source": "model:sites/architecture.yaml+wrangler:sites/editor/wrangler.toml",
+          "level": "container"
+        },
+        {
+          "id": "aws",
+          "kind": "external_api",
+          "name": "AWS APIs (live health)",
+          "group": "read-only inputs",
+          "source": "model:driftwood/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "blob",
+          "kind": "storage",
+          "name": "Vercel Blob (private)",
+          "group": "Vercel",
+          "platform": "vercel",
+          "source": "model:guidebook/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "cli",
+          "kind": "cli",
+          "name": "driftwood CLI",
+          "group": "npm package",
+          "source": "model:driftwood/architecture.yaml+model:guidebook/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "client-sites",
+          "kind": "cloudflare_workers_script",
+          "name": "hs-SLUG Workers (one per site)",
+          "group": "Client sites",
+          "platform": "cloudflare",
+          "source": "model:sites/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "cws",
+          "kind": "artifact_registry",
+          "name": "Chrome Web Store",
+          "group": "Ships to people",
+          "source": "model:guidebook/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "deploy",
+          "kind": "github_workflow",
+          "name": "Deploy sites workflow",
+          "group": "GitHub",
+          "source": "model:sites/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "extension",
+          "kind": "browser_extension",
+          "name": "Browser extension",
+          "group": "Ships to people",
+          "source": "model:guidebook/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "ga",
+          "kind": "external_api",
+          "name": "Google Analytics (site only)",
+          "group": "Google",
+          "source": "model:guidebook/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "github",
+          "kind": "external_api",
+          "name": "GitHub issues",
+          "group": "GitHub",
+          "source": "model:driftwood/architecture.yaml+model:guidebook/architecture.yaml+model:sites/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "graphviz",
+          "kind": "library",
+          "name": "Graphviz (WebAssembly)",
+          "group": "npm package",
+          "source": "model:driftwood/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "iac",
+          "kind": "iac_files",
+          "name": "Terraform, CloudFormation, Compose, wrangler",
+          "group": "read-only inputs",
+          "source": "model:driftwood/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "jsdelivr",
+          "kind": "cdn",
+          "name": "jsDelivr (README images on npm)",
+          "group": "npm",
+          "source": "model:driftwood/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "kv/cf-5c40a03d",
+          "kind": "cloudflare_workers_kv_namespace",
+          "name": "Early access requests",
+          "group": "Cloudflare",
+          "platform": "cloudflare",
+          "source": "model:driftwood/architecture.yaml+wrangler:driftwood/wrangler.jsonc",
+          "level": "container"
+        },
+        {
+          "id": "kv/cf-e776863c",
+          "kind": "cloudflare_workers_kv_namespace",
+          "name": "PREVIEW_REQUESTS (preview requests and taps)",
+          "group": "Editor",
+          "platform": "cloudflare",
+          "source": "model:sites/architecture.yaml+wrangler:sites/editor/wrangler.toml",
+          "level": "container"
+        },
+        {
+          "id": "npm",
+          "kind": "artifact_registry",
+          "name": "npm registry",
+          "group": "npm",
+          "source": "model:driftwood/architecture.yaml+model:guidebook/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "owner",
+          "kind": "person",
+          "name": "Business owner (edits through forms)",
+          "source": "model:sites/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "pr-comment",
+          "kind": "github_comment",
+          "name": "Pull request comment",
+          "group": "GitHub",
+          "source": "model:driftwood/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "release",
+          "kind": "github_workflow",
+          "name": "Release and publish workflows",
+          "group": "GitHub",
+          "source": "model:driftwood/architecture.yaml+model:guidebook/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "resend",
+          "kind": "email",
+          "name": "Resend",
+          "group": "Cloudflare",
+          "source": "model:driftwood/architecture.yaml+model:guidebook/architecture.yaml+model:sites/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "runtime",
+          "kind": "library",
+          "name": "Guide player (runtime)",
+          "group": "Ships to people",
+          "source": "model:guidebook/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "saas",
+          "kind": "cloudflare_for_saas",
+          "name": "Cloudflare for SaaS (custom domains)",
+          "group": "Client sites",
+          "platform": "cloudflare",
+          "source": "model:sites/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "site",
+          "kind": "vercel_function",
+          "name": "guidebook.brignano.io",
+          "group": "Vercel",
+          "platform": "vercel",
+          "source": "model:guidebook/architecture.yaml",
+          "level": "container",
+          "flow": {
+            "entry": {
+              "from": "internet",
+              "note": "guidebook.brignano.io"
+            },
+            "to": [
+              {
+                "to": "blob",
+                "via": "request",
+                "label": "shared guides"
+              },
+              {
+                "to": "supabase",
+                "via": "request",
+                "label": "signed-in guides"
+              },
+              {
+                "to": "resend",
+                "via": "event",
+                "label": "early-access emails"
+              },
+              {
+                "to": "github",
+                "via": "event",
+                "label": "lead issue"
+              }
+            ]
+          }
+        },
+        {
+          "id": "skill",
+          "kind": "agent_skill",
+          "name": "Agent skill",
+          "group": "npm package",
+          "source": "model:driftwood/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "snapshot",
+          "kind": "storage",
+          "name": "Snapshot pages and store",
+          "group": "outputs",
+          "source": "model:driftwood/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "supabase",
+          "kind": "database",
+          "name": "Supabase (Postgres and sign-in)",
+          "group": "Supabase",
+          "source": "model:guidebook/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "traces",
+          "kind": "trace_files",
+          "name": "OpenTelemetry traces",
+          "group": "read-only inputs",
+          "source": "model:driftwood/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "visitor",
+          "kind": "person",
+          "name": "Visitors to a client site",
+          "source": "model:sites/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "worker/breakeven",
+          "kind": "cloudflare_workers_script",
+          "name": "breakeven",
+          "platform": "cloudflare",
+          "source": "wrangler:breakeven/wrangler.jsonc",
+          "level": "container",
+          "flow": {
+            "entry": {
+              "from": "internet"
+            }
+          }
+        },
+        {
+          "id": "worker/design",
+          "kind": "cloudflare_workers_script",
+          "name": "design",
+          "platform": "cloudflare",
+          "source": "wrangler:design/wrangler.jsonc",
+          "level": "container",
+          "flow": {
+            "entry": {
+              "from": "internet",
+              "note": "design.brignano.io"
+            }
+          }
+        },
+        {
+          "id": "worker/driftwood",
+          "kind": "cloudflare_workers_script",
+          "name": "driftwood.brignano.io",
+          "group": "Cloudflare",
+          "platform": "cloudflare",
+          "source": "model:driftwood/architecture.yaml+wrangler:driftwood/wrangler.jsonc",
+          "level": "container",
+          "flow": {
+            "entry": {
+              "from": "internet",
+              "note": "driftwood.brignano.io"
+            },
+            "to": [
+              {
+                "to": "assets/driftwood",
+                "via": "request",
+                "label": "static files"
+              },
+              {
+                "to": "kv/cf-5c40a03d",
+                "via": "request",
+                "label": "early access form"
+              },
+              {
+                "to": "resend",
+                "via": "event",
+                "label": "emails"
+              },
+              {
+                "to": "github",
+                "via": "event",
+                "label": "lead issue"
+              }
+            ]
+          }
+        },
+        {
+          "id": "worker/sites",
+          "kind": "cloudflare_workers_script",
+          "name": "sites (editor and front door)",
+          "group": "Editor",
+          "platform": "cloudflare",
+          "source": "model:sites/architecture.yaml+wrangler:sites/editor/wrangler.toml",
+          "level": "container",
+          "flow": {
+            "entry": {
+              "from": "internet",
+              "note": "sites.brignano.io"
+            },
+            "to": [
+              {
+                "to": "assets/sites",
+                "via": "request",
+                "label": "static files"
+              }
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "access",
+          "to": "worker/sites",
+          "kind": "depends-on",
+          "label": "lets /edit through"
+        },
+        {
+          "from": "action",
+          "to": "cli",
+          "kind": "depends-on",
+          "label": "runs"
+        },
+        {
+          "from": "action",
+          "to": "pr-comment",
+          "kind": "depends-on",
+          "label": "posts"
+        },
+        {
+          "from": "cli",
+          "to": "aws",
+          "kind": "depends-on",
+          "label": "reads"
+        },
+        {
+          "from": "client-sites",
+          "to": "worker/sites",
+          "kind": "depends-on",
+          "label": "sends Call, Text and Directions taps"
+        },
+        {
+          "from": "cli",
+          "to": "graphviz",
+          "kind": "depends-on",
+          "label": "draws with"
+        },
+        {
+          "from": "cli",
+          "to": "iac",
+          "kind": "depends-on",
+          "label": "reads"
+        },
+        {
+          "from": "cli",
+          "to": "runtime",
+          "kind": "depends-on",
+          "label": "checks guides with"
+        },
+        {
+          "from": "cli",
+          "to": "snapshot",
+          "kind": "depends-on",
+          "label": "writes"
+        },
+        {
+          "from": "cli",
+          "to": "traces",
+          "kind": "depends-on",
+          "label": "reads"
+        },
+        {
+          "from": "deploy",
+          "to": "client-sites",
+          "kind": "depends-on",
+          "label": "builds and deploys what changed"
+        },
+        {
+          "from": "extension",
+          "to": "github",
+          "kind": "depends-on",
+          "label": "syncs a guide repo"
+        },
+        {
+          "from": "extension",
+          "to": "runtime",
+          "kind": "depends-on",
+          "label": "plays guides with"
+        },
+        {
+          "from": "extension",
+          "to": "site",
+          "kind": "depends-on",
+          "label": "shares and syncs"
+        },
+        {
+          "from": "github",
+          "to": "deploy",
+          "kind": "depends-on",
+          "label": "on merge"
+        },
+        {
+          "from": "jsdelivr",
+          "to": "npm",
+          "kind": "depends-on",
+          "label": "serves files from"
+        },
+        {
+          "from": "owner",
+          "to": "access",
+          "kind": "depends-on",
+          "label": "logs in"
+        },
+        {
+          "from": "release",
+          "to": "cli",
+          "kind": "depends-on",
+          "label": "builds"
+        },
+        {
+          "from": "release",
+          "to": "cws",
+          "kind": "depends-on",
+          "label": "zip uploaded by hand"
+        },
+        {
+          "from": "release",
+          "to": "npm",
+          "kind": "depends-on",
+          "label": "publishes"
+        },
+        {
+          "from": "saas",
+          "to": "client-sites",
+          "kind": "depends-on",
+          "label": "serves the owner's domain"
+        },
+        {
+          "from": "site",
+          "to": "blob",
+          "kind": "depends-on"
+        },
+        {
+          "from": "site",
+          "to": "ga",
+          "kind": "depends-on"
+        },
+        {
+          "from": "site",
+          "to": "github",
+          "kind": "depends-on"
+        },
+        {
+          "from": "site",
+          "to": "resend",
+          "kind": "depends-on"
+        },
+        {
+          "from": "site",
+          "to": "supabase",
+          "kind": "depends-on"
+        },
+        {
+          "from": "skill",
+          "to": "cli",
+          "kind": "depends-on",
+          "label": "drives"
+        },
+        {
+          "from": "visitor",
+          "to": "client-sites",
+          "kind": "depends-on",
+          "label": "opens the site"
+        },
+        {
+          "from": "worker/driftwood",
+          "to": "assets/driftwood",
+          "kind": "depends-on"
+        },
+        {
+          "from": "worker/driftwood",
+          "to": "github",
+          "kind": "depends-on"
+        },
+        {
+          "from": "worker/driftwood",
+          "to": "kv/cf-5c40a03d",
+          "kind": "depends-on"
+        },
+        {
+          "from": "worker/driftwood",
+          "to": "resend",
+          "kind": "depends-on"
+        },
+        {
+          "from": "worker/sites",
+          "to": "assets/sites",
+          "kind": "depends-on",
+          "label": "static files"
+        },
+        {
+          "from": "worker/sites",
+          "to": "github",
+          "kind": "depends-on",
+          "label": "saves site.yaml, files issues"
+        },
+        {
+          "from": "worker/sites",
+          "to": "kv/cf-e776863c",
+          "kind": "depends-on"
+        },
+        {
+          "from": "worker/sites",
+          "to": "resend",
+          "kind": "depends-on",
+          "label": "emails preview requests"
+        },
+        {
+          "from": "worker/sites",
+          "to": "saas",
+          "kind": "depends-on",
+          "label": "adds a custom domain"
+        }
+      ],
+      "views": [
+        {
+          "id": "package",
+          "title": "The npm package and where it runs",
+          "level": "container",
+          "include": [
+            "cli",
+            "graphviz",
+            "skill",
+            "action",
+            "release",
+            "pr-comment",
+            "npm",
+            "jsdelivr",
+            "iac",
+            "traces",
+            "aws",
+            "snapshot"
+          ],
+          "exclude": []
+        },
+        {
+          "id": "site",
+          "title": "driftwood.brignano.io",
+          "level": "container",
+          "include": [
+            "worker/*",
+            "assets/*",
+            "kv/*",
+            "resend",
+            "github"
+          ],
+          "exclude": []
+        },
+        {
+          "id": "ships",
+          "title": "What people install",
+          "level": "container",
+          "include": [
+            "extension",
+            "npm",
+            "cws",
+            "runtime",
+            "cli",
+            "action",
+            "release"
+          ],
+          "exclude": []
+        },
+        {
+          "id": "whole",
+          "title": "Sites end to end",
+          "level": "container",
+          "include": [
+            "owner",
+            "visitor",
+            "access",
+            "worker/sites",
+            "assets/sites",
+            "kv/cf-e776863c",
+            "client-sites",
+            "saas",
+            "github",
+            "deploy",
+            "resend"
+          ],
+          "exclude": []
+        }
+      ],
+      "flows": [
+        {
+          "id": "pull-request",
+          "name": "A pull request gets a diagram",
+          "steps": [
+            {
+              "from": "action",
+              "to": "cli",
+              "label": "runs",
+              "say": "A pull request starts the Driftwood GitHub Action."
+            },
+            {
+              "from": "cli",
+              "to": "iac",
+              "label": "reads",
+              "say": "It reads the infrastructure code in the pull request."
+            },
+            {
+              "from": "cli",
+              "to": "graphviz",
+              "label": "draws with",
+              "say": "It draws the picture."
+            },
+            {
+              "from": "action",
+              "to": "pr-comment",
+              "label": "posts",
+              "say": "It posts the picture on the pull request for review."
+            }
+          ]
+        },
+        {
+          "id": "early-access",
+          "name": "Someone asks for early access",
+          "steps": [
+            {
+              "from": "worker/driftwood",
+              "to": "kv/cf-5c40a03d",
+              "label": "stores the request",
+              "say": "The sign-up form saves the request."
+            },
+            {
+              "from": "worker/driftwood",
+              "to": "resend",
+              "label": "emails it",
+              "say": "An email about it goes out."
+            },
+            {
+              "from": "worker/driftwood",
+              "to": "github",
+              "label": "files a lead issue",
+              "say": "A lead issue is filed so nobody is forgotten."
+            }
+          ]
+        }
+      ],
+      "ignore": {
+        "entities": [],
+        "kinds": [],
+        "edges": []
+      },
+      "aliases": {},
+      "coverage": []
+    }
+  },
+  "changes": {
+    "since": "2026-12-24T17:15:03.832Z",
+    "entities": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "edges": {
+      "added": [],
+      "removed": []
+    },
+    "images": [],
+    "entries": []
+  },
+  "diagrams": [
+    {
+      "title": "How it fits together",
+      "file": "diagram-repos.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "members": {
+        "repo:breakeven": [
+          "worker/breakeven"
+        ],
+        "repo:design": [
+          "worker/design"
+        ],
+        "repo:driftwood": [
+          "action",
+          "assets/driftwood",
+          "aws",
+          "cli",
+          "github",
+          "graphviz",
+          "iac",
+          "jsdelivr",
+          "kv/cf-5c40a03d",
+          "npm",
+          "pr-comment",
+          "release",
+          "resend",
+          "skill",
+          "snapshot",
+          "traces",
+          "worker/driftwood"
+        ],
+        "repo:guidebook": [
+          "action",
+          "blob",
+          "cli",
+          "cws",
+          "extension",
+          "ga",
+          "github",
+          "npm",
+          "release",
+          "resend",
+          "runtime",
+          "site",
+          "supabase"
+        ],
+        "repo:sites": [
+          "access",
+          "assets/sites",
+          "client-sites",
+          "deploy",
+          "github",
+          "kv/cf-e776863c",
+          "owner",
+          "resend",
+          "saas",
+          "visitor",
+          "worker/sites"
+        ]
+      },
+      "detail": "full",
+      "notes": {
+        "repo:breakeven": {
+          "summary": "Pot odds and card counting tools for casino games.",
+          "facts": [
+            "1 Cloudflare Worker",
+            "Public: breakeven"
+          ],
+          "links": []
+        },
+        "repo:brignano.io": {
+          "summary": "Anthony's personal site and portfolio.",
+          "facts": [
+            "No infrastructure files for Driftwood to read"
+          ],
+          "links": [
+            "repo:design"
+          ]
+        },
+        "repo:card": {
+          "summary": "A business card you open from the terminal.",
+          "facts": [
+            "No infrastructure files for Driftwood to read"
+          ],
+          "links": []
+        },
+        "repo:design": {
+          "summary": "The shared design system: colours, type and components for every site.",
+          "facts": [
+            "1 Cloudflare Worker",
+            "Public: design"
+          ],
+          "links": [
+            "repo:brignano.io",
+            "repo:driftwood",
+            "repo:sites"
+          ]
+        },
+        "repo:driftwood": {
+          "summary": "Draws architecture diagrams from infrastructure code and checks them against what is deployed.",
+          "facts": [
+            "1 Cloudflare Worker",
+            "1 architecture file",
+            "Public: driftwood.brignano.io"
+          ],
+          "links": [
+            "repo:design"
+          ],
+          "href": "driftwood/"
+        },
+        "repo:guidebook": {
+          "summary": "Turns written instructions into a guided walkthrough on a real website.",
+          "facts": [
+            "1 architecture file",
+            "Public: guidebook.brignano.io"
+          ],
+          "links": [],
+          "href": "guidebook/"
+        },
+        "repo:homelab": {
+          "summary": "Private. Its parts are left off this page.",
+          "facts": [],
+          "links": []
+        },
+        "repo:sites": {
+          "summary": "Websites for local businesses, which the owners can edit themselves.",
+          "facts": [
+            "1 Cloudflare Worker",
+            "1 architecture file",
+            "Public: sites (editor and front door)"
+          ],
+          "links": [
+            "repo:design"
+          ],
+          "href": "sites/"
+        },
+        "repo:standby": {
+          "summary": "Private. Its parts are left off this page.",
+          "facts": [],
+          "links": []
+        }
+      }
+    },
+    {
+      "title": "Request flow",
+      "file": "diagram-flow.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1a",
+            "path": "",
+            "from": "flow:internet",
+            "to": "site",
+            "via": "entry",
+            "label": "guidebook.brignano.io"
+          },
+          {
+            "n": "1b",
+            "path": "",
+            "from": "flow:internet",
+            "to": "worker/breakeven",
+            "via": "entry"
+          },
+          {
+            "n": "1c",
+            "path": "",
+            "from": "flow:internet",
+            "to": "worker/design",
+            "via": "entry",
+            "label": "design.brignano.io"
+          },
+          {
+            "n": "1d",
+            "path": "",
+            "from": "flow:internet",
+            "to": "worker/driftwood",
+            "via": "entry",
+            "label": "driftwood.brignano.io"
+          },
+          {
+            "n": "1e",
+            "path": "",
+            "from": "flow:internet",
+            "to": "worker/sites",
+            "via": "entry",
+            "label": "sites.brignano.io"
+          },
+          {
+            "n": "2a",
+            "path": "",
+            "from": "site",
+            "to": "blob",
+            "via": "request",
+            "label": "shared guides"
+          },
+          {
+            "n": "2b",
+            "path": "",
+            "from": "site",
+            "to": "supabase",
+            "via": "request",
+            "label": "signed-in guides"
+          },
+          {
+            "n": "2c",
+            "path": "",
+            "from": "site",
+            "to": "resend",
+            "via": "event",
+            "label": "early-access emails"
+          },
+          {
+            "n": "2d",
+            "path": "",
+            "from": "site",
+            "to": "github",
+            "via": "event",
+            "label": "lead issue"
+          },
+          {
+            "n": "2e",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "assets/driftwood",
+            "via": "request",
+            "label": "static files"
+          },
+          {
+            "n": "2f",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "kv/cf-5c40a03d",
+            "via": "request",
+            "label": "early access form"
+          },
+          {
+            "n": "2g",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "resend",
+            "via": "event",
+            "label": "emails"
+          },
+          {
+            "n": "2h",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "github",
+            "via": "event",
+            "label": "lead issue"
+          },
+          {
+            "n": "2i",
+            "path": "",
+            "from": "worker/sites",
+            "to": "assets/sites",
+            "via": "request",
+            "label": "static files"
+          }
+        ],
+        "ends": [
+          "worker/breakeven",
+          "worker/design"
+        ],
+        "source": "wrangler config"
+      }
+    },
+    {
+      "title": "fleet-src",
+      "file": "diagram.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "overview"
+    },
+    {
+      "title": "Every resource",
+      "file": "diagram-all.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "full"
+    },
+    {
+      "view": "package",
+      "title": "The npm package and where it runs",
+      "file": "diagram-package.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz"
+    },
+    {
+      "view": "site",
+      "title": "driftwood.brignano.io",
+      "file": "diagram-site.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz"
+    },
+    {
+      "view": "ships",
+      "title": "What people install",
+      "file": "diagram-ships.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz"
+    },
+    {
+      "view": "whole",
+      "title": "Sites end to end",
+      "file": "diagram-whole.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz"
+    },
+    {
+      "title": "A pull request gets a diagram",
+      "file": "diagram-request-pull-request.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "action",
+            "to": "cli",
+            "via": "request",
+            "label": "runs",
+            "say": "A pull request starts the Driftwood GitHub Action."
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "cli",
+            "to": "iac",
+            "via": "request",
+            "label": "reads",
+            "say": "It reads the infrastructure code in the pull request."
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "cli",
+            "to": "graphviz",
+            "via": "request",
+            "label": "draws with",
+            "say": "It draws the picture."
+          },
+          {
+            "n": "4",
+            "path": "",
+            "from": "action",
+            "to": "pr-comment",
+            "via": "request",
+            "label": "posts",
+            "say": "It posts the picture on the pull request for review."
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "pull-request"
+    },
+    {
+      "title": "Someone asks for early access",
+      "file": "diagram-request-early-access.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "kv/cf-5c40a03d",
+            "via": "request",
+            "label": "stores the request",
+            "say": "The sign-up form saves the request."
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "resend",
+            "via": "request",
+            "label": "emails it",
+            "say": "An email about it goes out."
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "github",
+            "via": "request",
+            "label": "files a lead issue",
+            "say": "A lead issue is filed so nobody is forgotten."
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "early-access"
+    }
+  ]
+}

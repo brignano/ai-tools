@@ -1,0 +1,573 @@
+{
+  "snapshot": 1,
+  "subject": {
+    "app": "driftwood",
+    "environment": "site"
+  },
+  "observation": {
+    "observation": 1,
+    "observedAt": "2026-12-25T17:14:01.154Z",
+    "origin": {},
+    "sources": [
+      {
+        "provider": "model:architecture.yaml",
+        "kind": "declarative",
+        "entities": 17,
+        "edges": 15
+      },
+      {
+        "provider": "wrangler:wrangler.jsonc",
+        "kind": "declarative",
+        "entities": 3,
+        "edges": 2
+      }
+    ],
+    "model": {
+      "version": 1,
+      "name": "driftwood",
+      "entities": [
+        {
+          "id": "action",
+          "kind": "github_action",
+          "name": "GitHub Action",
+          "group": "GitHub",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "assets/driftwood",
+          "kind": "cloudflare_workers_assets",
+          "name": "Product page and demo",
+          "group": "Cloudflare",
+          "platform": "cloudflare",
+          "source": "model:architecture.yaml+wrangler:wrangler.jsonc",
+          "level": "container"
+        },
+        {
+          "id": "aws",
+          "kind": "external_api",
+          "name": "AWS APIs (live health)",
+          "group": "read-only inputs",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "cli",
+          "kind": "cli",
+          "name": "driftwood CLI",
+          "group": "npm package",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "github",
+          "kind": "external_api",
+          "name": "GitHub issues",
+          "group": "GitHub",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "graphviz",
+          "kind": "library",
+          "name": "Graphviz (WebAssembly)",
+          "group": "npm package",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "iac",
+          "kind": "iac_files",
+          "name": "Terraform, CloudFormation, Compose, wrangler",
+          "group": "read-only inputs",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "jsdelivr",
+          "kind": "cdn",
+          "name": "jsDelivr (README images on npm)",
+          "group": "npm",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "kv/cf-5c40a03d",
+          "kind": "cloudflare_workers_kv_namespace",
+          "name": "Early access requests",
+          "group": "Cloudflare",
+          "platform": "cloudflare",
+          "source": "model:architecture.yaml+wrangler:wrangler.jsonc",
+          "level": "container"
+        },
+        {
+          "id": "npm",
+          "kind": "artifact_registry",
+          "name": "npm registry",
+          "group": "npm",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "pr-comment",
+          "kind": "github_comment",
+          "name": "Pull request comment",
+          "group": "GitHub",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "release",
+          "kind": "github_workflow",
+          "name": "Release and publish workflows",
+          "group": "GitHub",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "resend",
+          "kind": "email",
+          "name": "Resend",
+          "group": "Cloudflare",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "skill",
+          "kind": "agent_skill",
+          "name": "Agent skill",
+          "group": "npm package",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "snapshot",
+          "kind": "storage",
+          "name": "Snapshot pages and store",
+          "group": "outputs",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "traces",
+          "kind": "trace_files",
+          "name": "OpenTelemetry traces",
+          "group": "read-only inputs",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "worker/driftwood",
+          "kind": "cloudflare_workers_script",
+          "name": "driftwood.brignano.io",
+          "group": "Cloudflare",
+          "platform": "cloudflare",
+          "source": "model:architecture.yaml+wrangler:wrangler.jsonc",
+          "level": "container",
+          "flow": {
+            "entry": {
+              "from": "internet",
+              "note": "driftwood.brignano.io"
+            },
+            "to": [
+              {
+                "to": "assets/driftwood",
+                "via": "request",
+                "label": "static files"
+              },
+              {
+                "to": "kv/cf-5c40a03d",
+                "via": "request",
+                "label": "early access form"
+              },
+              {
+                "to": "resend",
+                "via": "event",
+                "label": "emails"
+              },
+              {
+                "to": "github",
+                "via": "event",
+                "label": "lead issue"
+              }
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "action",
+          "to": "cli",
+          "kind": "depends-on",
+          "label": "runs"
+        },
+        {
+          "from": "action",
+          "to": "pr-comment",
+          "kind": "depends-on",
+          "label": "posts"
+        },
+        {
+          "from": "cli",
+          "to": "aws",
+          "kind": "depends-on",
+          "label": "reads"
+        },
+        {
+          "from": "cli",
+          "to": "graphviz",
+          "kind": "depends-on",
+          "label": "draws with"
+        },
+        {
+          "from": "cli",
+          "to": "iac",
+          "kind": "depends-on",
+          "label": "reads"
+        },
+        {
+          "from": "cli",
+          "to": "snapshot",
+          "kind": "depends-on",
+          "label": "writes"
+        },
+        {
+          "from": "cli",
+          "to": "traces",
+          "kind": "depends-on",
+          "label": "reads"
+        },
+        {
+          "from": "jsdelivr",
+          "to": "npm",
+          "kind": "depends-on",
+          "label": "serves files from"
+        },
+        {
+          "from": "release",
+          "to": "cli",
+          "kind": "depends-on",
+          "label": "builds"
+        },
+        {
+          "from": "release",
+          "to": "npm",
+          "kind": "depends-on",
+          "label": "publishes"
+        },
+        {
+          "from": "skill",
+          "to": "cli",
+          "kind": "depends-on",
+          "label": "drives"
+        },
+        {
+          "from": "worker/driftwood",
+          "to": "assets/driftwood",
+          "kind": "depends-on"
+        },
+        {
+          "from": "worker/driftwood",
+          "to": "github",
+          "kind": "depends-on"
+        },
+        {
+          "from": "worker/driftwood",
+          "to": "kv/cf-5c40a03d",
+          "kind": "depends-on"
+        },
+        {
+          "from": "worker/driftwood",
+          "to": "resend",
+          "kind": "depends-on"
+        }
+      ],
+      "views": [
+        {
+          "id": "package",
+          "title": "The npm package and where it runs",
+          "level": "container",
+          "include": [
+            "cli",
+            "graphviz",
+            "skill",
+            "action",
+            "release",
+            "pr-comment",
+            "npm",
+            "jsdelivr",
+            "iac",
+            "traces",
+            "aws",
+            "snapshot"
+          ],
+          "exclude": []
+        },
+        {
+          "id": "site",
+          "title": "driftwood.brignano.io",
+          "level": "container",
+          "include": [
+            "worker/*",
+            "assets/*",
+            "kv/*",
+            "resend",
+            "github"
+          ],
+          "exclude": []
+        }
+      ],
+      "flows": [
+        {
+          "id": "pull-request",
+          "name": "A pull request gets a diagram",
+          "steps": [
+            {
+              "from": "action",
+              "to": "cli",
+              "label": "runs",
+              "say": "A pull request starts the Driftwood GitHub Action."
+            },
+            {
+              "from": "cli",
+              "to": "iac",
+              "label": "reads",
+              "say": "It reads the infrastructure code in the pull request."
+            },
+            {
+              "from": "cli",
+              "to": "graphviz",
+              "label": "draws with",
+              "say": "It draws the picture."
+            },
+            {
+              "from": "action",
+              "to": "pr-comment",
+              "label": "posts",
+              "say": "It posts the picture on the pull request for review."
+            }
+          ]
+        },
+        {
+          "id": "early-access",
+          "name": "Someone asks for early access",
+          "steps": [
+            {
+              "from": "worker/driftwood",
+              "to": "kv/cf-5c40a03d",
+              "label": "stores the request",
+              "say": "The sign-up form saves the request."
+            },
+            {
+              "from": "worker/driftwood",
+              "to": "resend",
+              "label": "emails it",
+              "say": "An email about it goes out."
+            },
+            {
+              "from": "worker/driftwood",
+              "to": "github",
+              "label": "files a lead issue",
+              "say": "A lead issue is filed so nobody is forgotten."
+            }
+          ]
+        }
+      ],
+      "ignore": {
+        "entities": [],
+        "kinds": [],
+        "edges": []
+      },
+      "aliases": {},
+      "coverage": []
+    }
+  },
+  "changes": {
+    "since": "2026-12-24T17:15:03.832Z",
+    "entities": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "edges": {
+      "added": [],
+      "removed": []
+    },
+    "images": [],
+    "entries": []
+  },
+  "diagrams": [
+    {
+      "title": "Request flow",
+      "file": "diagram-flow.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "flow:internet",
+            "to": "worker/driftwood",
+            "via": "entry",
+            "label": "driftwood.brignano.io"
+          },
+          {
+            "n": "2a",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "assets/driftwood",
+            "via": "request",
+            "label": "static files"
+          },
+          {
+            "n": "2b",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "kv/cf-5c40a03d",
+            "via": "request",
+            "label": "early access form"
+          },
+          {
+            "n": "2c",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "resend",
+            "via": "event",
+            "label": "emails"
+          },
+          {
+            "n": "2d",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "github",
+            "via": "event",
+            "label": "lead issue"
+          }
+        ],
+        "ends": [],
+        "source": "wrangler config"
+      }
+    },
+    {
+      "title": "driftwood",
+      "file": "diagram.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "overview"
+    },
+    {
+      "title": "Every resource",
+      "file": "diagram-all.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "full"
+    },
+    {
+      "view": "package",
+      "title": "The npm package and where it runs",
+      "file": "diagram-package.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz"
+    },
+    {
+      "view": "site",
+      "title": "driftwood.brignano.io",
+      "file": "diagram-site.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz"
+    },
+    {
+      "title": "A pull request gets a diagram",
+      "file": "diagram-request-pull-request.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "action",
+            "to": "cli",
+            "via": "request",
+            "label": "runs",
+            "say": "A pull request starts the Driftwood GitHub Action."
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "cli",
+            "to": "iac",
+            "via": "request",
+            "label": "reads",
+            "say": "It reads the infrastructure code in the pull request."
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "cli",
+            "to": "graphviz",
+            "via": "request",
+            "label": "draws with",
+            "say": "It draws the picture."
+          },
+          {
+            "n": "4",
+            "path": "",
+            "from": "action",
+            "to": "pr-comment",
+            "via": "request",
+            "label": "posts",
+            "say": "It posts the picture on the pull request for review."
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "pull-request"
+    },
+    {
+      "title": "Someone asks for early access",
+      "file": "diagram-request-early-access.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "kv/cf-5c40a03d",
+            "via": "request",
+            "label": "stores the request",
+            "say": "The sign-up form saves the request."
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "resend",
+            "via": "request",
+            "label": "emails it",
+            "say": "An email about it goes out."
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "worker/driftwood",
+            "to": "github",
+            "via": "request",
+            "label": "files a lead issue",
+            "say": "A lead issue is filed so nobody is forgotten."
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "early-access"
+    }
+  ]
+}

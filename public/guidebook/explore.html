@@ -1,0 +1,2162 @@
+<!doctype html>
+<html lang="en" data-mark="teal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>guidebook map · Architecture</title>
+<meta name="description" content="Turns written instructions into a guided walkthrough on a real website.">
+<link rel="canonical" href="https://architecture.brignano.io/guidebook/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../icon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="guidebook map · Architecture">
+<meta property="og:description" content="Turns written instructions into a guided walkthrough on a real website.">
+<meta property="og:url" content="https://architecture.brignano.io/guidebook/">
+<meta property="og:image" content="https://architecture.brignano.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="guidebook map · Architecture: a map of how the projects fit together.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="guidebook map · Architecture">
+<meta name="twitter:description" content="Turns written instructions into a guided walkthrough on a real website.">
+<meta name="twitter:image" content="https://architecture.brignano.io/og.png">
+<meta name="twitter:image:alt" content="guidebook map · Architecture: a map of how the projects fit together.">
+<style>
+
+
+
+:root {
+  color-scheme: light dark;
+}
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root {
+  
+  --n-0: light-dark(#ffffff, #0d0d0f);
+  --n-25: light-dark(#fafafb, #131316);
+  --n-50: light-dark(#f3f3f4, #17171a);
+  --n-100: light-dark(#ececee, #202024); 
+  --n-200: light-dark(#e1e1e4, #2a2a2f); 
+  --n-300: light-dark(#cbcbce, #3a3a41); 
+  --n-400: light-dark(#a9a9ae, #55555e);
+  --n-500: light-dark(#8a8a8f, #8b8b93); 
+  --n-600: light-dark(#6b6b73, #9c9ca4); 
+  --n-700: light-dark(#52525b, #a8a8b0); 
+  --n-800: light-dark(#33333a, #d0d0d5);
+  --n-900: light-dark(#111114, #f2f2f4); 
+
+  
+  --bg: light-dark(#fafafb, #0d0d0f); 
+  --card: light-dark(#ffffff, #17171a); 
+  --surface-hover: var(--n-100);
+  --surface-active: var(--n-200);
+  
+  --surface-sticky: light-dark(color-mix(in srgb, #ffffff 92%, transparent), color-mix(in srgb, #0d0d0f 92%, transparent)); 
+  --ink: var(--n-900);
+  --ink-soft: var(--n-700);
+  --slate: light-dark(#6b6b73, #8b8b93); 
+  --line: var(--n-100);
+  --line-soft: var(--n-50);
+  --line-strong: var(--n-300); 
+  
+  --line-control: light-dark(#8a8a8f, #6b6b73);
+  --on-dark: light-dark(#fafafb, #0d0d0f); 
+  
+  --device: light-dark(#111114, #3a3a41); 
+
+  
+  --i: light-dark(#076bd3, #0371e0);
+  --i-ink: light-dark(#0159b5, #6ba5f3);
+  --i-hover: light-dark(#014a97, #0062c7);
+  
+  --i-ink-hover: light-dark(#014a97, #98c4ff);
+  --i-pressed: light-dark(#003e82, #0553a6);
+  --i-surface: light-dark(color-mix(in srgb, #076bd3 12%, transparent), color-mix(in srgb, #0371e0 20%, transparent));
+  --i-line: light-dark(color-mix(in srgb, #076bd3 32%, transparent), color-mix(in srgb, #0371e0 44%, transparent));
+  --i-selection: light-dark(color-mix(in srgb, #076bd3 26%, transparent), color-mix(in srgb, #0371e0 30%, transparent));
+  --on-i: light-dark(#ffffff, #ffffff);
+  
+  --danger-fill: light-dark(#a4442c, #be563c);
+  --danger-fill-hover: light-dark(#8a3722, #ad472e);
+  --danger-fill-pressed: light-dark(#8a3722, #9d381e);
+  --on-danger: light-dark(#ffffff, #ffffff);
+  --i-disabled-bg: var(--n-200);
+  --i-disabled-ink: var(--n-400);
+
+  
+  --success: light-dark(#2f6b4f, #6fbf95);
+  --success-ink: light-dark(#245740, #8fd4ae);
+  --attention: light-dark(#b4741f, #e0a44f); 
+  --attention-ink: light-dark(#8a5714, #e0a44f); 
+  --danger: light-dark(#a4442c, #e07a5f);
+  --danger-ink: light-dark(#8a3722, #ec9880);
+  --info: var(--i);
+  --info-ink: var(--i-ink);
+
+  --success-surface: light-dark(color-mix(in srgb, #2f6b4f 12%, transparent), color-mix(in srgb, #6fbf95 20%, transparent));
+  --attention-surface: light-dark(color-mix(in srgb, #b4741f 12%, transparent), color-mix(in srgb, #e0a44f 20%, transparent));
+  --danger-surface: light-dark(color-mix(in srgb, #a4442c 12%, transparent), color-mix(in srgb, #e07a5f 20%, transparent));
+  --info-surface: var(--i-surface);
+  --success-line: light-dark(color-mix(in srgb, #2f6b4f 32%, transparent), color-mix(in srgb, #6fbf95 44%, transparent));
+  --attention-line: light-dark(color-mix(in srgb, #b4741f 32%, transparent), color-mix(in srgb, #e0a44f 44%, transparent));
+  --danger-line: light-dark(color-mix(in srgb, #a4442c 32%, transparent), color-mix(in srgb, #e07a5f 44%, transparent));
+  --info-line: var(--i-line);
+
+  
+  --diff-added: var(--success);
+  --diff-added-ink: var(--success-ink);
+  --diff-added-surface: var(--success-surface);
+  --diff-changed: var(--i);
+  --diff-changed-ink: var(--i-ink);
+  --diff-changed-surface: var(--i-surface);
+  --diff-removed: var(--danger);
+  --diff-removed-ink: var(--danger-ink);
+  --diff-removed-surface: var(--danger-surface);
+
+  
+  --code-surface: var(--bg);
+  --code-ink: var(--ink);
+  --code-keyword: var(--i-ink);
+  --code-string: var(--ink-soft);
+  --code-comment: var(--slate);
+  --code-highlight: var(--i-surface);
+
+  
+  --mark: light-dark(#b4741f, #e0a44f);
+  --mark-ink: light-dark(#8a5714, #e0a44f); 
+
+  
+  --mark-teal: light-dark(#0e7c86, #4cc0cb);
+  --mark-violet: light-dark(#7148c9, #a990f2);
+  --mark-magenta: light-dark(#b1366f, #ea7fb0);
+  
+  --mark-fill: light-dark(#a66707, #a06a05);
+  --mark-fill-hover: light-dark(#8c5602, #8e5d03);
+  --mark-fill-pressed: light-dark(#784903, #7c5102);
+  --mark-surface: light-dark(#fce7d3, #241807);
+  --mark-teal-fill: light-dark(#0e7c86, #19828a);
+  --mark-teal-fill-hover: light-dark(#03666f, #07737b);
+  --mark-teal-fill-pressed: light-dark(#01575e, #05646b);
+  --mark-teal-surface: light-dark(#d1f3f6, #021f22);
+  --mark-violet-fill: light-dark(#7148c9, #855cdf);
+  --mark-violet-fill-hover: light-dark(#5e31b1, #774ccd);
+  --mark-violet-fill-pressed: light-dark(#511ea1, #6a3dbe);
+  --mark-violet-surface: light-dark(#ebe8ff, #1c1729);
+  --mark-magenta-fill: light-dark(#b1366f, #c24986);
+  --mark-magenta-fill-hover: light-dark(#991d5b, #b23977);
+  --mark-magenta-fill-pressed: light-dark(#88024d, #a1296a);
+  --mark-magenta-surface: light-dark(#ffe3ec, #27141c);
+  --on-mark: light-dark(#ffffff, #ffffff);
+  
+  --mark-current: var(--mark);
+
+  
+  --forest: var(--success);
+  --forest-deep: var(--success-ink);
+  --larch: var(--attention);
+  --larch-deep: light-dark(#8a5714, #f0bd74);
+  --rust: var(--danger);
+  --rust-deep: var(--danger-ink);
+  --gold: var(--slate);
+
+  
+  --sans: 'Geist', 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --display: var(--sans);
+
+  
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-heavy: 800;
+  --leading-display: 1.15;
+  --leading-title: 1.3;
+  --leading-ui: 1.4;
+  --leading-body: 1.6;
+  --tracking-title: -0.01em;
+  --tracking-display: -0.025em;
+  --tracking-caps: 0.08em;
+
+  
+  --z-raised: 1;
+  --z-sticky: 10;
+  --z-float: 20;
+  --z-skip: 30;
+  --z-toast: 40;
+
+  
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 24px;
+  --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+
+  
+  --radius-sm: 6px;
+  --radius-control: 8px; 
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow-1: 0 1px 2px light-dark(rgba(17, 17, 17, 0.04), rgba(0, 0, 0, 0.45));
+  --shadow-2:
+    0 2px 8px light-dark(rgba(17, 17, 17, 0.07), transparent),
+    0 2px 10px light-dark(transparent, rgba(0, 0, 0, 0.55));
+  --shadow-3:
+    0 8px 24px light-dark(rgba(17, 17, 17, 0.10), transparent),
+    0 10px 28px light-dark(transparent, rgba(0, 0, 0, 0.65));
+  --scrim: light-dark(rgba(17, 17, 17, 0.55), rgba(0, 0, 0, 0.68));
+  --shadow: var(--shadow-1); 
+
+  
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-slow: 600ms;
+}
+
+:root {
+  
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --section-gap: var(--s6);
+  --measure: 780px;
+}
+
+
+@media (pointer: coarse) {
+  :root:not(.tier-marketing) {
+    --text-xs: 0.75rem;
+  }
+}
+
+
+.tier-marketing {
+  --display: 'Silkscreen', var(--mono);
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+  --text-4xl: clamp(2.75rem, 1rem + 4.5vw, 4rem); 
+  --section-gap: var(--s9);
+  --measure: 68ch;
+}
+
+
+[data-mark='teal'] {
+  --mark-current: var(--mark-teal);
+  --mark-fill: var(--mark-teal-fill);
+  --mark-fill-hover: var(--mark-teal-fill-hover);
+  --mark-fill-pressed: var(--mark-teal-fill-pressed);
+  --mark-surface: var(--mark-teal-surface);
+}
+[data-mark='violet'] {
+  --mark-current: var(--mark-violet);
+  --mark-fill: var(--mark-violet-fill);
+  --mark-fill-hover: var(--mark-violet-fill-hover);
+  --mark-fill-pressed: var(--mark-violet-fill-pressed);
+  --mark-surface: var(--mark-violet-surface);
+}
+[data-mark='magenta'] {
+  --mark-current: var(--mark-magenta);
+  --mark-fill: var(--mark-magenta-fill);
+  --mark-fill-hover: var(--mark-magenta-fill-hover);
+  --mark-fill-pressed: var(--mark-magenta-fill-pressed);
+  --mark-surface: var(--mark-magenta-surface);
+}
+
+::selection {
+  background: var(--i-selection);
+}
+
+
+:root {
+  accent-color: var(--i);
+}
+
+
+@media print {
+  :root,
+  [data-theme] {
+    color-scheme: light;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: var(--text-base)/1.45 var(--sans); font-feature-settings: "tnum"; }
+:focus-visible { outline: 2px solid var(--i-ink); outline-offset: 2px; }
+.eyebrow { font: 500 var(--text-xs)/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin: 0; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s4) var(--s6);
+  padding: var(--s5) var(--s5) var(--s4); border-bottom: 1px solid var(--line); background: var(--card); }
+header .lead { display: flex; flex-direction: column; gap: 6px; flex: 1 1 520px; min-width: 0; }
+h1 { font-size: var(--text-xl); font-weight: 600; letter-spacing: -.01em; margin: 0; }
+h2 { font: 500 var(--text-xs)/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin: var(--s5) 0 var(--s2); }
+.meta { color: var(--ink-soft); font: var(--text-xs)/1.5 var(--mono); margin: 0; overflow-wrap: anywhere; }
+.pills { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  padding: 2px 10px; font-size: var(--text-sm); background: var(--card); }
+.pill b { font-weight: 600; }
+.pill.warn { border-color: var(--attention-line); background: var(--attention-surface); }
+.pill.warn::before { content: "\25B2"; color: var(--attention-ink); font-size: .75em; }
+.pill.unknown { border-style: dashed; color: var(--ink-soft); }
+.pill.unknown::before { content: "?"; font-weight: 600; }
+.pill.danger { border-color: var(--danger-line); background: var(--danger-surface); }
+.pill.danger::before { content: "\2715"; color: var(--danger-ink); font-size: .8em; }
+main { display: flex; flex-wrap: wrap; min-height: calc(100vh - 120px); }
+header .intro { margin: 0; color: var(--ink-soft); max-width: 60ch; }
+header .meta a { color: inherit; }
+.since { margin-top: var(--s2); font-size: var(--text-sm); }
+.since ul { margin: var(--s1) 0 0; padding-left: 1.1em; }
+.since p { margin: var(--s1) 0 0; color: var(--ink-soft); }
+.since a { color: var(--i-ink); }
+nav { flex: 1 1 200px; max-width: 240px; padding: var(--s4) var(--s3); border-right: 1px solid var(--line); }
+nav .eyebrow { padding: 0 10px var(--s2); }
+.views { display: flex; flex-direction: column; gap: 2px; }
+.views button { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: var(--s2);
+  width: 100%; min-height: 36px; padding: 6px 10px; border-radius: var(--radius-sm); font-size: var(--text-sm); color: var(--ink); cursor: pointer; }
+.views button:hover { background: var(--surface-hover); }
+.views button:active { background: var(--surface-active); }
+.views button[aria-selected="true"] { background: var(--i-surface); color: var(--i-ink); font-weight: 500; }
+.views button:focus-visible { outline: 2px solid var(--i-ink); outline-offset: 2px; }
+.views .count { font: var(--text-xs) var(--mono); color: var(--ink-soft); }
+nav .views + .eyebrow { margin-top: var(--s4); }
+aside button.open { margin-top: var(--s3); border: 1px solid var(--line-strong); background: var(--card); color: var(--i-ink); border-radius: var(--radius-sm);
+  padding: 4px 10px; font: inherit; font-size: var(--text-sm); cursor: pointer; }
+aside button.open:hover { background: var(--surface-hover); }
+.views .dot { display: inline-block; width: 6px; height: 6px; border-radius: 3px; background: var(--attention); margin-right: 6px; vertical-align: middle; }
+.stage { flex: 999 1 560px; min-width: 0; padding: var(--s4) var(--s5); display: flex; flex-direction: column; gap: var(--s3); }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
+.toolbar button { border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: var(--radius-sm);
+  padding: 4px 10px; font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.toolbar button:hover { background: var(--surface-hover); }
+.legend { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; font-size: var(--text-sm); color: var(--ink-soft); }
+.tag { display: inline-block; font: 500 10px/1.5 var(--mono); padding: 0 6px; border-radius: 4px; border: 1px solid var(--line-strong);
+  color: var(--ink-soft); background: var(--card); white-space: nowrap; }
+.tag.added { color: var(--diff-added-ink); border-color: var(--diff-added); }
+.tag.changed { color: var(--diff-changed-ink); border-color: var(--diff-changed); }
+.tag.removed { border-style: dashed; }
+.tag.down { color: var(--danger-ink); border-color: var(--danger); }
+.tag.degraded { color: var(--attention-ink); border-color: var(--attention); }
+.tag.unknown { border-style: dashed; }
+.diagram { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: auto; max-height: calc(100vh - 200px);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 16px 16px; }
+.diagram svg { display: block; max-width: none; height: auto; margin: 0 auto; }
+.diagram.fit svg { max-width: 100%; height: auto; }
+.diagram.pz { overflow: hidden; touch-action: none; cursor: grab; height: calc(100vh - 240px); min-height: 420px; max-height: none; user-select: none; -webkit-user-select: none; }
+.diagram.pz.panning { cursor: grabbing; }
+.diagram.pz svg { width: 100%; height: 100%; max-width: none; margin: 0; }
+.diagram.pz:focus-visible { outline: 2px solid var(--i-ink); outline-offset: 2px; }
+.pzbar { display: inline-flex; gap: 4px; }
+.stepbar[hidden] { display: none; }
+.stepbar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.stepbar button:disabled { opacity: .45; cursor: default; }
+.pzbar button { min-width: 32px; }
+.diagram pre { margin: 0; padding: 12px; color: var(--ink); font: var(--text-sm)/1.5 var(--mono); white-space: pre; }
+.hint { color: var(--ink-soft); font-size: var(--text-sm); margin: 0; }
+aside { flex: 1 1 300px; max-width: 380px; border-left: 1px solid var(--line); background: var(--card); padding: var(--s1) var(--s5) var(--s5); overflow: auto; }
+@media (min-width: 861px) { aside { position: sticky; top: 0; align-self: flex-start; max-height: 100vh; } }
+@media (max-width: 860px) { nav { max-width: none; border-right: 0; border-bottom: 1px solid var(--line); } aside { max-width: none; border-left: 0; border-top: 1px solid var(--line); } }
+
+.hero { background: var(--bg); color: var(--ink); margin: calc(-1 * var(--s6)) calc(-1 * var(--s4)) var(--s5); padding: var(--s6) var(--s4) var(--s5); border-bottom: 1px solid var(--line); }
+.hero .kicker { font: var(--text-xs)/1.5 var(--mono); color: var(--ink-soft); margin: 0 0 var(--s3); }
+.hero .kicker a { color: var(--ink); }
+.hero .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--success); margin-right: 8px; vertical-align: 1px; }
+.hero h1 { font-family: var(--mono); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 var(--s3); max-width: 24ch; text-wrap: balance; }
+.hero h1 u { text-decoration: underline; text-decoration-color: var(--i); text-decoration-thickness: .12em; text-underline-offset: .12em; }
+.hero .lede { color: var(--ink-soft); max-width: 50ch; margin: 0 0 var(--s3); }
+.hero .back, .hero .visit { color: var(--i-ink); }
+.hero .stats { list-style: none; padding: var(--s3) 0 0; margin: var(--s3) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5em, 1fr)); gap: var(--s2); border-top: 1px solid var(--line); }
+.hero .stats li { font: var(--text-xs)/1.4 var(--mono); color: var(--ink-soft); }
+.hero .stats b { display: block; font-size: var(--text-lg); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+body.sitepage .framed > .hero { margin: 0 0 var(--s3); padding-inline: var(--s5); }
+body.sitepage .hero .since { margin: 0 0 var(--s2); }
+/* A published page has no live health, so its legend keeps only what a drawing can show. */
+body.sitepage .legend .tag.down, body.sitepage .legend .tag.degraded, body.sitepage .legend .tag.unknown { display: none; }
+/* On a published page the views fold behind one "View: …" button and open as a stacked list,
+   never a row that scrolls sideways (#250). */
+body.sitepage header:not(.top) { background: var(--bg); border-bottom: 0; padding-bottom: var(--s2); }
+body.sitepage .hero .lede a { color: inherit; }
+body.sitepage .pick { flex: 0 0 100%; padding: var(--s4) var(--s5) var(--s2); }
+body.sitepage .pick button { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; max-width: 100%; text-align: left; }
+body.sitepage .pick button::after { content: "\25BE"; color: var(--ink-soft); }
+body.sitepage .pick button[aria-expanded="true"]::after { content: "\25B4"; }
+body.sitepage .pick button:focus-visible { outline: 2px solid var(--i-ink); outline-offset: 2px; }
+body.sitepage main > nav#all-views { flex: 0 0 100%; max-width: none; display: flex; flex-direction: column; gap: var(--s2);
+  padding: 0 var(--s5) var(--s4); border: 0; border-bottom: 1px solid var(--line); box-sizing: border-box; }
+body.sitepage main > nav#all-views.folded { display: none; }
+body.sitepage #all-views > h2.eyebrow { margin: var(--s2) 0 0; padding: 0; }
+body.sitepage #all-views .views { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s2); }
+body.sitepage #all-views .views button { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-strong); background: var(--card); text-align: left; white-space: normal; }
+body.sitepage #all-views .views button[aria-selected="true"] { border-color: var(--i); background: var(--i-surface); color: var(--ink); font-weight: 600; }
+body.sitepage #all-views .views .count { display: none; }
+body.sitepage .stage { padding-top: var(--s3); }
+body.sitepage #diagram { scroll-margin-top: 61px; }
+/* The sticky header is 53px tall: the side panel sticks below it, not under it. */
+@media (min-width: 861px) { body.sitepage aside { top: 53px; max-height: calc(100vh - 53px); } }
+/* Full screen: the picture fills the window on this page, no new tab (#232). */
+.stage.sheet { position: fixed; inset: 0; z-index: var(--z-float); background: var(--bg); padding: var(--s3); overflow: auto; }
+.stage.sheet .diagram.pz { height: calc(100dvh - 120px); min-height: 0; }
+.stage.sheet .diagram.fit { max-height: calc(100dvh - 120px); }
+#fullscreen { min-height: 44px; }
+
+header.top { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--s3);
+  padding: 0 var(--s4); background: var(--surface-sticky); border-bottom: 1px solid var(--line); }
+header.top .brand { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 600; font-size: var(--text-sm); color: var(--ink); text-decoration: none; min-height: 52px; min-width: 0; }
+header.top .brand img { width: 20px; height: 20px; flex: none; }
+nav.tabs { display: flex; gap: var(--s1); flex: none; max-width: none; padding: 0; border: 0; background: none; }
+nav.tabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border-radius: var(--radius-sm); font-size: var(--text-sm); color: var(--ink-soft); text-decoration: none; }
+nav.tabs a:hover { color: var(--ink); background: var(--surface-hover); }
+nav.tabs a[aria-current] { color: var(--ink); background: var(--surface-active); font-weight: 600; }
+nav.side { display: none; }
+@media (min-width: 960px) {
+  .frame { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
+  nav.side { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 53px; max-height: calc(100vh - 53px); overflow: auto;
+    max-width: none; padding: var(--s4) var(--s3); border: 0; border-right: 1px solid var(--line); background: none; }
+  nav.side p { font: 500 var(--text-xs)/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin: 0 0 var(--s2); padding: 0 10px; }
+  nav.side a { display: flex; align-items: center; min-height: 44px; padding: 6px 10px; border-radius: var(--radius-sm); font-size: var(--text-sm); color: var(--ink); text-decoration: none; }
+  nav.side a:hover { background: var(--surface-hover); }
+  nav.side a[aria-current] { background: var(--i-surface); color: var(--i-ink); font-weight: 500; }
+}
+
+aside .name { font-size: var(--text-lg); font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+ul.list { list-style: none; margin: 0; padding: 0; }
+ul.list li { display: flex; gap: var(--s2); align-items: baseline; padding: 4px 0; font-size: var(--text-sm); overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+ul.list li:last-child { border-bottom: 0; }
+ul.list button { all: unset; cursor: pointer; color: var(--i-ink); }
+ul.list button:hover { text-decoration: underline; }
+ul.list button:focus-visible { outline: 2px solid var(--i-ink); outline-offset: 2px; }
+.open-repo { display: inline-block; margin-top: var(--s3); font-size: var(--text-sm); }
+.empty { color: var(--ink-soft); font-size: var(--text-sm); margin: 0; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: var(--text-sm); margin: var(--s2) 0 0; }
+dt { color: var(--ink-soft); } dd { margin: 0; overflow-wrap: anywhere; }
+
+.banner { margin: 0; padding: var(--s3) var(--s5); border-bottom: 1px solid var(--line); background: var(--card); font-size: var(--text-sm); }
+.banner p { margin: 0; } .banner p + p { margin-top: var(--s1); color: var(--ink-soft); }
+.banner b { font-weight: 600; }
+.banner ul { margin: var(--s1) 0 0; padding-left: var(--s5); color: var(--ink-soft); }
+.banner code, .liveline code { font: var(--text-xs) var(--mono); }
+.liveline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); color: var(--ink-soft); font-size: var(--text-sm); margin: 0; }
+.liveline button { border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: var(--radius-sm); padding: 2px 10px; font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.liveline button:hover { background: var(--surface-hover); }
+
+/* Diagram: repaint Graphviz's light-theme literals from tokens. */
+.diagram .graph > polygon { fill: transparent; stroke: none; }
+.diagram .dw-canvas { display: none; }
+.diagram .cluster > path, .diagram .cluster > polygon { fill: var(--i-surface); stroke: var(--i-line); }
+.diagram .cluster > text { fill: var(--ink-soft); }
+.diagram .node { cursor: pointer; transition: opacity var(--dur-fast) var(--ease); }
+.diagram .node > path, .diagram .node > polygon { fill: var(--card); stroke: var(--line-strong); stroke-width: 1; filter: drop-shadow(var(--shadow-1)); }
+.diagram .node > text:not(.dw-tag) { fill: var(--ink); }
+.diagram .node > text:not(.dw-tag) ~ text:not(.dw-tag) { fill: var(--ink-soft); }
+.diagram rect.dw-tag { fill: var(--card); stroke: var(--line-strong); }
+.diagram text.dw-tag { fill: var(--ink-soft); font-family: var(--mono); }
+.diagram rect.dw-tag-added { stroke: var(--diff-added); } .diagram text.dw-tag-added { fill: var(--diff-added-ink); }
+.diagram rect.dw-tag-changed { stroke: var(--diff-changed); } .diagram text.dw-tag-changed { fill: var(--diff-changed-ink); }
+.diagram rect.dw-tag-removed { stroke: var(--diff-removed); } .diagram text.dw-tag-removed { fill: var(--diff-removed-ink); }
+.diagram rect.dw-tag-replaced, .diagram rect.dw-tag-degraded { stroke: var(--attention); }
+.diagram text.dw-tag-replaced, .diagram text.dw-tag-degraded { fill: var(--attention-ink); }
+.diagram rect.dw-tag-down { stroke: var(--danger); } .diagram text.dw-tag-down { fill: var(--danger-ink); }
+.diagram .node .driftwood-icon { stroke: var(--ink-soft); color: var(--ink-soft); }
+.diagram .edge { transition: opacity var(--dur-fast) var(--ease); }
+.diagram .edge > path:first-of-type { stroke: var(--slate); }
+.diagram .edge > polygon { fill: var(--slate); stroke: var(--slate); }
+.diagram .edge > text { fill: var(--ink-soft); font-family: var(--mono); }
+.diagram .dw-degraded > path, .diagram .dw-degraded > polygon { fill: var(--attention-surface); stroke: var(--attention); stroke-width: 1.6; }
+.diagram .dw-down > path, .diagram .dw-down > polygon { fill: var(--danger-surface); stroke: var(--danger); stroke-width: 1.6; }
+.diagram .dw-unknown > path, .diagram .dw-unknown > polygon { stroke-dasharray: 4 3; stroke: var(--slate); }
+.diagram rect.dw-tag-unknown { stroke: var(--slate); stroke-dasharray: 3 2; } .diagram text.dw-tag-unknown { fill: var(--ink-soft); }
+.diagram .dw-added > path, .diagram .dw-added > polygon { stroke: var(--diff-added); stroke-width: 1.8; }
+.diagram .dw-changed > path, .diagram .dw-changed > polygon { stroke: var(--diff-changed); stroke-width: 1.8; }
+.dw-focus .node, .dw-focus .edge { opacity: .3; }
+.dw-focus .node.dw-on, .dw-focus .edge.dw-on { opacity: 1; }
+.dw-focus .edge.dw-on > path:first-of-type { stroke: var(--ink); stroke-width: 1.6; }
+.dw-focus .edge.dw-on > polygon { fill: var(--ink); stroke: var(--ink); }
+.diagram .node.dw-selected > path, .diagram .node.dw-selected > polygon { stroke: var(--i-ink); stroke-width: 3.5; }
+/* Flow: the Internet, the Host network and the "not in <source>" marker are outside what was observed. */
+.diagram .node.dw-outside > path, .diagram .node.dw-outside > polygon { fill: transparent; stroke-dasharray: 5 3; filter: none; }
+.diagram .node.dw-outside > text:not(.dw-tag) { fill: var(--ink-soft); }
+.diagram rect.dw-tag-neutral { stroke: var(--line-strong); } .diagram text.dw-tag-neutral { fill: var(--ink-soft); }
+/* A step number's ring on a flow arrow: the card behind it, a --line-strong ring, the number in --ink. */
+.diagram .edge > path:not([fill="none"]) { fill: var(--card); stroke: none; }
+.diagram .edge > path ~ path[fill="none"] { stroke: var(--line-strong); }
+.diagram .edge > text[font-weight="bold"] { fill: var(--ink); }
+.diagram .edge.dw-on.dw-now > path:first-of-type { stroke: var(--i-ink); stroke-width: 2.4; }
+.diagram .edge.dw-on.dw-now > polygon { fill: var(--i-ink); stroke: var(--i-ink); }
+.diagram .node.dw-now > path, .diagram .node.dw-now > polygon { stroke: var(--i-ink); stroke-width: 2.4; }
+.diagram.fit.flow svg { width: min(100%, var(--flow-width, 100%)); max-width: none; }
+.diagram svg.dw-sequence [fill="#ffffff"] { fill: light-dark(#ffffff, #17171a); }
+.diagram svg.dw-sequence [stroke="#ffffff"] { stroke: light-dark(#ffffff, #17171a); }
+.diagram svg.dw-sequence [fill="#fafafb"] { fill: light-dark(#fafafb, #0d0d0f); }
+.diagram svg.dw-sequence [stroke="#fafafb"] { stroke: light-dark(#fafafb, #0d0d0f); }
+.diagram svg.dw-sequence [fill="#111114"] { fill: light-dark(#111114, #f2f2f4); }
+.diagram svg.dw-sequence [stroke="#111114"] { stroke: light-dark(#111114, #f2f2f4); }
+.diagram svg.dw-sequence [fill="#52525b"] { fill: light-dark(#52525b, #a8a8b0); }
+.diagram svg.dw-sequence [stroke="#52525b"] { stroke: light-dark(#52525b, #a8a8b0); }
+.diagram svg.dw-sequence [fill="#6b6b73"] { fill: light-dark(#6b6b73, #8b8b93); }
+.diagram svg.dw-sequence [stroke="#6b6b73"] { stroke: light-dark(#6b6b73, #8b8b93); }
+.diagram svg.dw-sequence [fill="#ececee"] { fill: light-dark(#ececee, #202024); }
+.diagram svg.dw-sequence [stroke="#ececee"] { stroke: light-dark(#ececee, #202024); }
+.diagram svg.dw-sequence [fill="#cbcbce"] { fill: light-dark(#cbcbce, #3a3a41); }
+.diagram svg.dw-sequence [stroke="#cbcbce"] { stroke: light-dark(#cbcbce, #3a3a41); }
+.diagram svg.dw-sequence [fill="#dde9f6"] { fill: light-dark(#dde9f6, #0b2139); }
+.diagram svg.dw-sequence [stroke="#dde9f6"] { stroke: light-dark(#dde9f6, #0b2139); }
+.diagram svg.dw-sequence [fill="#acccee"] { fill: light-dark(#acccee, #09396b); }
+.diagram svg.dw-sequence [stroke="#acccee"] { stroke: light-dark(#acccee, #09396b); }
+.diagram svg.dw-sequence [fill="#076bd3"] { fill: light-dark(#076bd3, #0371e0); }
+.diagram svg.dw-sequence [stroke="#076bd3"] { stroke: light-dark(#076bd3, #0371e0); }
+.diagram svg.dw-sequence [fill="#e1edfa"] { fill: light-dark(#e1edfa, #132942); }
+.diagram svg.dw-sequence [stroke="#e1edfa"] { stroke: light-dark(#e1edfa, #132942); }
+.diagram svg.dw-sequence [fill="#2f6b4f"] { fill: light-dark(#2f6b4f, #6fbf95); }
+.diagram svg.dw-sequence [stroke="#2f6b4f"] { stroke: light-dark(#2f6b4f, #6fbf95); }
+.diagram svg.dw-sequence [fill="#e6edea"] { fill: light-dark(#e6edea, #293933); }
+.diagram svg.dw-sequence [stroke="#e6edea"] { stroke: light-dark(#e6edea, #293933); }
+.diagram svg.dw-sequence [fill="#b4741f"] { fill: light-dark(#b4741f, #e0a44f); }
+.diagram svg.dw-sequence [stroke="#b4741f"] { stroke: light-dark(#b4741f, #e0a44f); }
+.diagram svg.dw-sequence [fill="#f6eee4"] { fill: light-dark(#f6eee4, #3f3325); }
+.diagram svg.dw-sequence [stroke="#f6eee4"] { stroke: light-dark(#f6eee4, #3f3325); }
+.diagram svg.dw-sequence [fill="#a4442c"] { fill: light-dark(#a4442c, #e07a5f); }
+.diagram svg.dw-sequence [stroke="#a4442c"] { stroke: light-dark(#a4442c, #e07a5f); }
+.diagram svg.dw-sequence [fill="#f4e9e6"] { fill: light-dark(#f4e9e6, #3f2b28); }
+.diagram svg.dw-sequence [stroke="#f4e9e6"] { stroke: light-dark(#f4e9e6, #3f2b28); }
+.diagram svg.dw-sequence [fill="#245740"] { fill: light-dark(#245740, #8fd4ae); }
+.diagram svg.dw-sequence [stroke="#245740"] { stroke: light-dark(#245740, #8fd4ae); }
+.diagram svg.dw-sequence [fill="#0159b5"] { fill: light-dark(#0159b5, #6ba5f3); }
+.diagram svg.dw-sequence [stroke="#0159b5"] { stroke: light-dark(#0159b5, #6ba5f3); }
+.diagram svg.dw-sequence [fill="#8a3722"] { fill: light-dark(#8a3722, #ec9880); }
+.diagram svg.dw-sequence [stroke="#8a3722"] { stroke: light-dark(#8a3722, #ec9880); }
+.diagram svg.dw-sequence [fill="#8a5714"] { fill: light-dark(#8a5714, #e0a44f); }
+.diagram svg.dw-sequence [stroke="#8a5714"] { stroke: light-dark(#8a5714, #e0a44f); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.toolbar .left { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.toolbar button.primary { background: var(--i); border-color: var(--i); color: var(--on-i); font-weight: 500; padding: 6px 14px; }
+.toolbar button.primary:hover { background: var(--i-hover); border-color: var(--i-hover); }
+ol.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+ol.steps button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 28px 1fr; gap: 2px var(--s2); width: 100%;
+  padding: 8px; border-radius: var(--radius-sm); cursor: pointer; border: 1px solid transparent; }
+ol.steps button:hover { background: var(--surface-hover); }
+ol.steps button:focus-visible { outline: 2px solid var(--i-ink); outline-offset: 2px; }
+ol.steps button[aria-current="step"] { background: var(--i-surface); border-color: var(--i); }
+ol.steps .n { grid-row: span 3; justify-self: start; min-width: 20px; height: 20px; padding: 0 4px; border: 1px solid var(--line-strong); border-radius: 10px;
+  font: 600 var(--text-xs)/18px var(--mono); text-align: center; color: var(--ink); background: var(--card); }
+ol.steps .n.loop { border-style: dashed; color: var(--ink-soft); }
+ol.steps.cards button { grid-template-columns: 1fr; }
+ol.steps .hop { font-weight: 600; font-size: var(--text-sm); overflow-wrap: anywhere; }
+ol.steps .what { font-size: var(--text-sm); color: var(--ink-soft); overflow-wrap: anywhere; }
+ol.steps .what code, .note code { font: var(--text-xs) var(--mono); }
+ol.steps .state { font-size: var(--text-sm); color: var(--attention-ink); }
+ol.steps .state.down { color: var(--danger-ink); }
+h3.path { font: 500 var(--text-xs)/1.4 var(--mono); color: var(--ink-soft); margin: var(--s3) 0 var(--s1); }
+.note { border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); padding: var(--s3); font-size: var(--text-sm); color: var(--ink-soft); margin-top: var(--s3); }
+.note p { margin: var(--s1) 0 0; }
+</style>
+<script>
+// Counts visits with Google Analytics, in the one property every
+// *.brignano.io site reports to (brignano/ai-tools#158), so we can see how many
+// people come back. Only on the public hostname: previews and local copies send
+// nothing. Neither does a browser that opened
+// https://brignano.io/api/visits?count=off, which sets the visits=off cookie.
+(() => {
+  const ID = 'G-QGJLCCQ9X8';
+  if (location.hostname !== 'architecture.brignano.io' || /(^|; )visits=off/.test(document.cookie)) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', ID);
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`;
+  document.head.append(s);
+})();
+</script>
+</head>
+<body class="sitepage">
+<header class="top">
+  <a class="brand" href="../"><img src="../favicon.svg" alt="">Architecture</a>
+  <nav class="tabs" aria-label="Site"><a href="../">Projects</a><a href="../explore.html" aria-current="true">Full map</a></nav>
+</header>
+<div class="frame"><nav class="side" aria-label="Projects"><p>Projects</p><a href="../">All projects</a><a href="../driftwood/explore.html">driftwood</a><a href="../guidebook/explore.html" aria-current="page">guidebook</a><a href="../sites/explore.html">sites</a></nav><div class="framed">
+<section class="hero" data-theme="dark">
+  <p class="kicker"><span class="live" aria-hidden="true"></span>guidebook · redrawn <time id="redrawn" datetime="2026-12-25T17:14:01.154Z">2026-12-25T17:14:01.154Z</time></p>
+  <h1>Every part of <u>guidebook.</u></h1>
+  <p class="lede">Every part and every connection, for engineers.</p>
+  
+  <ul class="stats"><li><b>13</b>parts</li><li><b>12</b>connections</li></ul>
+</section>
+
+<main>
+<div class="pick"><button type="button" id="pick" aria-expanded="false" aria-controls="all-views">View: <b id="pick-now"></b></button></div>
+  <nav aria-label="Views" id="all-views" class="folded">
+    <h2 class="eyebrow">Views</h2>
+    <div class="views" id="views" role="tablist"></div>
+    <h2 class="eyebrow" id="requests-heading" hidden>Follow a request</h2>
+    <div class="views" id="requests" role="tablist"></div>
+    <h2 class="eyebrow" id="services-heading" hidden>Services</h2>
+    <div class="views" id="services" role="tablist"></div>
+    <h2 class="eyebrow" id="stacks-heading" hidden>Stacks</h2>
+    <div class="views" id="stacks" role="tablist"></div>
+  </nav>
+  <section class="stage">
+    <div class="toolbar" id="flow-bar">
+      <div class="left">
+        <button type="button" class="primary" id="trace" hidden>▶ Trace a request</button>
+        <div class="stepbar" id="stepbar" hidden>
+          <button type="button" id="step-back">◀ Back</button>
+          <button type="button" id="step-next" class="primary">Next ▶</button>
+          <button type="button" id="step-play">▶ Play</button>
+          <span id="step-label" class="hint"></span>
+        </div>
+        <p class="hint" id="flow-hint" hidden>Follows the path recorded in your infrastructure code, from where traffic enters to where it lands.</p>
+      </div>
+    </div>
+    <p class="sr-only" aria-live="polite" id="announce"></p>
+    <div class="toolbar">
+      <div class="legend">
+        
+        <span class="tag down">✕ down</span><span class="tag degraded">▲ degraded</span><span class="tag unknown">? unknown</span>
+        <p class="hint" id="hint"></p>
+      </div>
+      <button type="button" id="zoom">Actual size</button>
+      <button type="button" id="fullscreen">Full screen</button>
+      <div class="pzbar" id="pzbar" role="group" aria-label="Zoom the diagram" hidden>
+        <button type="button" id="pz-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+        <button type="button" id="pz-out" aria-label="Zoom out" title="Zoom out (-)">−</button>
+        <button type="button" id="pz-fit" title="Fit the whole picture (0)">Fit</button>
+      </div>
+    </div>
+    <div class="diagram fit" id="diagram" tabindex="-1"></div>
+  </section>
+  <aside>
+    <div id="flow" hidden></div>
+    <h2>Selected</h2>
+    <div id="selection"></div>
+    <h2 hidden>Changed since the last drawing</h2>
+    <div id="changes" hidden></div>
+  </aside>
+</main>
+</div></div>
+<template id="diagram-0"><svg width="960pt" height="282pt"
+ viewBox="0.00 0.00 960.00 282.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs><pattern id="dw-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#cbcbce"/></pattern></defs>
+<rect class="dw-canvas" width="960.00" height="282.00" fill="#fafafb"/>
+<rect class="dw-canvas" width="960.00" height="282.00" fill="url(#dw-grid)"/>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 260.8)">
+<title>guidebook</title>
+<polygon fill="#fafafb" stroke="none" points="-21.6,21.6 -21.6,-260.8 938.83,-260.8 938.83,21.6 -21.6,21.6"/>
+<g id="edge1" class="edge">
+<title>flow:internet&#45;&gt;site</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M100.94,-119.6C145.1,-119.6 211.08,-119.6 266.53,-119.6"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="266.32,-122.05 273.32,-119.6 266.32,-117.15 266.32,-122.05"/>
+<path fill="#ffffff" stroke="none" d="M134.2,-122.6C134.2,-122.6 137.8,-122.6 137.8,-122.6 139.6,-122.6 141.4,-124.4 141.4,-126.2 141.4,-126.2 141.4,-134.6 141.4,-134.6 141.4,-136.4 139.6,-138.2 137.8,-138.2 137.8,-138.2 134.2,-138.2 134.2,-138.2 132.4,-138.2 130.6,-136.4 130.6,-134.6 130.6,-134.6 130.6,-126.2 130.6,-126.2 130.6,-124.4 132.4,-122.6 134.2,-122.6"/>
+<path fill="none" stroke="#cbcbce" d="M134.2,-122.6C134.2,-122.6 137.8,-122.6 137.8,-122.6 139.6,-122.6 141.4,-124.4 141.4,-126.2 141.4,-126.2 141.4,-134.6 141.4,-134.6 141.4,-136.4 139.6,-138.2 137.8,-138.2 137.8,-138.2 134.2,-138.2 134.2,-138.2 132.4,-138.2 130.6,-136.4 130.6,-134.6 130.6,-134.6 130.6,-126.2 130.6,-126.2 130.6,-124.4 132.4,-122.6 134.2,-122.6"/>
+<text xml:space="preserve" text-anchor="start" x="133.6" y="-129" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-weight="bold" font-size="8.00" fill="#111114">1</text>
+<text xml:space="preserve" text-anchor="start" x="144.4" y="-127.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">guidebook.brignano.io</text>
+</g>
+<g id="edge2" class="edge">
+<title>site&#45;&gt;blob</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M420.3,-140.66C441.94,-149.3 467.84,-158.85 491.82,-165.6 551.57,-182.42 619.93,-195.39 674.52,-204.29"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="673.87,-206.67 681.17,-205.36 674.65,-201.83 673.87,-206.67"/>
+<path fill="#ffffff" stroke="none" d="M514.42,-195.35C514.42,-195.35 519.62,-195.35 519.62,-195.35 522.22,-195.35 524.82,-197.95 524.82,-200.55 524.82,-200.55 524.82,-205.75 524.82,-205.75 524.82,-208.35 522.22,-210.95 519.62,-210.95 519.62,-210.95 514.42,-210.95 514.42,-210.95 511.82,-210.95 509.22,-208.35 509.22,-205.75 509.22,-205.75 509.22,-200.55 509.22,-200.55 509.22,-197.95 511.82,-195.35 514.42,-195.35"/>
+<path fill="none" stroke="#cbcbce" d="M514.42,-195.35C514.42,-195.35 519.62,-195.35 519.62,-195.35 522.22,-195.35 524.82,-197.95 524.82,-200.55 524.82,-200.55 524.82,-205.75 524.82,-205.75 524.82,-208.35 522.22,-210.95 519.62,-210.95 519.62,-210.95 514.42,-210.95 514.42,-210.95 511.82,-210.95 509.22,-208.35 509.22,-205.75 509.22,-205.75 509.22,-200.55 509.22,-200.55 509.22,-197.95 511.82,-195.35 514.42,-195.35"/>
+<text xml:space="preserve" text-anchor="start" x="512.22" y="-201.75" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-weight="bold" font-size="8.00" fill="#111114">2a</text>
+<text xml:space="preserve" text-anchor="start" x="527.82" y="-199.95" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">shared guides</text>
+</g>
+<g id="edge5" class="edge">
+<title>site&#45;&gt;github</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M465.21,-127.3C512.89,-131.19 571.91,-136.01 625.6,-140.4"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="625.33,-142.84 632.51,-140.96 625.73,-137.95 625.33,-142.84"/>
+<path fill="#ffffff" stroke="none" d="M521.62,-141.08C521.62,-141.08 526.82,-141.08 526.82,-141.08 529.42,-141.08 532.02,-143.68 532.02,-146.28 532.02,-146.28 532.02,-151.48 532.02,-151.48 532.02,-154.08 529.42,-156.68 526.82,-156.68 526.82,-156.68 521.62,-156.68 521.62,-156.68 519.02,-156.68 516.42,-154.08 516.42,-151.48 516.42,-151.48 516.42,-146.28 516.42,-146.28 516.42,-143.68 519.02,-141.08 521.62,-141.08"/>
+<path fill="none" stroke="#cbcbce" d="M521.62,-141.08C521.62,-141.08 526.82,-141.08 526.82,-141.08 529.42,-141.08 532.02,-143.68 532.02,-146.28 532.02,-146.28 532.02,-151.48 532.02,-151.48 532.02,-154.08 529.42,-156.68 526.82,-156.68 526.82,-156.68 521.62,-156.68 521.62,-156.68 519.02,-156.68 516.42,-154.08 516.42,-151.48 516.42,-151.48 516.42,-146.28 516.42,-146.28 516.42,-143.68 519.02,-141.08 521.62,-141.08"/>
+<text xml:space="preserve" text-anchor="start" x="519.42" y="-147.48" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-weight="bold" font-size="8.00" fill="#111114">2d</text>
+<text xml:space="preserve" text-anchor="start" x="535.02" y="-145.68" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">lead issue</text>
+</g>
+<g id="edge4" class="edge">
+<title>site&#45;&gt;resend</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M465.18,-103.26C474.17,-102.02 483.15,-100.9 491.82,-100 569.79,-91.86 660.37,-88.66 717.66,-87.41"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="717.6,-89.86 724.55,-87.26 717.5,-84.96 717.6,-89.86"/>
+<path fill="#ffffff" stroke="none" d="M500.02,-103C500.02,-103 505.22,-103 505.22,-103 507.82,-103 510.42,-105.6 510.42,-108.2 510.42,-108.2 510.42,-113.4 510.42,-113.4 510.42,-116 507.82,-118.6 505.22,-118.6 505.22,-118.6 500.02,-118.6 500.02,-118.6 497.42,-118.6 494.82,-116 494.82,-113.4 494.82,-113.4 494.82,-108.2 494.82,-108.2 494.82,-105.6 497.42,-103 500.02,-103"/>
+<path fill="none" stroke="#cbcbce" d="M500.02,-103C500.02,-103 505.22,-103 505.22,-103 507.82,-103 510.42,-105.6 510.42,-108.2 510.42,-108.2 510.42,-113.4 510.42,-113.4 510.42,-116 507.82,-118.6 505.22,-118.6 505.22,-118.6 500.02,-118.6 500.02,-118.6 497.42,-118.6 494.82,-116 494.82,-113.4 494.82,-113.4 494.82,-108.2 494.82,-108.2 494.82,-105.6 497.42,-103 500.02,-103"/>
+<text xml:space="preserve" text-anchor="start" x="497.82" y="-109.4" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-weight="bold" font-size="8.00" fill="#111114">2c</text>
+<text xml:space="preserve" text-anchor="start" x="513.42" y="-107.6" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">early&#45;access emails</text>
+</g>
+<g id="edge3" class="edge">
+<title>site&#45;&gt;supabase</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M409.38,-98.59C432.61,-86.73 463.18,-72.6 491.82,-64 537.66,-50.23 589.06,-40.68 635.35,-34.13"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="635.68,-36.55 642.28,-33.16 635.01,-31.7 635.68,-36.55"/>
+<path fill="#ffffff" stroke="none" d="M507.22,-67C507.22,-67 512.42,-67 512.42,-67 515.02,-67 517.62,-69.6 517.62,-72.2 517.62,-72.2 517.62,-77.4 517.62,-77.4 517.62,-80 515.02,-82.6 512.42,-82.6 512.42,-82.6 507.22,-82.6 507.22,-82.6 504.62,-82.6 502.02,-80 502.02,-77.4 502.02,-77.4 502.02,-72.2 502.02,-72.2 502.02,-69.6 504.62,-67 507.22,-67"/>
+<path fill="none" stroke="#cbcbce" d="M507.22,-67C507.22,-67 512.42,-67 512.42,-67 515.02,-67 517.62,-69.6 517.62,-72.2 517.62,-72.2 517.62,-77.4 517.62,-77.4 517.62,-80 515.02,-82.6 512.42,-82.6 512.42,-82.6 507.22,-82.6 507.22,-82.6 504.62,-82.6 502.02,-80 502.02,-77.4 502.02,-77.4 502.02,-72.2 502.02,-72.2 502.02,-69.6 504.62,-67 507.22,-67"/>
+<text xml:space="preserve" text-anchor="start" x="505.02" y="-73.4" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-weight="bold" font-size="8.00" fill="#111114">2b</text>
+<text xml:space="preserve" text-anchor="start" x="520.62" y="-71.6" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">signed&#45;in guides</text>
+</g>
+<!-- blob -->
+<g id="node1" class="node">
+<title>blob</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M856.73,-239.2C856.73,-239.2 695.13,-239.2 695.13,-239.2 689.13,-239.2 683.13,-233.2 683.13,-227.2 683.13,-227.2 683.13,-210 683.13,-210 683.13,-204 689.13,-198 695.13,-198 695.13,-198 856.73,-198 856.73,-198 862.73,-198 868.73,-204 868.73,-210 868.73,-210 868.73,-227.2 868.73,-227.2 868.73,-233.2 862.73,-239.2 856.73,-239.2"/>
+<g class="driftwood-icon" transform="translate(694.93 -228.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.2" rx="8" ry="2.6"/><path d="M4 6.2 5.9 19a6.2 6.2 0 0 0 12.2 0L20 6.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="723.93" y="-222.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Vercel Blob (private)</text>
+<text xml:space="preserve" text-anchor="start" x="723.93" y="-207.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">storage · vercel</text>
+</g>
+<!-- flow:internet -->
+<g id="node2" class="node">
+<title>flow:internet</title>
+<path fill="#ffffff" stroke="#cbcbce" stroke-dasharray="5,2" d="M88.6,-140.2C88.6,-140.2 12,-140.2 12,-140.2 6,-140.2 0,-134.2 0,-128.2 0,-128.2 0,-111 0,-111 0,-105 6,-99 12,-99 12,-99 88.6,-99 88.6,-99 94.6,-99 100.6,-105 100.6,-111 100.6,-111 100.6,-128.2 100.6,-128.2 100.6,-134.2 94.6,-140.2 88.6,-140.2"/>
+<g class="driftwood-icon" transform="translate(11.8 -129.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.6" r="4"/><path d="M4.4 20.6a7.6 7.6 0 0 1 15.2 0"/></g>
+<text xml:space="preserve" text-anchor="start" x="40.8" y="-123.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#52525b">Internet</text>
+<text xml:space="preserve" text-anchor="start" x="40.8" y="-108.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">clients</text>
+</g>
+<!-- site -->
+<g id="node5" class="node">
+<title>site</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M452.82,-140.2C452.82,-140.2 287.22,-140.2 287.22,-140.2 281.22,-140.2 275.22,-134.2 275.22,-128.2 275.22,-128.2 275.22,-111 275.22,-111 275.22,-105 281.22,-99 287.22,-99 287.22,-99 452.82,-99 452.82,-99 458.82,-99 464.82,-105 464.82,-111 464.82,-111 464.82,-128.2 464.82,-128.2 464.82,-134.2 458.82,-140.2 452.82,-140.2"/>
+<g class="driftwood-icon" transform="translate(287.02 -129.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 2.4 5.2 13.6h5.6L10.4 21.6l8.4-11.2h-5.6Z"/></g>
+<text xml:space="preserve" text-anchor="start" x="316.02" y="-123.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">guidebook.brignano.io</text>
+<text xml:space="preserve" text-anchor="start" x="316.02" y="-108.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">vercel_function</text>
+<rect class="dw-tag dw-tag-neutral" x="285.22" y="-146.7" width="34" height="13" rx="3" fill="#ffffff" stroke="#cbcbce"/>
+<text class="dw-tag dw-tag-neutral" text-anchor="middle" x="302.22" y="-137.3" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8" font-weight="500" fill="#52525b">entry</text>
+</g>
+<!-- github -->
+<g id="node3" class="node">
+<title>github</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M905.23,-173.2C905.23,-173.2 646.63,-173.2 646.63,-173.2 640.63,-173.2 634.63,-167.2 634.63,-161.2 634.63,-161.2 634.63,-144 634.63,-144 634.63,-138 640.63,-132 646.63,-132 646.63,-132 905.23,-132 905.23,-132 911.23,-132 917.23,-138 917.23,-144 917.23,-144 917.23,-161.2 917.23,-161.2 917.23,-167.2 911.23,-173.2 905.23,-173.2"/>
+<g class="driftwood-icon" transform="translate(646.43 -162.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5 3.5 12l5 6.5M15.5 5.5 20.5 12l-5 6.5M13.6 4.2 10.4 19.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="675.43" y="-156.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">GitHub (issues, OAuth, guide repos)</text>
+<text xml:space="preserve" text-anchor="start" x="675.43" y="-141.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">External API</text>
+</g>
+<!-- resend -->
+<g id="node4" class="node">
+<title>resend</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M813.23,-107.2C813.23,-107.2 738.63,-107.2 738.63,-107.2 732.63,-107.2 726.63,-101.2 726.63,-95.2 726.63,-95.2 726.63,-78 726.63,-78 726.63,-72 732.63,-66 738.63,-66 738.63,-66 813.23,-66 813.23,-66 819.23,-66 825.23,-72 825.23,-78 825.23,-78 825.23,-95.2 825.23,-95.2 825.23,-101.2 819.23,-107.2 813.23,-107.2"/>
+<g class="driftwood-icon" transform="translate(738.43 -96.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="5" width="19.2" height="14" rx="2"/><path d="M3.2 7 12 13.4 20.8 7"/></g>
+<text xml:space="preserve" text-anchor="start" x="767.43" y="-90.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Resend</text>
+<text xml:space="preserve" text-anchor="start" x="767.43" y="-75.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">email</text>
+</g>
+<!-- supabase -->
+<g id="node6" class="node">
+<title>supabase</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M895.73,-41.2C895.73,-41.2 656.13,-41.2 656.13,-41.2 650.13,-41.2 644.13,-35.2 644.13,-29.2 644.13,-29.2 644.13,-12 644.13,-12 644.13,-6 650.13,0 656.13,0 656.13,0 895.73,0 895.73,0 901.73,0 907.73,-6 907.73,-12 907.73,-12 907.73,-29.2 907.73,-29.2 907.73,-35.2 901.73,-41.2 895.73,-41.2"/>
+<g class="driftwood-icon" transform="translate(655.93 -30.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3.2"/><path d="M4 6v12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V6"/><path d="M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="684.93" y="-24.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Supabase (Postgres and sign&#45;in)</text>
+<text xml:space="preserve" text-anchor="start" x="684.93" y="-9.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">database</text>
+</g>
+</g>
+</svg>
+</template>
+<template id="diagram-1"><svg width="1395pt" height="428pt"
+ viewBox="0.00 0.00 1395.00 428.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs><pattern id="dw-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#cbcbce"/></pattern></defs>
+<rect class="dw-canvas" width="1395.00" height="428.00" fill="#fafafb"/>
+<rect class="dw-canvas" width="1395.00" height="428.00" fill="url(#dw-grid)"/>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 406.8)">
+<title>guidebook</title>
+<polygon fill="#fafafb" stroke="none" points="-21.6,21.6 -21.6,-406.8 1373.43,-406.8 1373.43,21.6 -21.6,21.6"/>
+<g id="edge1" class="edge">
+<title>action&#45;&gt;cli</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M264.05,-232.6C308.96,-232.6 359.37,-232.6 404.95,-232.6"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="404.74,-235.05 411.74,-232.6 404.74,-230.15 404.74,-235.05"/>
+<text xml:space="preserve" text-anchor="middle" x="338.61" y="-235" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">runs</text>
+</g>
+<g id="edge2" class="edge">
+<title>cli&#45;&gt;runtime</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M678.66,-230.1C721.67,-229.28 768.85,-228.38 809.7,-227.61"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="809.7,-230.06 816.65,-227.48 809.61,-225.16 809.7,-230.06"/>
+<text xml:space="preserve" text-anchor="middle" x="748.42" y="-231.92" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">checks guides with</text>
+</g>
+<g id="edge3" class="edge">
+<title>extension&#45;&gt;runtime</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M632.39,-174.91C685.38,-184.4 753.85,-196.66 810.18,-206.75"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="809.44,-209.11 816.76,-207.93 810.3,-204.28 809.44,-209.11"/>
+<text xml:space="preserve" text-anchor="middle" x="748.42" y="-204.77" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">plays guides with</text>
+</g>
+<g id="edge4" class="edge">
+<title>extension&#45;&gt;site</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M632.34,-155.42C655.94,-154.43 681.57,-153.52 705.22,-153 740.2,-152.24 778.46,-151.99 812.64,-151.98"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="812.57,-154.43 819.58,-151.98 812.58,-149.53 812.57,-154.43"/>
+<text xml:space="preserve" text-anchor="middle" x="748.42" y="-155.4" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">shares and syncs</text>
+</g>
+<g id="edge5" class="edge">
+<title>release&#45;&gt;cws</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M259.53,-341.75C321.41,-346.7 394.55,-352.56 451.29,-357.1"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="451.06,-359.54 458.24,-357.66 451.45,-354.66 451.06,-359.54"/>
+<text xml:space="preserve" text-anchor="middle" x="338.61" y="-353.46" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">zip uploaded by hand</text>
+</g>
+<g id="edge6" class="edge">
+<title>release&#45;&gt;npm</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M259.53,-321.45C311.29,-317.31 370.94,-312.53 422.27,-308.42"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="422.32,-310.87 429.11,-307.87 421.93,-305.99 422.32,-310.87"/>
+<text xml:space="preserve" text-anchor="middle" x="338.61" y="-320.46" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">publishes</text>
+</g>
+<g id="edge7" class="edge">
+<title>site&#45;&gt;blob</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M979.65,-173.67C991.62,-178.98 1003.69,-185.3 1014.23,-192.6 1043.69,-213.02 1038.22,-233.61 1069.23,-251.6 1081.53,-258.74 1095.29,-264.33 1109.25,-268.72"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1108.48,-271.05 1115.88,-270.69 1109.87,-266.35 1108.48,-271.05"/>
+</g>
+<g id="edge8" class="edge">
+<title>site&#45;&gt;ga</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M1010.66,-173.66C1041.61,-180.66 1076.23,-188.48 1107.8,-195.61"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1107.2,-197.99 1114.56,-197.14 1108.28,-193.21 1107.2,-197.99"/>
+</g>
+<g id="edge9" class="edge">
+<title>site&#45;&gt;github</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M1011.46,-152.6C1027.23,-152.6 1043.92,-152.6 1060.67,-152.6"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1060.22,-155.05 1067.22,-152.6 1060.22,-150.15 1060.22,-155.05"/>
+</g>
+<g id="edge10" class="edge">
+<title>site&#45;&gt;resend</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M1010.66,-131.54C1057.26,-121 1112.16,-108.6 1152.46,-99.49"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1152.92,-101.9 1159.21,-97.97 1151.84,-97.12 1152.92,-101.9"/>
+</g>
+<g id="edge11" class="edge">
+<title>site&#45;&gt;supabase</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M943.51,-131.5C972.54,-109.04 1021.65,-73.97 1069.23,-53.6 1077.33,-50.13 1085.86,-46.99 1094.54,-44.16"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="1095.02,-46.58 1100.96,-42.14 1093.55,-41.9 1095.02,-46.58"/>
+</g>
+<!-- action -->
+<g id="node1" class="node">
+<title>action</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M251.6,-253.2C251.6,-253.2 12,-253.2 12,-253.2 6,-253.2 0,-247.2 0,-241.2 0,-241.2 0,-224 0,-224 0,-218 6,-212 12,-212 12,-212 251.6,-212 251.6,-212 257.6,-212 263.6,-218 263.6,-224 263.6,-224 263.6,-241.2 263.6,-241.2 263.6,-247.2 257.6,-253.2 251.6,-253.2"/>
+<g class="driftwood-icon" transform="translate(11.8 -242.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.4"/><path d="M8.6 12h6.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="40.8" y="-236.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">GitHub Action (guidebook check)</text>
+<text xml:space="preserve" text-anchor="start" x="40.8" y="-221.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">github_action</text>
+</g>
+<!-- cli -->
+<g id="node3" class="node">
+<title>cli</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M666.22,-253.2C666.22,-253.2 425.62,-253.2 425.62,-253.2 419.62,-253.2 413.62,-247.2 413.62,-241.2 413.62,-241.2 413.62,-224 413.62,-224 413.62,-218 419.62,-212 425.62,-212 425.62,-212 666.22,-212 666.22,-212 672.22,-212 678.22,-218 678.22,-224 678.22,-224 678.22,-241.2 678.22,-241.2 678.22,-247.2 672.22,-253.2 666.22,-253.2"/>
+<g class="driftwood-icon" transform="translate(425.42 -242.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.4"/><path d="M8.6 12h6.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="454.42" y="-236.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">guidebook CLI (lint, check, login)</text>
+<text xml:space="preserve" text-anchor="start" x="454.42" y="-221.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">cli</text>
+</g>
+<!-- blob -->
+<g id="node2" class="node">
+<title>blob</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1291.33,-305.2C1291.33,-305.2 1129.73,-305.2 1129.73,-305.2 1123.73,-305.2 1117.73,-299.2 1117.73,-293.2 1117.73,-293.2 1117.73,-276 1117.73,-276 1117.73,-270 1123.73,-264 1129.73,-264 1129.73,-264 1291.33,-264 1291.33,-264 1297.33,-264 1303.33,-270 1303.33,-276 1303.33,-276 1303.33,-293.2 1303.33,-293.2 1303.33,-299.2 1297.33,-305.2 1291.33,-305.2"/>
+<g class="driftwood-icon" transform="translate(1129.53 -294.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.2" rx="8" ry="2.6"/><path d="M4 6.2 5.9 19a6.2 6.2 0 0 0 12.2 0L20 6.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="1158.53" y="-288.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Vercel Blob (private)</text>
+<text xml:space="preserve" text-anchor="start" x="1158.53" y="-273.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">storage · vercel</text>
+</g>
+<!-- runtime -->
+<g id="node11" class="node">
+<title>runtime</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1002.23,-246.2C1002.23,-246.2 830.63,-246.2 830.63,-246.2 824.63,-246.2 818.63,-240.2 818.63,-234.2 818.63,-234.2 818.63,-217 818.63,-217 818.63,-211 824.63,-205 830.63,-205 830.63,-205 1002.23,-205 1002.23,-205 1008.23,-205 1014.23,-211 1014.23,-217 1014.23,-217 1014.23,-234.2 1014.23,-234.2 1014.23,-240.2 1008.23,-246.2 1002.23,-246.2"/>
+<g class="driftwood-icon" transform="translate(830.43 -235.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.4"/><path d="M8.6 12h6.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="859.43" y="-229.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Guide player (runtime)</text>
+<text xml:space="preserve" text-anchor="start" x="859.43" y="-214.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">library</text>
+</g>
+<!-- cws -->
+<g id="node4" class="node">
+<title>cws</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M619.72,-385.2C619.72,-385.2 472.12,-385.2 472.12,-385.2 466.12,-385.2 460.12,-379.2 460.12,-373.2 460.12,-373.2 460.12,-356 460.12,-356 460.12,-350 466.12,-344 472.12,-344 472.12,-344 619.72,-344 619.72,-344 625.72,-344 631.72,-350 631.72,-356 631.72,-356 631.72,-373.2 631.72,-373.2 631.72,-379.2 625.72,-385.2 619.72,-385.2"/>
+<g class="driftwood-icon" transform="translate(471.92 -374.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.6 7v10L12 21.4 3.4 17V7Z"/><path d="M3.4 7 12 11.4 20.6 7M12 11.4v10"/></g>
+<text xml:space="preserve" text-anchor="start" x="500.92" y="-368.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Chrome Web Store</text>
+<text xml:space="preserve" text-anchor="start" x="500.92" y="-353.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">artifact_registry</text>
+</g>
+<!-- extension -->
+<g id="node5" class="node">
+<title>extension</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M620.22,-180.2C620.22,-180.2 471.62,-180.2 471.62,-180.2 465.62,-180.2 459.62,-174.2 459.62,-168.2 459.62,-168.2 459.62,-151 459.62,-151 459.62,-145 465.62,-139 471.62,-139 471.62,-139 620.22,-139 620.22,-139 626.22,-139 632.22,-145 632.22,-151 632.22,-151 632.22,-168.2 632.22,-168.2 632.22,-174.2 626.22,-180.2 620.22,-180.2"/>
+<g class="driftwood-icon" transform="translate(471.42 -169.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12.2l8.5-4.7M12 12.2v9"/></g>
+<text xml:space="preserve" text-anchor="start" x="500.42" y="-163.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Browser extension</text>
+<text xml:space="preserve" text-anchor="start" x="500.42" y="-148.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">browser_extension</text>
+</g>
+<!-- site -->
+<g id="node12" class="node">
+<title>site</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M999.23,-173.2C999.23,-173.2 833.63,-173.2 833.63,-173.2 827.63,-173.2 821.63,-167.2 821.63,-161.2 821.63,-161.2 821.63,-144 821.63,-144 821.63,-138 827.63,-132 833.63,-132 833.63,-132 999.23,-132 999.23,-132 1005.23,-132 1011.23,-138 1011.23,-144 1011.23,-144 1011.23,-161.2 1011.23,-161.2 1011.23,-167.2 1005.23,-173.2 999.23,-173.2"/>
+<g class="driftwood-icon" transform="translate(833.43 -162.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 2.4 5.2 13.6h5.6L10.4 21.6l8.4-11.2h-5.6Z"/></g>
+<text xml:space="preserve" text-anchor="start" x="862.43" y="-156.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">guidebook.brignano.io</text>
+<text xml:space="preserve" text-anchor="start" x="862.43" y="-141.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">vercel_function</text>
+</g>
+<!-- ga -->
+<g id="node6" class="node">
+<title>ga</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1313.83,-239.2C1313.83,-239.2 1107.23,-239.2 1107.23,-239.2 1101.23,-239.2 1095.23,-233.2 1095.23,-227.2 1095.23,-227.2 1095.23,-210 1095.23,-210 1095.23,-204 1101.23,-198 1107.23,-198 1107.23,-198 1313.83,-198 1313.83,-198 1319.83,-198 1325.83,-204 1325.83,-210 1325.83,-210 1325.83,-227.2 1325.83,-227.2 1325.83,-233.2 1319.83,-239.2 1313.83,-239.2"/>
+<g class="driftwood-icon" transform="translate(1107.03 -228.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5 3.5 12l5 6.5M15.5 5.5 20.5 12l-5 6.5M13.6 4.2 10.4 19.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="1136.03" y="-222.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Google Analytics (site only)</text>
+<text xml:space="preserve" text-anchor="start" x="1136.03" y="-207.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">External API</text>
+</g>
+<!-- github -->
+<g id="node7" class="node">
+<title>github</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1339.83,-173.2C1339.83,-173.2 1081.23,-173.2 1081.23,-173.2 1075.23,-173.2 1069.23,-167.2 1069.23,-161.2 1069.23,-161.2 1069.23,-144 1069.23,-144 1069.23,-138 1075.23,-132 1081.23,-132 1081.23,-132 1339.83,-132 1339.83,-132 1345.83,-132 1351.83,-138 1351.83,-144 1351.83,-144 1351.83,-161.2 1351.83,-161.2 1351.83,-167.2 1345.83,-173.2 1339.83,-173.2"/>
+<g class="driftwood-icon" transform="translate(1081.03 -162.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5 3.5 12l5 6.5M15.5 5.5 20.5 12l-5 6.5M13.6 4.2 10.4 19.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="1110.03" y="-156.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">GitHub (issues, OAuth, guide repos)</text>
+<text xml:space="preserve" text-anchor="start" x="1110.03" y="-141.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">External API</text>
+</g>
+<!-- npm -->
+<g id="node8" class="node">
+<title>npm</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M648.72,-319.2C648.72,-319.2 443.12,-319.2 443.12,-319.2 437.12,-319.2 431.12,-313.2 431.12,-307.2 431.12,-307.2 431.12,-290 431.12,-290 431.12,-284 437.12,-278 443.12,-278 443.12,-278 648.72,-278 648.72,-278 654.72,-278 660.72,-284 660.72,-290 660.72,-290 660.72,-307.2 660.72,-307.2 660.72,-313.2 654.72,-319.2 648.72,-319.2"/>
+<g class="driftwood-icon" transform="translate(442.92 -308.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.6 7v10L12 21.4 3.4 17V7Z"/><path d="M3.4 7 12 11.4 20.6 7M12 11.4v10"/></g>
+<text xml:space="preserve" text-anchor="start" x="471.92" y="-302.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">npm (@brignano/guidebook)</text>
+<text xml:space="preserve" text-anchor="start" x="471.92" y="-287.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">artifact_registry</text>
+</g>
+<!-- release -->
+<g id="node9" class="node">
+<title>release</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M247.1,-352.2C247.1,-352.2 16.5,-352.2 16.5,-352.2 10.5,-352.2 4.5,-346.2 4.5,-340.2 4.5,-340.2 4.5,-323 4.5,-323 4.5,-317 10.5,-311 16.5,-311 16.5,-311 247.1,-311 247.1,-311 253.1,-311 259.1,-317 259.1,-323 259.1,-323 259.1,-340.2 259.1,-340.2 259.1,-346.2 253.1,-352.2 247.1,-352.2"/>
+<g class="driftwood-icon" transform="translate(16.3 -341.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.4"/><path d="M8.6 12h6.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="45.3" y="-335.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Release and publish workflows</text>
+<text xml:space="preserve" text-anchor="start" x="45.3" y="-320.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">github_workflow</text>
+</g>
+<!-- resend -->
+<g id="node10" class="node">
+<title>resend</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1247.83,-107.2C1247.83,-107.2 1173.23,-107.2 1173.23,-107.2 1167.23,-107.2 1161.23,-101.2 1161.23,-95.2 1161.23,-95.2 1161.23,-78 1161.23,-78 1161.23,-72 1167.23,-66 1173.23,-66 1173.23,-66 1247.83,-66 1247.83,-66 1253.83,-66 1259.83,-72 1259.83,-78 1259.83,-78 1259.83,-95.2 1259.83,-95.2 1259.83,-101.2 1253.83,-107.2 1247.83,-107.2"/>
+<g class="driftwood-icon" transform="translate(1173.03 -96.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="5" width="19.2" height="14" rx="2"/><path d="M3.2 7 12 13.4 20.8 7"/></g>
+<text xml:space="preserve" text-anchor="start" x="1202.03" y="-90.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Resend</text>
+<text xml:space="preserve" text-anchor="start" x="1202.03" y="-75.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">email</text>
+</g>
+<!-- supabase -->
+<g id="node13" class="node">
+<title>supabase</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1330.33,-41.2C1330.33,-41.2 1090.73,-41.2 1090.73,-41.2 1084.73,-41.2 1078.73,-35.2 1078.73,-29.2 1078.73,-29.2 1078.73,-12 1078.73,-12 1078.73,-6 1084.73,0 1090.73,0 1090.73,0 1330.33,0 1330.33,0 1336.33,0 1342.33,-6 1342.33,-12 1342.33,-12 1342.33,-29.2 1342.33,-29.2 1342.33,-35.2 1336.33,-41.2 1330.33,-41.2"/>
+<g class="driftwood-icon" transform="translate(1090.53 -30.2) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3.2"/><path d="M4 6v12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V6"/><path d="M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="1119.53" y="-24.1" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Supabase (Postgres and sign&#45;in)</text>
+<text xml:space="preserve" text-anchor="start" x="1119.53" y="-9.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">database</text>
+</g>
+</g>
+</svg>
+</template>
+<template id="diagram-2"><svg width="1105pt" height="447pt"
+ viewBox="0.00 0.00 1105.00 447.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs><pattern id="dw-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#cbcbce"/></pattern></defs>
+<rect class="dw-canvas" width="1105.00" height="447.00" fill="#fafafb"/>
+<rect class="dw-canvas" width="1105.00" height="447.00" fill="url(#dw-grid)"/>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 425.6)">
+<title>guidebook</title>
+<polygon fill="#fafafb" stroke="none" points="-21.6,21.6 -21.6,-425.6 1083.83,-425.6 1083.83,21.6 -21.6,21.6"/>
+<g id="clust1" class="cluster">
+<title>cluster_0</title>
+<path fill="#dde9f6" stroke="#acccee" d="M24.5,-305C24.5,-305 287.1,-305 287.1,-305 293.1,-305 299.1,-311 299.1,-317 299.1,-317 299.1,-384 299.1,-384 299.1,-390 293.1,-396 287.1,-396 287.1,-396 24.5,-396 24.5,-396 18.5,-396 12.5,-390 12.5,-384 12.5,-384 12.5,-317 12.5,-317 12.5,-311 18.5,-305 24.5,-305"/>
+<text xml:space="preserve" text-anchor="start" x="20.5" y="-384" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">GitHub</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_1</title>
+<path fill="#dde9f6" stroke="#acccee" d="M20,-8C20,-8 1042.23,-8 1042.23,-8 1048.23,-8 1054.23,-14 1054.23,-20 1054.23,-20 1054.23,-285 1054.23,-285 1054.23,-291 1048.23,-297 1042.23,-297 1042.23,-297 20,-297 20,-297 14,-297 8,-291 8,-285 8,-285 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-285" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">Ships to people</text>
+</g>
+<g id="edge4" class="edge">
+<title>release&#45;&gt;cws</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M244.45,-320.94C312.36,-304.63 406.23,-282.08 475.54,-265.43"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="476.01,-267.84 482.24,-263.82 474.87,-263.07 476.01,-267.84"/>
+<text xml:space="preserve" text-anchor="middle" x="362.61" y="-303.77" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">zip uploaded by hand</text>
+</g>
+<g id="edge5" class="edge">
+<title>release&#45;&gt;npm</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M270.68,-320.98C280.95,-316.16 290.64,-310.25 299.1,-303 311.89,-292.03 305.08,-282.3 314.6,-268.4 358.54,-204.25 370.08,-182.54 437.62,-144 443.29,-140.76 449.27,-137.84 455.43,-135.2"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="456.22,-137.53 461.79,-132.64 454.38,-132.99 456.22,-137.53"/>
+<text xml:space="preserve" text-anchor="middle" x="362.61" y="-270.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">publishes</text>
+</g>
+<g id="edge1" class="edge">
+<title>action&#45;&gt;cli</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M288.05,-47.73C332.96,-47.29 383.37,-46.8 428.95,-46.36"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="428.76,-48.81 435.74,-46.29 428.72,-43.91 428.76,-48.81"/>
+<text xml:space="preserve" text-anchor="middle" x="362.61" y="-49.76" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">runs</text>
+</g>
+<g id="edge2" class="edge">
+<title>cli&#45;&gt;runtime</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M669.19,-66.07C720.09,-76.98 782.27,-90.31 834.16,-101.43"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="833.4,-103.78 840.76,-102.85 834.43,-98.99 833.4,-103.78"/>
+<text xml:space="preserve" text-anchor="middle" x="772.42" y="-98.59" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">checks guides with</text>
+</g>
+<g id="edge3" class="edge">
+<title>extension&#45;&gt;runtime</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M656.39,-164.71C709.27,-157.1 777.57,-147.28 833.83,-139.19"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="834.17,-141.61 840.75,-138.19 833.47,-136.76 834.17,-141.61"/>
+<text xml:space="preserve" text-anchor="middle" x="772.42" y="-156.07" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">plays guides with</text>
+</g>
+<!-- release -->
+<g id="node1" class="node">
+<title>release</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M271.1,-362.6C271.1,-362.6 40.5,-362.6 40.5,-362.6 34.5,-362.6 28.5,-356.6 28.5,-350.6 28.5,-350.6 28.5,-333.4 28.5,-333.4 28.5,-327.4 34.5,-321.4 40.5,-321.4 40.5,-321.4 271.1,-321.4 271.1,-321.4 277.1,-321.4 283.1,-327.4 283.1,-333.4 283.1,-333.4 283.1,-350.6 283.1,-350.6 283.1,-356.6 277.1,-362.6 271.1,-362.6"/>
+<g class="driftwood-icon" transform="translate(40.3 -351.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.4"/><path d="M8.6 12h6.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="69.3" y="-345.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Release and publish workflows</text>
+<text xml:space="preserve" text-anchor="start" x="69.3" y="-331.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">github_workflow</text>
+</g>
+<!-- cws -->
+<g id="node4" class="node">
+<title>cws</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M643.72,-263.6C643.72,-263.6 496.12,-263.6 496.12,-263.6 490.12,-263.6 484.12,-257.6 484.12,-251.6 484.12,-251.6 484.12,-234.4 484.12,-234.4 484.12,-228.4 490.12,-222.4 496.12,-222.4 496.12,-222.4 643.72,-222.4 643.72,-222.4 649.72,-222.4 655.72,-228.4 655.72,-234.4 655.72,-234.4 655.72,-251.6 655.72,-251.6 655.72,-257.6 649.72,-263.6 643.72,-263.6"/>
+<g class="driftwood-icon" transform="translate(495.92 -252.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.6 7v10L12 21.4 3.4 17V7Z"/><path d="M3.4 7 12 11.4 20.6 7M12 11.4v10"/></g>
+<text xml:space="preserve" text-anchor="start" x="524.92" y="-246.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Chrome Web Store</text>
+<text xml:space="preserve" text-anchor="start" x="524.92" y="-232.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">artifact_registry</text>
+</g>
+<!-- npm -->
+<g id="node6" class="node">
+<title>npm</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M672.72,-131.6C672.72,-131.6 467.12,-131.6 467.12,-131.6 461.12,-131.6 455.12,-125.6 455.12,-119.6 455.12,-119.6 455.12,-102.4 455.12,-102.4 455.12,-96.4 461.12,-90.4 467.12,-90.4 467.12,-90.4 672.72,-90.4 672.72,-90.4 678.72,-90.4 684.72,-96.4 684.72,-102.4 684.72,-102.4 684.72,-119.6 684.72,-119.6 684.72,-125.6 678.72,-131.6 672.72,-131.6"/>
+<g class="driftwood-icon" transform="translate(466.92 -120.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.6 7v10L12 21.4 3.4 17V7Z"/><path d="M3.4 7 12 11.4 20.6 7M12 11.4v10"/></g>
+<text xml:space="preserve" text-anchor="start" x="495.92" y="-114.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">npm (@brignano/guidebook)</text>
+<text xml:space="preserve" text-anchor="start" x="495.92" y="-100.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">artifact_registry</text>
+</g>
+<!-- action -->
+<g id="node2" class="node">
+<title>action</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M275.6,-69.6C275.6,-69.6 36,-69.6 36,-69.6 30,-69.6 24,-63.6 24,-57.6 24,-57.6 24,-40.4 24,-40.4 24,-34.4 30,-28.4 36,-28.4 36,-28.4 275.6,-28.4 275.6,-28.4 281.6,-28.4 287.6,-34.4 287.6,-40.4 287.6,-40.4 287.6,-57.6 287.6,-57.6 287.6,-63.6 281.6,-69.6 275.6,-69.6"/>
+<g class="driftwood-icon" transform="translate(35.8 -58.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.4"/><path d="M8.6 12h6.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="64.8" y="-52.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">GitHub Action (guidebook check)</text>
+<text xml:space="preserve" text-anchor="start" x="64.8" y="-38.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">github_action</text>
+</g>
+<!-- cli -->
+<g id="node3" class="node">
+<title>cli</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M690.22,-65.6C690.22,-65.6 449.62,-65.6 449.62,-65.6 443.62,-65.6 437.62,-59.6 437.62,-53.6 437.62,-53.6 437.62,-36.4 437.62,-36.4 437.62,-30.4 443.62,-24.4 449.62,-24.4 449.62,-24.4 690.22,-24.4 690.22,-24.4 696.22,-24.4 702.22,-30.4 702.22,-36.4 702.22,-36.4 702.22,-53.6 702.22,-53.6 702.22,-59.6 696.22,-65.6 690.22,-65.6"/>
+<g class="driftwood-icon" transform="translate(449.42 -54.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.4"/><path d="M8.6 12h6.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="478.42" y="-48.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">guidebook CLI (lint, check, login)</text>
+<text xml:space="preserve" text-anchor="start" x="478.42" y="-34.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">cli</text>
+</g>
+<!-- runtime -->
+<g id="node7" class="node">
+<title>runtime</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M1026.23,-144.6C1026.23,-144.6 854.63,-144.6 854.63,-144.6 848.63,-144.6 842.63,-138.6 842.63,-132.6 842.63,-132.6 842.63,-115.4 842.63,-115.4 842.63,-109.4 848.63,-103.4 854.63,-103.4 854.63,-103.4 1026.23,-103.4 1026.23,-103.4 1032.23,-103.4 1038.23,-109.4 1038.23,-115.4 1038.23,-115.4 1038.23,-132.6 1038.23,-132.6 1038.23,-138.6 1032.23,-144.6 1026.23,-144.6"/>
+<g class="driftwood-icon" transform="translate(854.43 -133.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.4"/><path d="M8.6 12h6.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="883.43" y="-127.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Guide player (runtime)</text>
+<text xml:space="preserve" text-anchor="start" x="883.43" y="-113.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">library</text>
+</g>
+<!-- extension -->
+<g id="node5" class="node">
+<title>extension</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M644.22,-197.6C644.22,-197.6 495.62,-197.6 495.62,-197.6 489.62,-197.6 483.62,-191.6 483.62,-185.6 483.62,-185.6 483.62,-168.4 483.62,-168.4 483.62,-162.4 489.62,-156.4 495.62,-156.4 495.62,-156.4 644.22,-156.4 644.22,-156.4 650.22,-156.4 656.22,-162.4 656.22,-168.4 656.22,-168.4 656.22,-185.6 656.22,-185.6 656.22,-191.6 650.22,-197.6 644.22,-197.6"/>
+<g class="driftwood-icon" transform="translate(495.42 -186.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12.2l8.5-4.7M12 12.2v9"/></g>
+<text xml:space="preserve" text-anchor="start" x="524.42" y="-180.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Browser extension</text>
+<text xml:space="preserve" text-anchor="start" x="524.42" y="-166.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">browser_extension</text>
+</g>
+</g>
+</svg>
+</template>
+<template id="diagram-3"><svg width="922pt" height="546pt"
+ viewBox="0.00 0.00 922.00 546.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs><pattern id="dw-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#cbcbce"/></pattern></defs>
+<rect class="dw-canvas" width="922.00" height="546.00" fill="#fafafb"/>
+<rect class="dw-canvas" width="922.00" height="546.00" fill="url(#dw-grid)"/>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 524.6)">
+<title>guidebook</title>
+<polygon fill="#fafafb" stroke="none" points="-21.6,21.6 -21.6,-524.6 900.21,-524.6 900.21,21.6 -21.6,21.6"/>
+<g id="clust1" class="cluster">
+<title>cluster_0</title>
+<path fill="#dde9f6" stroke="#acccee" d="M660.01,-305C660.01,-305 766.61,-305 766.61,-305 772.61,-305 778.61,-311 778.61,-317 778.61,-317 778.61,-384 778.61,-384 778.61,-390 772.61,-396 766.61,-396 766.61,-396 660.01,-396 660.01,-396 654.01,-396 648.01,-390 648.01,-384 648.01,-384 648.01,-317 648.01,-317 648.01,-311 654.01,-305 660.01,-305"/>
+<text xml:space="preserve" text-anchor="start" x="656.01" y="-384" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">Email</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_1</title>
+<path fill="#dde9f6" stroke="#acccee" d="M568.01,-206C568.01,-206 858.61,-206 858.61,-206 864.61,-206 870.61,-212 870.61,-218 870.61,-218 870.61,-285 870.61,-285 870.61,-291 864.61,-297 858.61,-297 858.61,-297 568.01,-297 568.01,-297 562.01,-297 556.01,-291 556.01,-285 556.01,-285 556.01,-218 556.01,-218 556.01,-212 562.01,-206 568.01,-206"/>
+<text xml:space="preserve" text-anchor="start" x="564.01" y="-285" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">GitHub</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_2</title>
+<path fill="#dde9f6" stroke="#acccee" d="M594.01,-107C594.01,-107 832.61,-107 832.61,-107 838.61,-107 844.61,-113 844.61,-119 844.61,-119 844.61,-186 844.61,-186 844.61,-192 838.61,-198 832.61,-198 832.61,-198 594.01,-198 594.01,-198 588.01,-198 582.01,-192 582.01,-186 582.01,-186 582.01,-119 582.01,-119 582.01,-113 588.01,-107 594.01,-107"/>
+<text xml:space="preserve" text-anchor="start" x="590.01" y="-186" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">Google</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_3</title>
+<path fill="#dde9f6" stroke="#acccee" d="M20,-404C20,-404 200.6,-404 200.6,-404 206.6,-404 212.6,-410 212.6,-416 212.6,-416 212.6,-483 212.6,-483 212.6,-489 206.6,-495 200.6,-495 200.6,-495 20,-495 20,-495 14,-495 8,-489 8,-483 8,-483 8,-416 8,-416 8,-410 14,-404 20,-404"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-483" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">Ships to people</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_4</title>
+<path fill="#dde9f6" stroke="#acccee" d="M577.51,-8C577.51,-8 849.11,-8 849.11,-8 855.11,-8 861.11,-14 861.11,-20 861.11,-20 861.11,-87 861.11,-87 861.11,-93 855.11,-99 849.11,-99 849.11,-99 577.51,-99 577.51,-99 571.51,-99 565.51,-93 565.51,-87 565.51,-87 565.51,-20 565.51,-20 565.51,-14 571.51,-8 577.51,-8"/>
+<text xml:space="preserve" text-anchor="start" x="573.51" y="-87" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">Supabase</text>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_5</title>
+<path fill="#dde9f6" stroke="#acccee" d="M323.41,-404C323.41,-404 810.11,-404 810.11,-404 816.11,-404 822.11,-410 822.11,-416 822.11,-416 822.11,-483 822.11,-483 822.11,-489 816.11,-495 810.11,-495 810.11,-495 323.41,-495 323.41,-495 317.41,-495 311.41,-489 311.41,-483 311.41,-483 311.41,-416 311.41,-416 311.41,-410 317.41,-404 323.41,-404"/>
+<text xml:space="preserve" text-anchor="start" x="319.41" y="-483" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">Vercel</text>
+</g>
+<g id="edge1" class="edge">
+<title>extension&#45;&gt;site</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M196.81,-441C234.52,-441 279.16,-441 318.66,-441"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="318.34,-443.45 325.34,-441 318.34,-438.55 318.34,-443.45"/>
+<text xml:space="preserve" text-anchor="middle" x="262.01" y="-443.4" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">shares and syncs</text>
+</g>
+<g id="edge5" class="edge">
+<title>site&#45;&gt;resend</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M484.52,-420C535.08,-402.69 606.24,-378.32 655.52,-361.45"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="656.13,-363.83 661.96,-359.24 654.54,-359.19 656.13,-363.83"/>
+</g>
+<g id="edge4" class="edge">
+<title>site&#45;&gt;github</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M437.77,-419.96C459.96,-389.33 505.1,-332.46 556.01,-299 576.27,-285.69 600.08,-275.08 622.93,-266.83"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="623.59,-269.2 629.39,-264.57 621.97,-264.57 623.59,-269.2"/>
+</g>
+<g id="edge3" class="edge">
+<title>site&#45;&gt;ga</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M429.16,-420C443.34,-373.64 483.46,-261.8 556.01,-200 571.99,-186.39 591.53,-175.99 611.31,-168.07"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="611.98,-170.44 617.64,-165.65 610.22,-165.87 611.98,-170.44"/>
+</g>
+<g id="edge6" class="edge">
+<title>site&#45;&gt;supabase</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M425.39,-420.16C432.63,-361.51 461.04,-193.32 556.01,-101 570.03,-87.38 587.59,-77.04 605.83,-69.21"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="606.58,-71.54 612.14,-66.63 604.73,-67.01 606.58,-71.54"/>
+</g>
+<g id="edge2" class="edge">
+<title>site&#45;&gt;blob</title>
+<path fill="none" stroke="#6b6b73" stroke-width="1.1" d="M517.47,-441C547.6,-441 581.05,-441 611.61,-441"/>
+<polygon fill="#6b6b73" stroke="#6b6b73" stroke-width="1.1" points="611.49,-443.45 618.49,-441 611.49,-438.55 611.49,-443.45"/>
+</g>
+<!-- resend -->
+<g id="node1" class="node">
+<title>resend</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M750.61,-362.6C750.61,-362.6 676.01,-362.6 676.01,-362.6 670.01,-362.6 664.01,-356.6 664.01,-350.6 664.01,-350.6 664.01,-333.4 664.01,-333.4 664.01,-327.4 670.01,-321.4 676.01,-321.4 676.01,-321.4 750.61,-321.4 750.61,-321.4 756.61,-321.4 762.61,-327.4 762.61,-333.4 762.61,-333.4 762.61,-350.6 762.61,-350.6 762.61,-356.6 756.61,-362.6 750.61,-362.6"/>
+<g class="driftwood-icon" transform="translate(675.81 -351.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="5" width="19.2" height="14" rx="2"/><path d="M3.2 7 12 13.4 20.8 7"/></g>
+<text xml:space="preserve" text-anchor="start" x="704.81" y="-345.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Resend</text>
+<text xml:space="preserve" text-anchor="start" x="704.81" y="-331.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">email</text>
+</g>
+<!-- github -->
+<g id="node2" class="node">
+<title>github</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M842.61,-263.6C842.61,-263.6 584.01,-263.6 584.01,-263.6 578.01,-263.6 572.01,-257.6 572.01,-251.6 572.01,-251.6 572.01,-234.4 572.01,-234.4 572.01,-228.4 578.01,-222.4 584.01,-222.4 584.01,-222.4 842.61,-222.4 842.61,-222.4 848.61,-222.4 854.61,-228.4 854.61,-234.4 854.61,-234.4 854.61,-251.6 854.61,-251.6 854.61,-257.6 848.61,-263.6 842.61,-263.6"/>
+<g class="driftwood-icon" transform="translate(583.81 -252.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5 3.5 12l5 6.5M15.5 5.5 20.5 12l-5 6.5M13.6 4.2 10.4 19.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="612.81" y="-246.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">GitHub (issues, OAuth, guide repos)</text>
+<text xml:space="preserve" text-anchor="start" x="612.81" y="-232.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">External API</text>
+</g>
+<!-- ga -->
+<g id="node3" class="node">
+<title>ga</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M816.61,-164.6C816.61,-164.6 610.01,-164.6 610.01,-164.6 604.01,-164.6 598.01,-158.6 598.01,-152.6 598.01,-152.6 598.01,-135.4 598.01,-135.4 598.01,-129.4 604.01,-123.4 610.01,-123.4 610.01,-123.4 816.61,-123.4 816.61,-123.4 822.61,-123.4 828.61,-129.4 828.61,-135.4 828.61,-135.4 828.61,-152.6 828.61,-152.6 828.61,-158.6 822.61,-164.6 816.61,-164.6"/>
+<g class="driftwood-icon" transform="translate(609.81 -153.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5 3.5 12l5 6.5M15.5 5.5 20.5 12l-5 6.5M13.6 4.2 10.4 19.8"/></g>
+<text xml:space="preserve" text-anchor="start" x="638.81" y="-147.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Google Analytics (site only)</text>
+<text xml:space="preserve" text-anchor="start" x="638.81" y="-133.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">External API</text>
+</g>
+<!-- extension -->
+<g id="node4" class="node">
+<title>extension</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M184.6,-461.6C184.6,-461.6 36,-461.6 36,-461.6 30,-461.6 24,-455.6 24,-449.6 24,-449.6 24,-432.4 24,-432.4 24,-426.4 30,-420.4 36,-420.4 36,-420.4 184.6,-420.4 184.6,-420.4 190.6,-420.4 196.6,-426.4 196.6,-432.4 196.6,-432.4 196.6,-449.6 196.6,-449.6 196.6,-455.6 190.6,-461.6 184.6,-461.6"/>
+<g class="driftwood-icon" transform="translate(35.8 -450.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12.2l8.5-4.7M12 12.2v9"/></g>
+<text xml:space="preserve" text-anchor="start" x="64.8" y="-444.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Browser extension</text>
+<text xml:space="preserve" text-anchor="start" x="64.8" y="-430.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">browser_extension</text>
+</g>
+<!-- site -->
+<g id="node7" class="node">
+<title>site</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M505.01,-461.6C505.01,-461.6 339.41,-461.6 339.41,-461.6 333.41,-461.6 327.41,-455.6 327.41,-449.6 327.41,-449.6 327.41,-432.4 327.41,-432.4 327.41,-426.4 333.41,-420.4 339.41,-420.4 339.41,-420.4 505.01,-420.4 505.01,-420.4 511.01,-420.4 517.01,-426.4 517.01,-432.4 517.01,-432.4 517.01,-449.6 517.01,-449.6 517.01,-455.6 511.01,-461.6 505.01,-461.6"/>
+<g class="driftwood-icon" transform="translate(339.21 -450.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 2.4 5.2 13.6h5.6L10.4 21.6l8.4-11.2h-5.6Z"/></g>
+<text xml:space="preserve" text-anchor="start" x="368.21" y="-444.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">guidebook.brignano.io</text>
+<text xml:space="preserve" text-anchor="start" x="368.21" y="-430.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">vercel_function</text>
+</g>
+<!-- supabase -->
+<g id="node5" class="node">
+<title>supabase</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M833.11,-65.6C833.11,-65.6 593.51,-65.6 593.51,-65.6 587.51,-65.6 581.51,-59.6 581.51,-53.6 581.51,-53.6 581.51,-36.4 581.51,-36.4 581.51,-30.4 587.51,-24.4 593.51,-24.4 593.51,-24.4 833.11,-24.4 833.11,-24.4 839.11,-24.4 845.11,-30.4 845.11,-36.4 845.11,-36.4 845.11,-53.6 845.11,-53.6 845.11,-59.6 839.11,-65.6 833.11,-65.6"/>
+<g class="driftwood-icon" transform="translate(593.31 -54.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3.2"/><path d="M4 6v12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V6"/><path d="M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="622.31" y="-48.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Supabase (Postgres and sign&#45;in)</text>
+<text xml:space="preserve" text-anchor="start" x="622.31" y="-34.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">database</text>
+</g>
+<!-- blob -->
+<g id="node6" class="node">
+<title>blob</title>
+<path fill="#ffffff" stroke="#cbcbce" d="M794.11,-461.6C794.11,-461.6 632.51,-461.6 632.51,-461.6 626.51,-461.6 620.51,-455.6 620.51,-449.6 620.51,-449.6 620.51,-432.4 620.51,-432.4 620.51,-426.4 626.51,-420.4 632.51,-420.4 632.51,-420.4 794.11,-420.4 794.11,-420.4 800.11,-420.4 806.11,-426.4 806.11,-432.4 806.11,-432.4 806.11,-449.6 806.11,-449.6 806.11,-455.6 800.11,-461.6 794.11,-461.6"/>
+<g class="driftwood-icon" transform="translate(632.31 -450.6) scale(0.83)" fill="none" stroke="#52525b" color="#52525b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.2" rx="8" ry="2.6"/><path d="M4 6.2 5.9 19a6.2 6.2 0 0 0 12.2 0L20 6.2"/></g>
+<text xml:space="preserve" text-anchor="start" x="661.31" y="-444.5" font-family="Helvetica,sans&#45;Serif" font-weight="bold" font-size="11.00" fill="#111114">Vercel Blob (private)</text>
+<text xml:space="preserve" text-anchor="start" x="661.31" y="-430.2" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.00" fill="#52525b">storage · vercel</text>
+</g>
+</g>
+</svg>
+</template>
+<script type="application/json" id="driftwood-data">{"snapshot":{"snapshot":1,"subject":{"app":"guidebook","environment":"site"},"observation":{"observation":1,"observedAt":"2026-12-25T17:14:01.154Z","origin":{},"sources":[{"provider":"model:architecture.yaml","kind":"declarative","entities":13,"edges":12}],"model":{"version":1,"name":"guidebook","entities":[{"id":"action","kind":"github_action","name":"GitHub Action (guidebook check)","group":"Ships to people","source":"model:architecture.yaml","level":"container"},{"id":"blob","kind":"storage","name":"Vercel Blob (private)","group":"Vercel","platform":"vercel","source":"model:architecture.yaml","level":"container"},{"id":"cli","kind":"cli","name":"guidebook CLI (lint, check, login)","group":"Ships to people","source":"model:architecture.yaml","level":"container"},{"id":"cws","kind":"artifact_registry","name":"Chrome Web Store","group":"Ships to people","source":"model:architecture.yaml","level":"container"},{"id":"extension","kind":"browser_extension","name":"Browser extension","group":"Ships to people","source":"model:architecture.yaml","level":"container"},{"id":"ga","kind":"external_api","name":"Google Analytics (site only)","group":"Google","source":"model:architecture.yaml","level":"container"},{"id":"github","kind":"external_api","name":"GitHub (issues, OAuth, guide repos)","group":"GitHub","source":"model:architecture.yaml","level":"container"},{"id":"npm","kind":"artifact_registry","name":"npm (@brignano/guidebook)","group":"Ships to people","source":"model:architecture.yaml","level":"container"},{"id":"release","kind":"github_workflow","name":"Release and publish workflows","group":"GitHub","source":"model:architecture.yaml","level":"container"},{"id":"resend","kind":"email","name":"Resend","group":"Email","source":"model:architecture.yaml","level":"container"},{"id":"runtime","kind":"library","name":"Guide player (runtime)","group":"Ships to people","source":"model:architecture.yaml","level":"container"},{"id":"site","kind":"vercel_function","name":"guidebook.brignano.io","group":"Vercel","platform":"vercel","source":"model:architecture.yaml","level":"container","flow":{"entry":{"from":"internet","note":"guidebook.brignano.io"},"to":[{"to":"blob","via":"request","label":"shared guides"},{"to":"supabase","via":"request","label":"signed-in guides"},{"to":"resend","via":"event","label":"early-access emails"},{"to":"github","via":"event","label":"lead issue"}]}},{"id":"supabase","kind":"database","name":"Supabase (Postgres and sign-in)","group":"Supabase","source":"model:architecture.yaml","level":"container"}],"edges":[{"from":"action","to":"cli","kind":"depends-on","label":"runs"},{"from":"cli","to":"runtime","kind":"depends-on","label":"checks guides with"},{"from":"extension","to":"github","kind":"depends-on","label":"syncs a guide repo"},{"from":"extension","to":"runtime","kind":"depends-on","label":"plays guides with"},{"from":"extension","to":"site","kind":"depends-on","label":"shares and syncs"},{"from":"release","to":"cws","kind":"depends-on","label":"zip uploaded by hand"},{"from":"release","to":"npm","kind":"depends-on","label":"publishes"},{"from":"site","to":"blob","kind":"depends-on"},{"from":"site","to":"ga","kind":"depends-on"},{"from":"site","to":"github","kind":"depends-on"},{"from":"site","to":"resend","kind":"depends-on"},{"from":"site","to":"supabase","kind":"depends-on"}],"views":[{"id":"ships","title":"What people install","level":"container","include":["extension","npm","cws","runtime","cli","action","release"],"exclude":[]},{"id":"site","title":"The share site","level":"container","include":["site","blob","supabase","resend","github","ga","extension"],"exclude":[]}],"ignore":{"entities":[],"kinds":[],"edges":[]},"aliases":{},"coverage":[]}},"changes":{"since":"2026-12-24T17:15:03.832Z","entities":{"added":[],"removed":[],"changed":[]},"edges":{"added":[],"removed":[]},"images":[],"entries":[]},"diagrams":[{"title":"Request flow","file":"diagram-flow.svg","renderer":"graphviz","via":"bundled @hpcc-js/wasm-graphviz","detail":"flow","flow":{"steps":[{"n":"1","path":"","from":"flow:internet","to":"site","via":"entry","label":"guidebook.brignano.io"},{"n":"2a","path":"","from":"site","to":"blob","via":"request","label":"shared guides"},{"n":"2b","path":"","from":"site","to":"supabase","via":"request","label":"signed-in guides"},{"n":"2c","path":"","from":"site","to":"resend","via":"event","label":"early-access emails"},{"n":"2d","path":"","from":"site","to":"github","via":"event","label":"lead issue"}],"ends":[],"source":"your infrastructure code"}},{"title":"guidebook","file":"diagram.svg","renderer":"graphviz","via":"bundled @hpcc-js/wasm-graphviz","detail":"overview"},{"view":"ships","title":"What people install","file":"diagram-ships.svg","renderer":"graphviz","via":"bundled @hpcc-js/wasm-graphviz"},{"view":"site","title":"The share site","file":"diagram-site.svg","renderer":"graphviz","via":"bundled @hpcc-js/wasm-graphviz"}]},"refresh":false,"site":true,"diagrams":[{"title":"Request flow","renderer":"graphviz","flow":{"steps":[{"n":"1","path":"","from":"flow:internet","to":"site","via":"entry","label":"guidebook.brignano.io"},{"n":"2a","path":"","from":"site","to":"blob","via":"request","label":"shared guides"},{"n":"2b","path":"","from":"site","to":"supabase","via":"request","label":"signed-in guides"},{"n":"2c","path":"","from":"site","to":"resend","via":"event","label":"early-access emails"},{"n":"2d","path":"","from":"site","to":"github","via":"event","label":"lead issue"}],"ends":[],"source":"your infrastructure code"}},{"title":"The main parts","renderer":"graphviz"},{"title":"What people install","renderer":"graphviz"},{"title":"The share site","renderer":"graphviz"}]}</script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('driftwood-data').textContent);
+  var snap = data.snapshot;
+  var model = snap.observation.model;
+  var byId = new Map(model.entities.map(function (e) { return [e.id, e]; }));
+  var nameCount = new Map();
+  model.entities.forEach(function (e) { if (e.name) nameCount.set(e.name, (nameCount.get(e.name) || 0) + 1); });
+  var out = new Map(), into = new Map();
+  model.edges.forEach(function (e) {
+    if (!out.has(e.from)) out.set(e.from, []);
+    if (!into.has(e.to)) into.set(e.to, []);
+    out.get(e.from).push(e.to);
+    into.get(e.to).push(e.from);
+  });
+  var changes = snap.changes;
+  var added = new Set(changes ? changes.entities.added : []);
+  var changed = new Map();
+  if (changes) changes.entities.changed.forEach(function (c) {
+    if (!changed.has(c.id)) changed.set(c.id, []);
+    changed.get(c.id).push(c);
+  });
+  // A new image is what most deploys change. Not drift, but the node is changed.
+  if (changes && changes.images) changes.images.forEach(function (c) {
+    if (!changed.has(c.id)) changed.set(c.id, []);
+    changed.get(c.id).push({ id: c.id, image: describeImageChange(c) });
+  });
+  // As describeImageChange in src/model/workload.ts.
+  function describeImageChange(c) {
+    var split = function (s) {
+      if (s == null) return null;
+      var at = s.indexOf('@') >= 0 ? s.lastIndexOf('@') : s.lastIndexOf(':');
+      return at > 0 ? { name: s.slice(0, at), version: s.slice(at + 1) } : { name: s, version: '' };
+    };
+    var a = split(c.before), b = split(c.after);
+    var body = a && b && a.name === b.name && a.version && b.version
+      ? a.name + ' ' + a.version + ' \u2192 ' + b.version
+      : (c.before || 'none') + ' \u2192 ' + (c.after || 'set at deploy');
+    var image = (a || b || {}).name;
+    return image === c.container ? body : c.container + ': ' + body;
+  }
+
+  // Images as a person recognises them: the repository's last segment and the
+  // tag, or the first 12 characters of a digest.
+  function shortImage(image) {
+    var name = image.repository.split('/').pop();
+    if (image.digest) {
+      var parts = image.digest.split(':');
+      return name + '@' + (parts[1] || '').slice(0, 7);
+    }
+    return image.tag ? name + ':' + image.tag : name;
+  }
+  function size(d) {
+    var parts = [];
+    if (d.cpu && /^\d+$/.test(d.cpu)) parts.push(+d.cpu / 1024 + ' vCPU');
+    else if (d.cpu) parts.push(d.cpu + ' CPU');
+    if (d.memory && /^\d+$/.test(d.memory)) parts.push(+d.memory >= 1024 ? +d.memory / 1024 + ' GB' : d.memory + ' MB');
+    else if (d.memory) parts.push(d.memory);
+    return parts.join(' \u00b7 ');
+  }
+  // As mainContainer in src/model/workload.ts.
+  function mainContainer(d) {
+    var cs = (d && d.containers) || [];
+    var essential = function (c) { return c.essential !== false; };
+    return cs.filter(function (c) { return essential(c) && !c.sidecar; })[0] || cs.filter(essential)[0] || cs[0] || null;
+  }
+  // What a workload runs, from the importer's allowlist. textContent only.
+  function running(e) {
+    var d = e.details;
+    if (!d) return null;
+    var later = e.source === 'cloudformation' ? 'set at deploy' : 'set at apply';
+    var unknown = d.unknown || [];
+    var box = el('div', null, 'running');
+    box.appendChild(el('h2', 'Running'));
+    var dl = el('dl');
+    var row = function (k, v, title) {
+      if (!v) return;
+      dl.appendChild(el('dt', k));
+      var dd = el('dd', v);
+      if (title) dd.setAttribute('title', title);
+      dl.appendChild(dd);
+    };
+    var containers = d.containers || [];
+    containers.forEach(function (c) {
+      row(c.sidecar ? c.name + ' (sidecar)' : c.name, c.image ? shortImage(c.image) : later, c.image ? c.image.ref : null);
+    });
+    if (!containers.length && unknown.indexOf('containers') >= 0) row('image', later);
+    row('size', size(d));
+    if (d.desiredCount != null) row('tasks', String(d.desiredCount) + ' desired');
+    row('launch', d.launchType || (d.capacityProviders || []).join(', '));
+    if (d.port) row('port', (d.port.container ? d.port.container + ':' : '') + (d.port.port != null ? d.port.port : ''));
+    row('cluster', d.cluster);
+    if (!containers.length && d.family) row('task family', d.family);
+    if (!dl.childNodes.length) return null;
+    box.appendChild(dl);
+    return box;
+  }
+
+  // What people and agents wrote about the entity. textContent only.
+  function annotated(e) {
+    var a = e.annotations;
+    if (!a) return null;
+    var box = el('div', null, 'annotations');
+    box.appendChild(el('h2', 'Notes'));
+    if (a.description) box.appendChild(el('p', a.description));
+    var dl = el('dl');
+    if (a.owner) { dl.appendChild(el('dt', 'owner')); dl.appendChild(el('dd', a.owner)); }
+    (a.links || []).forEach(function (u) { dl.appendChild(el('dt', 'link')); dl.appendChild(el('dd', u)); });
+    if (dl.childNodes.length) box.appendChild(dl);
+    var list = a.notes || [];
+    if (list.length) {
+      var ul = el('ul', null, 'list');
+      list.forEach(function (t) { ul.appendChild(el('li', t)); });
+      box.appendChild(ul);
+    }
+    return box.childNodes.length > 1 ? box : null;
+  }
+
+  function el(tag, text, cls) {
+    var n = document.createElement(tag);
+    if (text != null) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+
+  // Edges point from the dependent to its dependency, so whatever can reach a
+  // node depends on it: if it fails, they are affected.
+  function walk(start, next) {
+    var seen = new Set(), queue = [start];
+    while (queue.length) {
+      var id = queue.shift();
+      (next.get(id) || []).forEach(function (n) {
+        if (n !== start && !seen.has(n)) { seen.add(n); queue.push(n); }
+      });
+    }
+    return seen;
+  }
+
+  var stage = document.getElementById('diagram');
+  var panel = document.getElementById('selection');
+  var current = null, selected = null, shown = 0;
+  // A collapsed Terraform module, or a component in an overview with what was
+  // folded into it, is one node standing for several entities. members maps
+  // its node id to them, and owner maps each of them back. A module's node id
+  // is not an entity; a component's is.
+  var members = {}, owner = new Map();
+  var inside = function (id) { return members[id] || [id]; };
+  var drawn = function (id) { return owner.get(id) || id; };
+  var HEALTH_RANK = { healthy: 0, degraded: 1, down: 2 };
+  function worstHealth(ids) {
+    var worst = null;
+    ids.forEach(function (n) {
+      var h = snap.health && snap.health[n];
+      if (h && (worst === null || HEALTH_RANK[h] > HEALTH_RANK[worst])) worst = h;
+    });
+    return worst;
+  }
+
+  // Live health the aws CLI could not read. Kept apart from snap.health so an
+  // unknown can never be drawn as a status: grey, dashed and worded.
+  var live = snap.live || null;
+  function unknownIn(ids) {
+    if (!live || worstHealth(ids)) return null;
+    for (var i = 0; i < ids.length; i++) {
+      var r = live.results[ids[i]];
+      if (r && r.status === 'unknown') return r.reason || 'unknown';
+    }
+    return null;
+  }
+
+  // A change since the last deploy is worded on the node's border, as the
+  // renderer words a plan's changes (marks.ts injectTags): a change wins the
+  // one tag, and health stays in the fill and the kind line. Text goes in
+  // through textContent only.
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  function tag(g, text, tone) {
+    var shape = g.querySelector(':scope > path, :scope > polygon');
+    if (!shape || !shape.getBBox) return;
+    g.querySelectorAll(':scope > .dw-tag').forEach(function (n) { n.remove(); });
+    var box = shape.getBBox();
+    var width = Math.ceil(text.length * 8 * 0.6 + 10);
+    var right = box.x + box.width - 10;
+    var left = Math.max(box.x + 4, right - width);
+    var top = box.y - 6.5;
+    var rect = document.createElementNS(SVG_NS, 'rect');
+    var label = document.createElementNS(SVG_NS, 'text');
+    [['x', left], ['y', top], ['width', right - left], ['height', 13], ['rx', 3]].forEach(function (a) { rect.setAttribute(a[0], String(a[1])); });
+    [['x', (left + right) / 2], ['y', top + 9.4], ['text-anchor', 'middle'], ['font-size', 8], ['font-weight', 500]].forEach(function (a) { label.setAttribute(a[0], String(a[1])); });
+    rect.setAttribute('class', 'dw-tag dw-tag-' + tone);
+    label.setAttribute('class', 'dw-tag dw-tag-' + tone);
+    label.textContent = text;
+    g.appendChild(rect);
+    g.appendChild(label);
+  }
+
+  function nodesIn(root) {
+    var map = new Map();
+    root.querySelectorAll('g.node').forEach(function (g) {
+      var t = g.querySelector('title');
+      if (t) map.set(t.textContent, g);
+    });
+    return map;
+  }
+
+  function show(index) {
+    var d = data.diagrams[index];
+    document.querySelectorAll('.views button').forEach(function (b) {
+      b.setAttribute('aria-selected', String(b.dataset.index === String(index)));
+    });
+    shown = index;
+    stage.innerHTML = '';
+    var tpl = document.getElementById('diagram-' + index);
+    stage.appendChild(tpl.content.cloneNode(true));
+    members = d.members || {};
+    owner = new Map();
+    Object.keys(members).forEach(function (m) { members[m].forEach(function (n) { owner.set(n, m); }); });
+    current = nodesIn(stage);
+    var picture = stage.querySelector('svg');
+    if (picture && picture.getAttribute('viewBox')) installPanZoom(picture); else uninstallPanZoom();
+    buildStacks();
+    current.forEach(function (g, id) {
+      if (id.indexOf('flow:') === 0) g.classList.add('dw-outside');
+      var ids = inside(id);
+      if (ids.every(function (n) { return added.has(n); })) { g.classList.add('dw-added'); tag(g, '+ added', 'added'); }
+      else if (ids.some(function (n) { return added.has(n) || changed.has(n); })) { g.classList.add('dw-changed'); tag(g, '~ changed', 'changed'); }
+      var h = worstHealth(ids);
+      if (h === 'down' || h === 'degraded') g.classList.add('dw-' + h);
+      else if (unknownIn(ids) !== null) {
+        g.classList.add('dw-unknown');
+        if (!g.querySelector(':scope > .dw-tag')) tag(g, '? unknown', 'unknown');
+      }
+      g.addEventListener('click', function (ev) { ev.stopPropagation(); if (justDragged) return; stopTrace(); select(id); });
+    });
+    var svg = stage.querySelector('svg');
+    if (svg) {
+      svg.addEventListener('click', function () { if (justDragged) return; stopTrace(); select(null); });
+    }
+    // A published page talks to whoever holds it: a phone is tapped and pinched (#244).
+    var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    document.getElementById('hint').textContent = current.size
+      ? data.site
+        ? (coarse ? 'Drag to move, pinch to zoom. Tap a part to see what it connects to. Tap empty space to clear.' : 'Drag to move, scroll to zoom. Click a part to see what it connects to. Click empty space to clear.')
+        : 'Drag to move, scroll to zoom. Click a component to see what depends on it, as far as the sources record dependencies. Click empty space to clear.'
+      : d.renderer === 'mermaid'
+        ? 'This snapshot was rendered as Mermaid, shown here as source. Snapshots rendered with Graphviz are interactive.'
+        : '';
+    stopTrace();
+    renderFlow(d);
+    if (selected && !byId.has(selected) && !members[selected]) selected = null;
+    select(selected);
+  }
+
+  // The request flow: its steps listed beside the picture, and a trace that
+  // walks them. Steps come from the snapshot (flowPicture in
+  // src/render/flow.ts); nothing here works out a path.
+  var flowBox = document.getElementById('flow');
+  var traceBtn = document.getElementById('trace');
+  var flowHint = document.getElementById('flow-hint');
+  var announce = document.getElementById('announce');
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var timer = null, tracing = false, flow = null, named = false, order = [], stepButtons = [];
+  // The name a node is drawn with, which may be relabelled (arrange.ts
+  // relabelRepeats), so the list reads like the picture.
+  function nameOf(id) {
+    var g = current && current.get(id);
+    var t = g && g.querySelector('text:not(.dw-tag)');
+    if (t && t.textContent) return t.textContent;
+    var e = byId.get(id);
+    return (e && e.name) || id;
+  }
+  function readableKind(kind) {
+    return kind.replace(/^aws_/, '').replace(/^lb_/, '').replace(/_/g, ' ');
+  }
+  function describe(s) {
+    if (s.cycle) return 'Loops back to ' + nameOf(s.to) + '. Numbering stops here.';
+    if (s.via === 'entry') {
+      var e = byId.get(s.to);
+      var note = e && e.flow && e.flow.entry && e.flow.entry.note;
+      if (!note) return s.from === 'flow:host' ? 'Traffic from the host’s networks enters here.' : s.from === 'flow:caller' ? 'Requests from outside the traces start here.' : 'Traffic from the internet enters here.';
+      // A note in words is a sentence; a hostname (sites.example.com) is shown as written.
+      return /^[a-z]+\s/.test(note) ? note.charAt(0).toUpperCase() + note.slice(1) + '.' : note;
+    }
+    var through = (s.through || []).map(function (t) { var x = byId.get(t); return x ? readableKind(x.kind) : null; }).filter(Boolean);
+    through = through.filter(function (t, i) { return through.indexOf(t) === i; });
+    var what = s.via === 'event' ? 'Event' + (s.label ? ' (' + s.label + ')' : '')
+      : s.label && /^:\d+$/.test(s.label) ? 'To port ' + s.label.slice(1) : s.label || 'Request';
+    return through.length ? what + ', through the ' + through.join(' and ') + '.' : what;
+  }
+  function stateOf(s) {
+    var h = worstHealth(inside(s.to));
+    var e = byId.get(s.to);
+    var main = e ? mainContainer(e.details) : null;
+    var parts = [];
+    if (h === 'down' || h === 'degraded') parts.push((h === 'down' ? '✕ ' : '▲ ') + h);
+    else if (unknownIn(inside(s.to)) !== null) parts.push('? unknown');
+    var lr = live && live.results[s.to];
+    if (lr && lr.reason && lr.status !== 'healthy') parts.push(lr.reason);
+    if (main && main.image) parts.push('Runs ' + shortImage(main.image));
+    return { text: parts.join('. '), tone: h };
+  }
+  function pathTitle(steps) {
+    var first = steps[0];
+    if (first.from === 'flow:internet') return 'From the internet';
+    if (first.from === 'flow:host') return 'From the host network';
+    if (first.from === 'flow:caller') return 'From a caller';
+    return 'From ' + nameOf(first.from);
+  }
+  // The repo overview of a multi-repo scan: each box said in words beside the
+  // picture. Text goes in through textContent only.
+  function renderCards(d) {
+    flowBox.appendChild(el('h2', 'The repos'));
+    var ol = el('ol', null, 'steps cards');
+    Object.keys(d.notes).forEach(function (id) {
+      var n = d.notes[id], li = el('li'), b = el('button');
+      b.type = 'button';
+      b.appendChild(el('span', nameOf(id), 'hop'));
+      b.appendChild(el('span', n.summary || 'No description yet. Add a README.', 'what'));
+      if (n.facts.length) b.appendChild(el('span', n.facts.join(' · '), 'what'));
+      b.addEventListener('click', function () { select(id); });
+      li.appendChild(b);
+      ol.appendChild(li);
+    });
+    flowBox.appendChild(ol);
+  }
+  function renderFlow(d) {
+    flow = d.flow || null;
+    named = !!d.request;
+    flowBox.innerHTML = '';
+    stepButtons = [];
+    order = flow ? flow.steps.filter(function (s) { return s.n; }) : [];
+    flowBox.hidden = !flow && !d.notes;
+    flowHint.hidden = !flow;
+    if (flow) flowHint.textContent = d.request
+      ? 'Follows the steps written in ' + (flow.source || 'architecture.yaml') + ', in the order the request travels. Step through it with Next and Back.'
+      : 'Follows the path recorded in ' + (flow.source || 'Terraform') + ', from where traffic enters to where it lands. Step through it with Next and Back.';
+    traceBtn.hidden = !order.length;
+    stage.classList.toggle('flow', !!flow);
+    if (d.notes) renderCards(d);
+    if (!flow) return;
+    var svg = stage.querySelector('svg');
+    var w = svg && parseFloat(svg.getAttribute('width') || '');
+    // A path is a short, wide picture; it may grow to half again its drawn size.
+    if (w) stage.style.setProperty('--flow-width', Math.round(w * 1.5) + 'pt');
+    var request = !!d.request || flow.steps.some(function (s) { return s.via === 'entry'; });
+    traceBtn.textContent = request ? '▶ Trace a request' : '▶ Trace an event';
+    flowBox.appendChild(el('h2', d.request ? d.title : request ? 'Request path' : 'Event path'));
+    var paths = [];
+    flow.steps.forEach(function (s) { if (paths.indexOf(s.path) < 0) paths.push(s.path); });
+    paths.forEach(function (p) {
+      var steps = flow.steps.filter(function (s) { return s.path === p; });
+      if (paths.length > 1) flowBox.appendChild(el('h3', (p ? p + ' · ' : '') + pathTitle(steps), 'path'));
+      var ol = el('ol', null, 'steps');
+      steps.forEach(function (s) {
+        var li = el('li'), b = el('button');
+        b.type = 'button';
+        b.appendChild(el('span', s.n || '↺', 'n' + (s.cycle ? ' loop' : '')));
+        b.appendChild(el('span', nameOf(s.from) + ' → ' + nameOf(s.to), 'hop'));
+        b.appendChild(el('span', describe(s), 'what'));
+        var st = stateOf(s);
+        if (st.text) b.appendChild(el('span', st.text, 'state' + (st.tone === 'down' ? ' down' : '')));
+        b.addEventListener('click', function () { var i = order.indexOf(s); if (i >= 0) { pause(); if (!tracing) { tracing = true; traceBtn.textContent = '\u25A0 Done'; stepbar.hidden = false; } stepTo(i); } else { stopTrace(); light([s], s); } });
+        b.dataset.key = s.from + '->' + s.to;
+        li.appendChild(b);
+        ol.appendChild(li);
+        stepButtons.push(b);
+      });
+      flowBox.appendChild(ol);
+    });
+    if (flow.ends.length) {
+      var note = el('div', null, 'note');
+      note.appendChild(el('p', 'Not shown', 'eyebrow'));
+      var names = flow.ends.map(nameOf);
+      var src = flow.source || 'Terraform';
+      note.appendChild(el('p', 'What ' + names.join(', ') + (names.length === 1 ? ' calls' : ' call') +
+        ' next is not in ' + src + '. Declare it as relationships in architecture.yaml, or connect a runtime source such as Dynatrace.'));
+      flowBox.appendChild(note);
+    }
+  }
+  // Lights the hops in steps; now is the one being walked, if any.
+  function light(steps, now) {
+    var svg = stage.querySelector('svg');
+    if (!svg || !current) return;
+    selected = null;
+    svg.querySelectorAll('.dw-on, .dw-now, .dw-selected, .dw-affected, .dw-depends').forEach(function (n) {
+      n.classList.remove('dw-on', 'dw-now', 'dw-selected', 'dw-affected', 'dw-depends');
+    });
+    svg.classList.toggle('dw-focus', steps.length > 0);
+    var keys = new Set(steps.map(function (s) { return s.from + '->' + s.to; }));
+    steps.forEach(function (s) {
+      [s.from, s.to].forEach(function (id) { var g = current.get(id); if (g) g.classList.add('dw-on'); });
+    });
+    svg.querySelectorAll('g.edge').forEach(function (g) {
+      var t = g.querySelector('title');
+      if (!t || !keys.has(t.textContent)) return;
+      g.classList.add('dw-on');
+      if (now && t.textContent === now.from + '->' + now.to) g.classList.add('dw-now');
+    });
+    if (now) { var g = current.get(now.to); if (g) g.classList.add('dw-now'); }
+    stepButtons.forEach(function (b) {
+      if (now && b.dataset.key === now.from + '->' + now.to) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
+    if (now) announce.textContent = 'Step ' + (now.n || '') + ': ' + nameOf(now.from) + ' to ' + nameOf(now.to) + '. ' + describe(now);
+  }
+  // Walking the path is the reader's: Trace starts at step 1 and stops there.
+  // Next and Back (or the arrow keys) move one hop at a time, and Play is the
+  // opt-in way to have it advance on its own, one hop a second and a half, and
+  // stop where it is when paused. Nothing moves unless asked, so it suits
+  // prefers-reduced-motion too (DESIGN.md §7).
+  var stepbar = document.getElementById('stepbar');
+  var stepLabel = document.getElementById('step-label');
+  var stepBack = document.getElementById('step-back');
+  var stepNext = document.getElementById('step-next');
+  var stepPlay = document.getElementById('step-play');
+  var at = -1;
+  function traceText() {
+    return flow && (named || flow.steps.some(function (x) { return x.via === 'entry'; })) ? '▶ Trace a request' : '▶ Trace an event';
+  }
+  function stepTo(i) {
+    at = Math.max(0, Math.min(order.length - 1, i));
+    var now = order[at];
+    light(order.slice(0, at + 1), now);
+    stepLabel.textContent = 'Step ' + (at + 1) + ' of ' + order.length + ': ' + nameOf(now.from) + ' → ' + nameOf(now.to);
+    stepBack.disabled = at === 0;
+    stepNext.disabled = at === order.length - 1;
+    revealStep(now);
+  }
+  // Pan the picture, without changing the zoom, when the hop is out of view;
+  // and keep its row in the list beside the picture.
+  function revealStep(now) {
+    var ids = [now.from, now.to].filter(function (id) { return current && current.get(id); });
+    if (pzSvg && ids.length) {
+      var rs = ids.map(function (id) { return current.get(id).getBoundingClientRect(); });
+      var box = pzSvg.getBoundingClientRect();
+      var l = Math.min.apply(null, rs.map(function (r) { return r.left; })), t = Math.min.apply(null, rs.map(function (r) { return r.top; }));
+      var rr = Math.max.apply(null, rs.map(function (r) { return r.right; })), bb = Math.max.apply(null, rs.map(function (r) { return r.bottom; }));
+      var m = 24;
+      if (l < box.left + m || t < box.top + m || rr > box.right - m || bb > box.bottom - m) {
+        panBy(box.left + box.width / 2 - (l + rr) / 2, box.top + box.height / 2 - (t + bb) / 2);
+      }
+    }
+    var row = stepButtons.filter(function (b) { return b.getAttribute('aria-current') === 'step'; })[0];
+    var side = flowBox.parentNode;
+    if (row && side && side.scrollHeight > side.clientHeight) {
+      var rb = row.getBoundingClientRect(), sb = side.getBoundingClientRect();
+      if (rb.top < sb.top + 8 || rb.bottom > sb.bottom - 8) side.scrollTop += rb.top - sb.top - sb.height / 3;
+    }
+  }
+  function trace() {
+    if (tracing) { stopTrace(); light(order, null); return; }
+    if (!order.length) return;
+    tracing = true;
+    traceBtn.textContent = '■ Done';
+    stepbar.hidden = false;
+    stage.focus({ preventScroll: true });
+    stepTo(0);
+  }
+  function pause() {
+    if (timer) clearTimeout(timer);
+    timer = null;
+    stepPlay.textContent = '▶ Play';
+  }
+  function play() {
+    if (timer) { pause(); return; }
+    if (at >= order.length - 1) stepTo(0);
+    stepPlay.textContent = '❚❚ Pause';
+    var tick = function () {
+      if (at >= order.length - 1) { pause(); return; }
+      stepTo(at + 1);
+      timer = setTimeout(tick, 1500);
+    };
+    timer = setTimeout(tick, 1500);
+  }
+  function stopTrace() {
+    pause();
+    tracing = false;
+    at = -1;
+    if (stepbar) stepbar.hidden = true;
+    if (flow) traceBtn.textContent = traceText();
+  }
+  stepNext.addEventListener('click', function () { pause(); stepTo(at + 1); });
+  stepBack.addEventListener('click', function () { pause(); stepTo(at - 1); });
+  stepPlay.addEventListener('click', play);
+  document.addEventListener('keydown', function (e) {
+    if (!tracing || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'n') { pause(); stepTo(at + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'p') { pause(); stepTo(at - 1); e.preventDefault(); }
+    else if (e.key === 'Escape') { stopTrace(); light(order, null); }
+  });
+  traceBtn.addEventListener('click', trace);
+
+  function select(id) {
+    selected = id;
+    // The repo overview lists every repo beside the picture; one repo's own panel replaces that list.
+    var overview = data.diagrams[shown] && data.diagrams[shown].notes;
+    if (overview) flowBox.hidden = !!(id && overview[id]);
+    var svg = stage.querySelector('svg');
+    if (svg) {
+      svg.classList.toggle('dw-focus', !!id);
+      svg.querySelectorAll('.dw-on, .dw-now, .dw-selected, .dw-affected, .dw-depends').forEach(function (n) {
+        n.classList.remove('dw-on', 'dw-now', 'dw-selected', 'dw-affected', 'dw-depends');
+      });
+    }
+    stepButtons.forEach(function (b) { b.removeAttribute('aria-current'); });
+    panel.innerHTML = '';
+    if (!id) {
+      panel.appendChild(el('p', 'Select a component in the diagram, or from the lists below.', 'empty'));
+      return;
+    }
+    if (id.indexOf('flow:') === 0) {
+      if (svg && current && current.get(id)) current.get(id).classList.add('dw-on', 'dw-selected');
+      if (id === 'flow:internet') {
+        panel.appendChild(el('p', 'Internet', 'name'));
+        panel.appendChild(el('p', 'Clients outside your network. Requests enter at the nodes tagged entry, which ' + ((flow && flow.source) || 'Terraform') + ' records as reachable from the internet.', 'empty'));
+      } else if (id === 'flow:caller') {
+        panel.appendChild(el('p', 'Caller', 'name'));
+        panel.appendChild(el('p', 'Whoever sent the requests these traces start with: a browser, a test, another system that was not traced. The traces do not say whether it was on the internet. Counts on the arrows are how many of the traces took each path.', 'empty'));
+      } else if (id === 'flow:host') {
+        panel.appendChild(el('p', 'Host network', 'name'));
+        panel.appendChild(el('p', 'Anything that can reach the machine these containers run on: its LAN, a VPN or tailnet, other containers. Requests enter at the nodes tagged entry, which publish ports on the host. That is not the internet unless a router or tunnel forwards those ports.', 'empty'));
+      } else {
+        var ends = ((flow && flow.ends) || []).map(nameOf);
+        panel.appendChild(el('p', 'Not in ' + ((flow && flow.source) || 'Terraform'), 'name'));
+        panel.appendChild(el('p', 'What ' + ends.join(', ') + (ends.length === 1 ? ' calls' : ' call') + ' next is not recorded in ' + ((flow && flow.source) || 'Terraform') + '. Declare it as relationships in architecture.yaml, or connect a runtime source such as Dynatrace.', 'empty'));
+      }
+      return;
+    }
+    var note = (data.diagrams[shown].notes || {})[id];
+    if (note) {
+      // A repo box: what it is, what it holds, and what it is joined to.
+      if (svg && current) {
+        var ring = [id].concat(note.links);
+        ring.forEach(function (n) { var g = current.get(n); if (g) g.classList.add('dw-on', n === id ? 'dw-selected' : 'dw-depends'); });
+        svg.querySelectorAll('g.edge').forEach(function (g) {
+          var t = g.querySelector('title');
+          var parts = t ? t.textContent.split('->') : [];
+          if (parts.length === 2 && (parts[0] === id || parts[1] === id)) g.classList.add('dw-on');
+        });
+      }
+      panel.appendChild(el('p', nameOf(id), 'name'));
+      panel.appendChild(el('p', note.summary || 'No description yet. Add a README to the repo.', 'empty'));
+      var nl = el('dl');
+      note.facts.forEach(function (f) { nl.appendChild(el('dt', 'has')); nl.appendChild(el('dd', f)); });
+      if (note.links.length) { nl.appendChild(el('dt', 'joined to')); nl.appendChild(el('dd', note.links.map(nameOf).join(', '))); }
+      panel.appendChild(nl);
+      var all = el('button', '← All repos', 'open');
+      all.addEventListener('click', function () { select(null); });
+      panel.appendChild(all);
+      if (note.href && /^[w./~-]+$/.test(note.href)) {
+        var open = el('a', 'Open ' + nameOf(id) + ' on its own →', 'open-repo');
+        open.href = note.href;
+        panel.appendChild(open);
+      }
+      return;
+    }
+    var e = byId.get(id);
+    // For a collapsed module: everything outside it that reaches, or is
+    // reached from, anything inside it.
+    var self = inside(id), affected = new Set(), depends = new Set();
+    self.forEach(function (n) {
+      walk(n, into).forEach(function (x) { if (self.indexOf(x) < 0) affected.add(x); });
+      walk(n, out).forEach(function (x) { if (self.indexOf(x) < 0) depends.add(x); });
+    });
+    if (svg && current) {
+      var mark = function (ids, cls) {
+        ids.forEach(function (n) { var g = current.get(drawn(n)); if (g) g.classList.add('dw-on', cls); });
+      };
+      mark(affected, 'dw-affected'); mark(depends, 'dw-depends'); mark([id], 'dw-selected');
+      var lit = new Set([id].concat(Array.from(affected), Array.from(depends)).map(drawn));
+      svg.querySelectorAll('g.edge').forEach(function (g) {
+        var t = g.querySelector('title');
+        if (!t) return;
+        var parts = t.textContent.split('->');
+        if (parts.length === 2 && lit.has(parts[0]) && lit.has(parts[1])) g.classList.add('dw-on');
+      });
+    }
+    var isModule = !!members[id] && !e;
+    var label = isModule ? id.replace(/(^|\.)module\./g, '$1') : id;
+    var set = e && e.tags && e.tags.instances;
+    // A service is known by what it runs: enterprise modules name everything
+    // after the service, and the application container is what people say.
+    // Only when its name says nothing: the diagram relabels the same way.
+    var app = e && /ecs_service$|::ECS::Service$/.test(e.kind) && (nameCount.get(e.name) || 0) > 1 ? mainContainer(e.details) : null;
+    var title = set ? (e.tags.pattern || e.name) + ' ×' + set : app ? app.name : e && e.name ? e.name : label;
+    panel.appendChild(el('p', title, 'name'));
+    var dl = el('dl');
+    var row = function (k, v) { if (v) { dl.appendChild(el('dt', k)); dl.appendChild(el('dd', v)); } };
+    if (app && e.name && e.name !== app.name) row('service', e.name);
+    row('id', id);
+    if (e) { row('kind', e.kind); row('group', e.group); row('platform', e.platform); row('source', e.source); }
+    if (set) row('instances', set + ' (count or for_each), first named ' + e.name);
+    if (isModule) row('kind', 'Terraform module, ' + self.length + (self.length === 1 ? ' resource' : ' resources'));
+    var health = worstHealth(self);
+    if (health) row('health', health + (live && live.results[id] && live.results[id].reason ? ' (' + live.results[id].reason + ')' : ''));
+    else if (unknownIn(self) !== null) row('health', 'unknown: ' + unknownIn(self));
+    if (added.has(id)) row('this deploy', 'added');
+    if (members[id]) {
+      var a = self.filter(function (n) { return added.has(n); }).length;
+      var c = self.filter(function (n) { return changed.has(n); }).length;
+      if (a || c) row('this deploy', a + ' added, ' + c + ' changed inside');
+    }
+    (changed.get(id) || []).forEach(function (c) {
+      row('this deploy', c.image ? 'image ' + c.image : c.field + ': ' + (c.before || '-') + ' \u2192 ' + (c.after || '-'));
+    });
+    panel.appendChild(dl);
+    // What AWS says is behind a bad status, in its own words. textContent only.
+    var why = [];
+    self.forEach(function (n) {
+      var r = live && live.results[n];
+      if (r && r.details && r.status !== 'healthy') r.details.forEach(function (t) { why.push(t); });
+    });
+    if (why.length) {
+      panel.appendChild(el('h2', 'Why, according to AWS'));
+      var wl = el('ul', null, 'list');
+      why.slice(0, 8).forEach(function (t) { wl.appendChild(el('li', t)); });
+      panel.appendChild(wl);
+      panel.appendChild(el('p', 'As of ' + new Date(live.asOf).toLocaleTimeString() + '. These are AWS’s recent messages, not a diagnosis.', 'empty'));
+    }
+    var card = e ? running(e) : null;
+    if (card) panel.appendChild(card);
+    var notesBox = e ? annotated(e) : null;
+    if (notesBox) panel.appendChild(notesBox);
+    // From a node in the estate to the service it belongs to, drawn whole.
+    var target = serviceOf(isModule ? id : (self.find(function (n) { return serviceOf(n) >= 0; }) || id));
+    if (target >= 0 && target !== shown) {
+      var open = el('button', 'Open ' + data.diagrams[target].title + ' →', 'open');
+      open.type = 'button';
+      open.addEventListener('click', function () { show(target); });
+      panel.appendChild(open);
+    }
+    if (members[id]) {
+      panel.appendChild(el('h2', (isModule ? 'Inside (' : 'Drawn here with (') + (isModule ? self.length : self.length - 1) + ')'));
+      panel.appendChild(idList(new Set(isModule ? self : self.filter(function (n) { return n !== id; }))));
+    }
+    // The selection sits below the request path; bring it into view, without animation.
+    // Wide layout: the side panel stays beside the picture and scrolls on its
+    // own, so selecting something never moves the picture off the screen.
+    // Stacked layout: the panel is below the picture, so bring it into view.
+    var side = panel.parentNode;
+    if (window.matchMedia && window.matchMedia('(min-width: 861px)').matches) {
+      side.scrollTop += panel.getBoundingClientRect().top - side.getBoundingClientRect().top - 12;
+    } else if (panel.scrollIntoView) panel.scrollIntoView({ block: 'nearest' });
+    panel.appendChild(el('h2', 'Affected if this fails (' + affected.size + ')'));
+    panel.appendChild(idList(affected));
+    panel.appendChild(el('h2', 'Depends on (' + depends.size + ')'));
+    panel.appendChild(idList(depends));
+  }
+
+  // The service view whose module holds this id, by diagram index, or -1.
+  function serviceOf(id) {
+    for (var i = 0; i < data.diagrams.length; i++) {
+      var s = data.diagrams[i].service;
+      if (s && (id === s || id.indexOf(s + '.') === 0)) return i;
+    }
+    return -1;
+  }
+
+  function idList(ids) {
+    if (!ids.size) return el('p', 'Nothing.', 'empty');
+    var ul = el('ul', null, 'list');
+    Array.from(ids).sort().forEach(function (id) {
+      var li = el('li'), b = el('button', id);
+      b.addEventListener('click', function () { select(id); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  // Stacks: a contents list of the picture's groups. One click draws that group
+  // whole by narrowing the SVG's viewBox to it, so there is no second render
+  // and selection, tracing and the focus dimming keep working. "All" restores
+  // the overview. Hidden when a view has no groups.
+  var stacksBox = document.getElementById('stacks');
+  var stacksHeading = document.getElementById('stacks-heading');
+  var homeBox = null;
+  function zoomTo(svg, box) {
+    if (!homeBox) homeBox = svg.getAttribute('viewBox');
+    if (!box) { setFit(svg, homeBox.split(/[ ,]+/).map(Number)); return; }
+    var pad = 6;
+    setFit(svg, [box.x - pad, box.y - pad, box.w + 2 * pad, box.h + 2 * pad]);
+    stage.scrollIntoView({ block: 'start' });
+  }
+
+  // Pan and zoom (#198). The picture is drawn into a fixed canvas and moved by
+  // rewriting the SVG's viewBox, so selection, focus dimming and the stack
+  // buttons keep working on the same elements. fit is the box "Fit" returns
+  // to: the whole picture, or the stack last chosen.
+  var fit = null, view = null, pzSvg = null, justDragged = false;
+  function setView(v) {
+    view = v;
+    if (pzSvg) pzSvg.setAttribute('viewBox', v.map(function (n) { return +n.toFixed(2); }).join(' '));
+  }
+  function setFit(svg, box) { fit = box; pzSvg = svg; setView(box.slice()); }
+  // Client pixels to SVG units, under preserveAspectRatio "meet" (centred).
+  function toSvg(x, y) {
+    var r = pzSvg.getBoundingClientRect();
+    var k = Math.min(r.width / view[2], r.height / view[3]);
+    var ox = (r.width - view[2] * k) / 2, oy = (r.height - view[3] * k) / 2;
+    return { x: view[0] + (x - r.left - ox) / k, y: view[1] + (y - r.top - oy) / k, k: k };
+  }
+  function zoomBy(factor, cx, cy) {
+    if (!pzSvg || !fit) return;
+    var w = Math.min(fit[2] * 4, Math.max(fit[2] / 25, view[2] / factor));
+    var f = view[2] / w;
+    var r = pzSvg.getBoundingClientRect();
+    var p = toSvg(cx === undefined ? r.left + r.width / 2 : cx, cy === undefined ? r.top + r.height / 2 : cy);
+    // Keep the point under the pointer still while the box shrinks or grows.
+    setView([p.x - (p.x - view[0]) / f, p.y - (p.y - view[1]) / f, view[2] / f, view[3] / f]);
+  }
+  function panBy(dx, dy) {
+    if (!pzSvg) return;
+    var k = toSvg(0, 0).k;
+    setView([view[0] - dx / k, view[1] - dy / k, view[2], view[3]]);
+  }
+  function installPanZoom(svg) {
+    var pzbar = document.getElementById('pzbar');
+    stage.classList.add('pz');
+    stage.classList.remove('fit');
+    stage.tabIndex = 0;
+    document.getElementById('zoom').hidden = true;
+    pzbar.hidden = false;
+    var vb = (svg.getAttribute('viewBox') || '').split(/[ ,]+/).map(Number);
+    homeBox = svg.getAttribute('viewBox');
+    svg.removeAttribute('width'); svg.removeAttribute('height');
+    svg.style.aspectRatio = ''; svg.style.width = '';
+    setFit(svg, vb);
+    // On a published page, a wide drawing on a narrow screen would start too small to read: start at a
+    // readable size at its top left corner instead. Fit still shows the whole of it (#250).
+    var r = svg.getBoundingClientRect();
+    if (data.site && r.width && r.width < 700 && r.width / vb[2] < 0.55) setView([vb[0], vb[1], r.width / 0.55, r.height / 0.55]);
+    bindPanZoom();
+  }
+  function uninstallPanZoom() {
+    stage.classList.remove('pz', 'panning');
+    stage.classList.add('fit');
+    stage.removeAttribute('tabindex');
+    pzSvg = null;
+    document.getElementById('zoom').hidden = false;
+    document.getElementById('pzbar').hidden = true;
+  }
+  var pzBound = false;
+  function bindPanZoom() {
+    if (pzBound) return;
+    pzBound = true;
+    var pointers = new Map(), start = null, moved = false, pinch = 0;
+    stage.addEventListener('pointerdown', function (e) {
+      if (!pzSvg || (e.button !== 0 && e.pointerType === 'mouse')) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      start = { x: e.clientX, y: e.clientY }; moved = false;
+      pinch = pointers.size === 2 ? dist() : 0;
+    });
+    function dist() { var a = Array.from(pointers.values()); return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
+    stage.addEventListener('pointermove', function (e) {
+      var prev = pointers.get(e.pointerId);
+      if (!prev || !pzSvg) return;
+      if (pointers.size === 2) {
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        var d = dist();
+        if (pinch) {
+          var a = Array.from(pointers.values());
+          zoomBy(d / pinch, (a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2);
+        }
+        pinch = d; moved = true; return;
+      }
+      if (!moved && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 5) return;
+      if (!moved) { moved = true; stage.classList.add('panning'); try { stage.setPointerCapture(e.pointerId); } catch (x) { /* not capturable */ } }
+      panBy(e.clientX - prev.x, e.clientY - prev.y);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    });
+    function up(e) {
+      pointers.delete(e.pointerId);
+      pinch = 0;
+      if (!pointers.size) {
+        stage.classList.remove('panning');
+        // The click that ends a drag must not select what the drag began on.
+        if (moved) { justDragged = true; setTimeout(function () { justDragged = false; }, 0); }
+      }
+    }
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointercancel', up);
+    stage.addEventListener('wheel', function (e) {
+      if (!pzSvg) return;
+      e.preventDefault();
+      var unit = e.deltaMode === 1 ? 16 : 1;
+      var step = e.ctrlKey ? 0.01 : 0.0015;
+      zoomBy(Math.exp(-e.deltaY * unit * step), e.clientX, e.clientY);
+    }, { passive: false });
+    stage.addEventListener('keydown', function (e) {
+      if (!pzSvg) return;
+      var keys = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] };
+      if (keys[e.key] && !tracing) { panBy(keys[e.key][0], keys[e.key][1]); e.preventDefault(); }
+      else if (e.key === '+' || e.key === '=') zoomBy(1.4);
+      else if (e.key === '-') zoomBy(1 / 1.4);
+      else if (e.key === '0') setView(fit.slice());
+    });
+    document.getElementById('pz-in').onclick = function () { zoomBy(1.4); };
+    document.getElementById('pz-out').onclick = function () { zoomBy(1 / 1.4); };
+    document.getElementById('pz-fit').onclick = function () { if (fit) setView(fit.slice()); };
+  }
+  function buildStacks() {
+    stacksBox.innerHTML = '';
+    homeBox = null;
+    var svg = stage.querySelector('svg');
+    var clusters = svg ? Array.from(svg.querySelectorAll('g.cluster')) : [];
+    stacksHeading.hidden = clusters.length < 2;
+    if (clusters.length < 2) return;
+    var inv = svg.getScreenCTM().inverse();
+    var toBox = function (node) {
+      var r = node.getBoundingClientRect();
+      var a = new DOMPoint(r.left, r.top).matrixTransform(inv);
+      var b = new DOMPoint(r.right, r.bottom).matrixTransform(inv);
+      return { x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y };
+    };
+    var nodeBoxes = Array.from(current.values()).map(toBox);
+    var buttons = [];
+    var add = function (label, count, box) {
+      var b = el('button');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(!box));
+      b.appendChild(el('span', label));
+      if (count !== null) b.appendChild(el('span', String(count), 'count'));
+      b.addEventListener('click', function () {
+        buttons.forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+        zoomTo(svg, box);
+      });
+      buttons.push(b); stacksBox.appendChild(b);
+    };
+    add('All stacks', null, null);
+    clusters.map(function (g) {
+      var box = toBox(g.querySelector('path, polygon'));
+      var text = g.querySelector('text');
+      var inside = nodeBoxes.filter(function (n) {
+        var cx = n.x + n.w / 2, cy = n.y + n.h / 2;
+        return cx >= box.x && cx <= box.x + box.w && cy >= box.y && cy <= box.y + box.h;
+      }).length;
+      return { label: text ? text.textContent : 'group', box: box, n: inside };
+    }).sort(function (a, b) { return a.label.localeCompare(b.label); })
+      .forEach(function (c) { add(c.label, c.n, c.box); });
+  }
+
+  var zoom = document.getElementById('zoom');
+  zoom.addEventListener('click', function () {
+    // Fitting only ever shrinks: a small view drawn at its natural size is
+    // already readable, and blowing it up to the panel's width is not.
+    var fit = stage.classList.toggle('fit');
+    zoom.textContent = fit ? 'Actual size' : 'Fit to width';
+  });
+
+  // Full screen keeps the reader on this page: the picture fills the window and
+  // Esc or the same button brings the page back (#232). No new tab, no download.
+  var full = document.getElementById('fullscreen');
+  var sheet = stage.parentNode;
+  // Everything else on the page is out of reach while the picture fills the window.
+  var behind = Array.from(document.querySelectorAll('header, nav, aside, .banner'));
+  function setFull(on) {
+    sheet.classList.toggle('sheet', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    behind.forEach(function (n) { if (on) n.setAttribute('inert', ''); else n.removeAttribute('inert'); });
+    full.textContent = on ? 'Close full screen' : 'Full screen';
+    if (fit) setView(fit.slice());
+    full.focus();
+  }
+  full.addEventListener('click', function () { setFull(!sheet.classList.contains('sheet')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.classList.contains('sheet')) setFull(false); });
+
+  // One entry per view, with how much it holds and a dot when this deploy
+  // touched something in it, so a reader knows which view to open first.
+  var views = document.getElementById('views');
+  var services = document.getElementById('services');
+  var requests = document.getElementById('requests');
+  data.diagrams.forEach(function (d, i) {
+    var ids = Array.from(nodesIn(document.getElementById('diagram-' + i).content).keys());
+    var held = [].concat.apply([], ids.map(function (id) { return (d.members || {})[id] || [id]; }));
+    var touched = held.some(function (id) { return added.has(id) || changed.has(id); });
+    var b = el('button');
+    b.setAttribute('role', 'tab');
+    b.dataset.index = String(i);
+    var name = el('span');
+    if (touched) {
+      var dot = el('span', null, 'dot');
+      dot.setAttribute('aria-hidden', 'true');
+      name.appendChild(dot);
+    }
+    name.appendChild(document.createTextNode(d.title));
+    b.appendChild(name);
+    if (ids.length) b.appendChild(el('span', String(ids.length), 'count'));
+    if (touched) b.setAttribute('aria-label', d.title + ', changed by this deploy');
+    b.addEventListener('click', function () { show(i); });
+    (d.request ? requests : d.service ? services : views).appendChild(b);
+  });
+  if (services.children.length) document.getElementById('services-heading').hidden = false;
+  if (requests.children.length) document.getElementById('requests-heading').hidden = false;
+
+  var list = document.getElementById('changes');
+  if (!changes) {
+    list.appendChild(el('p', data.site ? 'First drawing: nothing earlier to compare against.' : 'No previous deploy to compare against.', 'empty'));
+  } else {
+    var ul = el('ul', null, 'list'), any = false;
+    var item = function (tag, id, text, clickable) {
+      any = true;
+      var li = el('li');
+      li.appendChild(el('span', { added: '+ added', changed: '~ changed', removed: '− removed' }[tag], 'tag ' + tag));
+      if (clickable) {
+        var b = el('button', text);
+        b.addEventListener('click', function () { select(id); });
+        li.appendChild(b);
+      } else li.appendChild(el('span', text));
+      ul.appendChild(li);
+    };
+    changes.entities.added.forEach(function (id) { item('added', id, id, byId.has(id)); });
+    changed.forEach(function (cs, id) {
+      var fields = cs.map(function (c) { return c.field; }).filter(Boolean);
+      item('changed', id, id + (fields.length ? ' (' + fields.join(', ') + ')' : ''), byId.has(id));
+    });
+    changes.entities.removed.forEach(function (e) { item('removed', e.id, e.id, false); });
+    (changes.entries || []).forEach(function (c) {
+      var said = function (x) { return x ? (x.note || 'from ' + (x.from === 'host' ? 'the host network' : x.from === 'caller' ? 'a caller outside the traces' : 'the Internet')) : 'not reachable'; };
+      item('changed', c.id, c.id + ' (' + said(c.before) + ' → ' + said(c.after) + ')', byId.has(c.id));
+    });
+    var edges = changes.edges.added.length + changes.edges.removed.length;
+    if (edges) {
+      var li = el('li', changes.edges.added.length + ' relationships added, ' + changes.edges.removed.length + ' removed', 'empty');
+      ul.appendChild(li); any = true;
+    }
+    list.appendChild(any ? ul : el('p', 'No structural change since the previous deploy.', 'empty'));
+  }
+
+  // When health was gathered: a button where a driftwood live server can
+  // re-check, else the command that does it.
+  var liveline = document.getElementById('liveline');
+  if (liveline && (live || data.refresh)) {
+    liveline.hidden = false;
+    liveline.appendChild(el('span', live ? 'Health as of ' + new Date(live.asOf).toLocaleString() + '.' : 'Checking live health…'));
+    if (data.refresh) {
+      var btn = el('button', 'Refresh');
+      btn.type = 'button';
+      var go = function () {
+        btn.disabled = true; btn.textContent = 'Refreshing…';
+        fetch('/refresh', { method: 'POST' }).then(function () { location.reload(); }, function () {
+          btn.disabled = false; btn.textContent = 'Refresh';
+          announce.textContent = 'Refresh failed; the server is not reachable.';
+        });
+      };
+      btn.addEventListener('click', go);
+      liveline.appendChild(btn);
+      if (!live) go();
+    } else if (live && live.command) {
+      liveline.appendChild(el('span', 'This page is static. To refresh, run:'));
+      liveline.appendChild(el('code', live.command));
+    } else if (live) {
+      liveline.appendChild(el('span', 'This page is static. Run driftwood live again to refresh.'));
+    }
+  }
+
+  show(0);
+})();
+</script>
+<script>(function () {
+  var t = document.getElementById('redrawn'); if (!t) return;
+  var d = new Date(t.getAttribute('datetime')); if (isNaN(d)) return;
+  var now = new Date(), day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+  var diff = Math.round((day(now) - day(d)) / 864e5);
+  var time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  var when = diff === 0 ? 'today' : diff === 1 ? 'yesterday' : d.toLocaleDateString([], { month: 'short', day: 'numeric', year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric' });
+  t.textContent = when + ', ' + time;
+})();(function () {
+  var b = document.getElementById('pick'), nav = document.getElementById('all-views'), now = document.getElementById('pick-now');
+  if (!b || !nav) return;
+  function label() { var c = nav.querySelector('[data-index][aria-selected="true"] > span'); now.textContent = c ? c.textContent : ''; }
+  function open(o) { nav.classList.toggle('folded', !o); b.setAttribute('aria-expanded', String(o)); }
+  b.addEventListener('click', function () { open(nav.classList.contains('folded')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('button[role="tab"]')) setTimeout(function () { label(); open(false); b.focus(); }, 0); });
+  setTimeout(label, 0);
+})();</script>
+</body>
+</html>

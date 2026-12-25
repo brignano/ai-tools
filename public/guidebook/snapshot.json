@@ -1,0 +1,358 @@
+{
+  "snapshot": 1,
+  "subject": {
+    "app": "guidebook",
+    "environment": "site"
+  },
+  "observation": {
+    "observation": 1,
+    "observedAt": "2026-12-25T17:14:01.154Z",
+    "origin": {},
+    "sources": [
+      {
+        "provider": "model:architecture.yaml",
+        "kind": "declarative",
+        "entities": 13,
+        "edges": 12
+      }
+    ],
+    "model": {
+      "version": 1,
+      "name": "guidebook",
+      "entities": [
+        {
+          "id": "action",
+          "kind": "github_action",
+          "name": "GitHub Action (guidebook check)",
+          "group": "Ships to people",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "blob",
+          "kind": "storage",
+          "name": "Vercel Blob (private)",
+          "group": "Vercel",
+          "platform": "vercel",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "cli",
+          "kind": "cli",
+          "name": "guidebook CLI (lint, check, login)",
+          "group": "Ships to people",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "cws",
+          "kind": "artifact_registry",
+          "name": "Chrome Web Store",
+          "group": "Ships to people",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "extension",
+          "kind": "browser_extension",
+          "name": "Browser extension",
+          "group": "Ships to people",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "ga",
+          "kind": "external_api",
+          "name": "Google Analytics (site only)",
+          "group": "Google",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "github",
+          "kind": "external_api",
+          "name": "GitHub (issues, OAuth, guide repos)",
+          "group": "GitHub",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "npm",
+          "kind": "artifact_registry",
+          "name": "npm (@brignano/guidebook)",
+          "group": "Ships to people",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "release",
+          "kind": "github_workflow",
+          "name": "Release and publish workflows",
+          "group": "GitHub",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "resend",
+          "kind": "email",
+          "name": "Resend",
+          "group": "Email",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "runtime",
+          "kind": "library",
+          "name": "Guide player (runtime)",
+          "group": "Ships to people",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "site",
+          "kind": "vercel_function",
+          "name": "guidebook.brignano.io",
+          "group": "Vercel",
+          "platform": "vercel",
+          "source": "model:architecture.yaml",
+          "level": "container",
+          "flow": {
+            "entry": {
+              "from": "internet",
+              "note": "guidebook.brignano.io"
+            },
+            "to": [
+              {
+                "to": "blob",
+                "via": "request",
+                "label": "shared guides"
+              },
+              {
+                "to": "supabase",
+                "via": "request",
+                "label": "signed-in guides"
+              },
+              {
+                "to": "resend",
+                "via": "event",
+                "label": "early-access emails"
+              },
+              {
+                "to": "github",
+                "via": "event",
+                "label": "lead issue"
+              }
+            ]
+          }
+        },
+        {
+          "id": "supabase",
+          "kind": "database",
+          "name": "Supabase (Postgres and sign-in)",
+          "group": "Supabase",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        }
+      ],
+      "edges": [
+        {
+          "from": "action",
+          "to": "cli",
+          "kind": "depends-on",
+          "label": "runs"
+        },
+        {
+          "from": "cli",
+          "to": "runtime",
+          "kind": "depends-on",
+          "label": "checks guides with"
+        },
+        {
+          "from": "extension",
+          "to": "github",
+          "kind": "depends-on",
+          "label": "syncs a guide repo"
+        },
+        {
+          "from": "extension",
+          "to": "runtime",
+          "kind": "depends-on",
+          "label": "plays guides with"
+        },
+        {
+          "from": "extension",
+          "to": "site",
+          "kind": "depends-on",
+          "label": "shares and syncs"
+        },
+        {
+          "from": "release",
+          "to": "cws",
+          "kind": "depends-on",
+          "label": "zip uploaded by hand"
+        },
+        {
+          "from": "release",
+          "to": "npm",
+          "kind": "depends-on",
+          "label": "publishes"
+        },
+        {
+          "from": "site",
+          "to": "blob",
+          "kind": "depends-on"
+        },
+        {
+          "from": "site",
+          "to": "ga",
+          "kind": "depends-on"
+        },
+        {
+          "from": "site",
+          "to": "github",
+          "kind": "depends-on"
+        },
+        {
+          "from": "site",
+          "to": "resend",
+          "kind": "depends-on"
+        },
+        {
+          "from": "site",
+          "to": "supabase",
+          "kind": "depends-on"
+        }
+      ],
+      "views": [
+        {
+          "id": "ships",
+          "title": "What people install",
+          "level": "container",
+          "include": [
+            "extension",
+            "npm",
+            "cws",
+            "runtime",
+            "cli",
+            "action",
+            "release"
+          ],
+          "exclude": []
+        },
+        {
+          "id": "site",
+          "title": "The share site",
+          "level": "container",
+          "include": [
+            "site",
+            "blob",
+            "supabase",
+            "resend",
+            "github",
+            "ga",
+            "extension"
+          ],
+          "exclude": []
+        }
+      ],
+      "ignore": {
+        "entities": [],
+        "kinds": [],
+        "edges": []
+      },
+      "aliases": {},
+      "coverage": []
+    }
+  },
+  "changes": {
+    "since": "2026-12-24T17:15:03.832Z",
+    "entities": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "edges": {
+      "added": [],
+      "removed": []
+    },
+    "images": [],
+    "entries": []
+  },
+  "diagrams": [
+    {
+      "title": "Request flow",
+      "file": "diagram-flow.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "flow:internet",
+            "to": "site",
+            "via": "entry",
+            "label": "guidebook.brignano.io"
+          },
+          {
+            "n": "2a",
+            "path": "",
+            "from": "site",
+            "to": "blob",
+            "via": "request",
+            "label": "shared guides"
+          },
+          {
+            "n": "2b",
+            "path": "",
+            "from": "site",
+            "to": "supabase",
+            "via": "request",
+            "label": "signed-in guides"
+          },
+          {
+            "n": "2c",
+            "path": "",
+            "from": "site",
+            "to": "resend",
+            "via": "event",
+            "label": "early-access emails"
+          },
+          {
+            "n": "2d",
+            "path": "",
+            "from": "site",
+            "to": "github",
+            "via": "event",
+            "label": "lead issue"
+          }
+        ],
+        "ends": [],
+        "source": "your infrastructure code"
+      }
+    },
+    {
+      "title": "guidebook",
+      "file": "diagram.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "overview"
+    },
+    {
+      "view": "ships",
+      "title": "What people install",
+      "file": "diagram-ships.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz"
+    },
+    {
+      "view": "site",
+      "title": "The share site",
+      "file": "diagram-site.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz"
+    }
+  ]
+}

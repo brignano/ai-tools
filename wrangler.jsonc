@@ -1,0 +1,13 @@
+// The public architecture page. Copied next to the built site on the
+// `architecture-site` branch by .github/workflows/architecture-site.yml;
+// Workers Builds deploys that branch. Static files only, no code.
+// Public through a hostname Access app (Bypass / Everyone) on
+// architecture.brignano.io; workers.dev and previews stay behind the floor.
+{
+  "name": "architecture",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "architecture.brignano.io", "custom_domain": true }]
+}
