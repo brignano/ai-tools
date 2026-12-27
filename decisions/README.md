@@ -11,3 +11,4 @@
 | [0007](0007-one-build-project.md) | One Build project for every repo; merge commits; size M proposal and build in one PR | accepted | 2026-11-23 |
 | [0008](0008-threads-own-repo-setup-and-deploys.md) | Threads create repos, change settings and deploy; they stop only for goal, money or one-way choices | accepted | 2026-12-16 |
 | [0009](0009-public-site-launch-checklist.md) | No public site without the launch checklist (icons, share preview, SEO), enforced by ui-check | accepted | 2026-12-17 |
+| [0010](0010-ideas-stay-private.md) | Ideas, new products and pricing stay in the private ideas repo | accepted | 2026-12-27 |

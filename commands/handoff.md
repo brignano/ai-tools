@@ -23,5 +23,6 @@ Load the `fleet-standard` skill and follow "Repos talk through issues" and
    the coordinator so it can start a thread for it now. Never point me at
    another project.
 
-Never put personal topics in the issue, never file into life, people or ideas,
+Never put personal topics in the issue, never file into life or people,
+keep new product ideas in the private `brignano/ideas` (never a public repo),
 and never change that repo from this thread: its issue gets its own PR.
