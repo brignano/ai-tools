@@ -133,16 +133,17 @@ running the branch.
    let the pictures reach `main`: merge commits keep every commit, so a picture
    deleted in the next commit still stays in the repo for good. Push them to
    your own branch, note the SHA, then take that commit off the branch before
-   anything merges:
+   anything merges. Commit and push your real work first, and do this on your
+   own branch only. Run it as one chain, so a failed step stops the reset:
 
    ```sh
-   git add <shots> && git commit -m "Screenshots, not for merge" && git push
-   git rev-parse HEAD                 # the SHA to link
-   git reset --hard HEAD~1 && git push --force-with-lease
+   git add -f <shots> && git commit -m "Screenshots, not for merge" && git push \
+     && git rev-parse HEAD \
+     && git reset --hard HEAD~1 && git push --force-with-lease
    ```
 
-   Have nothing uncommitted when you run it, and do it on your own branch only.
-   Link `https://github.com/<owner>/<repo>/raw/<full sha>/<path>.png`. GitHub
+   It prints the SHA to link. Check that `git show --stat <sha>` lists only
+   the pictures. Link `https://github.com/<owner>/<repo>/raw/<full sha>/<path>.png`. GitHub
    keeps serving the commit, though it doesn't promise to forever.
    **Enforced:** `ui-check`'s `screenshots` job fails a PR that changes
    visible files (pages, styles, images) when the body embeds no image. It
