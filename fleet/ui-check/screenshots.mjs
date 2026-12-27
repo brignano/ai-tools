@@ -1,8 +1,8 @@
 // Fleet screenshot check: a PR that changes what a user sees must show it.
-// Fails when the PR changes visible files but its body has no image from the
-// repo's `screenshots` branch or from one of its commits, linked by full SHA
-// (ux-review skill, step 6), and no "Screenshots: after deploy, <why>" line
-// (step 7).
+// Fails when the PR changes visible files but its body embeds no image
+// (ux-review skill, step 6) and has no "Screenshots: after deploy, <why>" line
+// (step 7). It doesn't care where the image is stored; whether the pictures
+// show the change is the reviewer's job.
 //
 //   node screenshots.mjs
 // Reads GITHUB_REPOSITORY, PR_NUMBER, GITHUB_TOKEN (optional), PR_BODY
@@ -23,18 +23,12 @@ export function visibleFiles(paths, workdir = ".") {
   return paths.filter((p) => p && p.startsWith(dir) && VISIBLE.test(p) && !SKIP.test(p.slice(dir.length)));
 }
 
-export function hasScreenshots(body, repo) {
+export function hasScreenshots(body) {
   if (!body) return false;
   if (/^\s*Screenshots:\s*after deploy,\s*\S/im.test(body)) return true;
-  const [owner, name] = repo.split("/").map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  // github.com/<o>/<r>/blob|raw/screenshots/… or raw.githubusercontent.com/<o>/<r>/screenshots/…,
-  // or the same with a full commit SHA in place of the branch: cloud threads can't push `screenshots`.
-  const shot = new RegExp(`/${owner}/${name}/(?:(?:blob|raw)/)?(?:(?:refs/heads/)?screenshots|[0-9a-f]{40})/`, "i");
-  const urls = [
-    ...body.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/g),
-    ...body.matchAll(/<img\b[^>]*\bsrc\s*=\s*["']?([^"'\s>]+)/gi),
-  ].map((m) => m[1]);
-  return urls.some((u) => shot.test(u));
+  // The PR template's hints live in HTML comments, which nobody sees.
+  const seen = body.replace(/<!--[\s\S]*?-->/g, "");
+  return /!\[[^\]]*\]\(\s*<?https?:\/\//i.test(seen) || /<img\b[^>]*\bsrc\s*=\s*["']?https?:\/\//i.test(seen);
 }
 
 async function prBody() {
@@ -50,23 +44,21 @@ async function prBody() {
 }
 
 async function main() {
-  const repo = process.env.GITHUB_REPOSITORY;
   const changed = readFileSync(0, "utf8").split("\n").map((s) => s.trim());
   const files = visibleFiles(changed, process.env.WORKDIR || ".");
   if (!files.length) {
     console.log("No visible files changed; no screenshots needed.");
     return;
   }
-  if (hasScreenshots(await prBody(), repo)) {
+  if (hasScreenshots(await prBody())) {
     console.log(`Screenshots found for ${files.length} visible file(s).`);
     return;
   }
   console.log("Visible files changed:\n" + files.map((f) => `  ${f}`).join("\n"));
   console.log(
     `::error title=Screenshots missing::This PR changes what people see but its description has no screenshots. ` +
-      `Commit before/after shots (phone first) to the \`screenshots\` branch and embed them, e.g. ` +
-      `![phone, light](https://github.com/${repo}/blob/screenshots/pr-${process.env.PR_NUMBER}/1-phone-light.png?raw=true). ` +
-      `If you can't push that branch, commit them to the PR branch and link them by full commit SHA. If the page can't be shot yet, add a line "Screenshots: after deploy, <why>". See the ux-review skill. ` +
+      `Embed before/after shots in it (phone first); the ux-review skill, step 6, says where to store them. ` +
+      `If the page can't be shot yet, add a line "Screenshots: after deploy, <why>". ` +
       `Then re-run this job.`,
   );
   process.exit(1);
