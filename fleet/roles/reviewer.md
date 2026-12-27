@@ -57,9 +57,9 @@ after the PR.
      `CHANGES`.
    - **UX**, if the PR changes what a user sees: the `ux-review` skill's
      checklist, the `ui-check` job green (its `screenshots` job fails a PR
-     that changes visible files with no image from the repo's `screenshots`
-  branch, or linked by full commit SHA, in the body), and before/after screenshots in the PR body
-     (phone first) that match the diff. Screenshots only in the thread, or a
+     that changes visible files with no image in the body), and before/after
+     screenshots in the PR body (phone first) that match the diff. Image files
+     committed only for the PR must not be in the branch's commits. Screenshots only in the thread, or a
      `Screenshots: after deploy, <why>` with no real reason, is `CHANGES`.
      A native `<select>` in product UI is `CHANGES` too (use `.select-menu`
      from brignano/design), unless it is the no-script fallback inside a

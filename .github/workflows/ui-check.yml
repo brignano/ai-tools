@@ -15,8 +15,7 @@ name: ui-check
 # (fleet/ui-check/safari.mjs). Advisory unless the caller sets `safari: fail`.
 # On a pull request, the `screenshots` job also fails when the PR changes
 # visible files (pages, styles, images under `working-directory`) and its
-# body embeds no image from the repo's `screenshots` branch or one of its
-# commits (linked by full SHA) and has no
+# body embeds no image and has no
 # "Screenshots: after deploy, <why>" line (ux-review skill). It reads the
 # live PR body, so after adding screenshots, re-run the job (or call this
 # workflow on `pull_request: types: [opened, synchronize, reopened, edited]`).

@@ -942,7 +942,7 @@ flowchart LR
    thread reply carry before/after screenshots (phone first, then desktop,
    light and dark) that the builder captured with `fleet/ui-check/compare.mjs`
    and looked at itself. `ui-check` fails a PR that changes visible files
-   with no image in its body from the `screenshots` branch or a full commit SHA
+   with no image in its body
    ([`screenshots.mjs`](ui-check/screenshots.mjs)). "Before" is shot when the work starts, from the
    default branch, with demo data only. The reviewer checks the skill's list
    against the diff.

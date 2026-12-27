@@ -129,17 +129,25 @@ running the branch.
 
    Phone views first. Blob links with `?raw=true` render for anyone who can
    see a private repo. Use them alongside the `## Preview` link, not instead.
-   **Can't push that branch?** Cloud threads can only push their own. Commit
-   the shots on the PR branch, remove them in the next commit, and link them
-   by the full 40-character SHA of the commit that has them:
-   `https://github.com/<owner>/<repo>/raw/<sha>/<path>.png`. A short SHA or a
-   branch name other than `screenshots` doesn't count, because it can move.
-   These images stay in the repo's history for good (we never squash), so use
-   this only when the push is refused, and keep the files few and small.
+   **Can't push that branch?** Cloud threads can only push their own. Never
+   let the pictures reach `main`: merge commits keep every commit, so a picture
+   deleted in the next commit still stays in the repo for good. Push them to
+   your own branch, note the SHA, then take that commit off the branch before
+   anything merges:
+
+   ```sh
+   git add <shots> && git commit -m "Screenshots, not for merge" && git push
+   git rev-parse HEAD                 # the SHA to link
+   git reset --hard HEAD~1 && git push --force-with-lease
+   ```
+
+   Have nothing uncommitted when you run it, and do it on your own branch only.
+   Link `https://github.com/<owner>/<repo>/raw/<full sha>/<path>.png`. GitHub
+   keeps serving the commit, though it doesn't promise to forever.
    **Enforced:** `ui-check`'s `screenshots` job fails a PR that changes
-   visible files (pages, styles, images) when the body embeds no image from
-   this repo's `screenshots` branch or a full commit SHA. Screenshots only in the thread don't
-   count. After editing the body, re-run that job.
+   visible files (pages, styles, images) when the body embeds no image. It
+   accepts any image; the reviewer checks they show the change. Screenshots
+   only in the thread don't count. After editing the body, re-run that job.
 7. **Can't run it?** If the UI only exists on a server you can't reach (CT 100)
    or needs a signed-in account, say so in the PR (`Screenshots: after
    deploy, <why>`) and the reply, then shoot the deployed page once it's live.
