@@ -129,9 +129,16 @@ running the branch.
 
    Phone views first. Blob links with `?raw=true` render for anyone who can
    see a private repo. Use them alongside the `## Preview` link, not instead.
+   **Can't push that branch?** Cloud threads can only push their own. Commit
+   the shots on the PR branch, remove them in the next commit, and link them
+   by the full 40-character SHA of the commit that has them:
+   `https://github.com/<owner>/<repo>/raw/<sha>/<path>.png`. A short SHA or a
+   branch name other than `screenshots` doesn't count, because it can move.
+   These images stay in the repo's history for good (we never squash), so use
+   this only when the push is refused, and keep the files few and small.
    **Enforced:** `ui-check`'s `screenshots` job fails a PR that changes
    visible files (pages, styles, images) when the body embeds no image from
-   this repo's `screenshots` branch. Screenshots only in the thread don't
+   this repo's `screenshots` branch or a full commit SHA. Screenshots only in the thread don't
    count. After editing the body, re-run that job.
 7. **Can't run it?** If the UI only exists on a server you can't reach (CT 100)
    or needs a signed-in account, say so in the PR (`Screenshots: after
