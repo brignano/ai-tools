@@ -2,7 +2,7 @@
 #
 # A repo earns a spot when agents ship work there and it has a real backlog.
 # Never add life, people or ideas: personal notes stay out of GitHub issues,
-# and ideas has its own inbox/ -> proposals/ -> building/ flow.
+# and ideas is private, with its own inbox/ -> proposals/ -> building/ flow.
 owner: brignano
 project: 1
 repos:

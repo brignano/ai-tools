@@ -101,4 +101,7 @@ own AGENTS.md/CLAUDE.md win where they are stricter.
 - Never touch secrets or `.env`, never weaken a check, never work on a `lead` issue.
   (The plugin's guard blocks pushes to main and writes to secrets files.)
 - Personal topics (`life`, `people`) never go into issues or PRs, and no project
-  files issues in life, people or ideas.
+  files issues in life or people.
+- **Ideas stay private.** New product ideas, pricing and plans to charge go in
+  `brignano/ideas` (private), never in ai-tools or another public repo's
+  issues, PRs, branches or commits. Link them by number only.
