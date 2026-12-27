@@ -23,6 +23,18 @@ test("hasScreenshots wants an image from this repo's screenshots branch", () => 
   assert.equal(hasScreenshots('<img width="390" src="https://github.com/brignano/standby/raw/screenshots/pr-7/a.png">', repo), true);
 });
 
+test("hasScreenshots accepts an image linked by a full commit SHA in this repo", () => {
+  const repo = "brignano/standby";
+  const sha = "d512541fdf5373e5f93301afac92bd05e948b157";
+  assert.equal(hasScreenshots(`![phone](https://github.com/brignano/standby/raw/${sha}/docs/screenshots/a.png)`, repo), true);
+  assert.equal(hasScreenshots(`![phone](https://github.com/brignano/standby/blob/${sha}/docs/a.png?raw=true)`, repo), true);
+  assert.equal(hasScreenshots(`<img src="https://raw.githubusercontent.com/brignano/standby/${sha}/a.png">`, repo), true);
+  assert.equal(hasScreenshots(`![x](https://github.com/brignano/other/raw/${sha}/a.png)`, repo), false);
+  assert.equal(hasScreenshots(`[link](https://github.com/brignano/standby/raw/${sha}/a.png)`, repo), false);
+  assert.equal(hasScreenshots("![x](https://github.com/brignano/standby/raw/d512541/a.png)", repo), false);
+  assert.equal(hasScreenshots("![x](https://github.com/brignano/standby/raw/main/docs/screenshots/a.png)", repo), false);
+});
+
 test("hasScreenshots accepts the after-deploy escape hatch with a reason", () => {
   const repo = "brignano/homelab";
   assert.equal(hasScreenshots("Screenshots: after deploy, only runs on CT 100", repo), true);

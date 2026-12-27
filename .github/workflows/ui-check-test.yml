@@ -1,7 +1,8 @@
 name: ui-check-test
 
-# Runs the Safari check's own test in real WebKit. Cloud sessions can't
-# download WebKit, so this is where safari.mjs is proven.
+# Runs the screenshot check's tests and the Safari check's own test, which
+# needs real WebKit. Cloud sessions can't download WebKit, so this is where
+# safari.mjs is proven.
 on:
   pull_request:
     paths:
@@ -27,4 +28,4 @@ jobs:
           npm init -y >/dev/null
           npm install --no-audit --no-fund playwright
           npx playwright install --with-deps webkit
-      - run: node --test fleet/ui-check/safari.test.mjs
+      - run: node --test fleet/ui-check/safari.test.mjs fleet/ui-check/screenshots.test.mjs

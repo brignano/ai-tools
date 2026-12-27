@@ -1,7 +1,8 @@
 // Fleet screenshot check: a PR that changes what a user sees must show it.
 // Fails when the PR changes visible files but its body has no image from the
-// repo's `screenshots` branch (ux-review skill, step 6) and no
-// "Screenshots: after deploy, <why>" line (step 7).
+// repo's `screenshots` branch or from one of its commits, linked by full SHA
+// (ux-review skill, step 6), and no "Screenshots: after deploy, <why>" line
+// (step 7).
 //
 //   node screenshots.mjs
 // Reads GITHUB_REPOSITORY, PR_NUMBER, GITHUB_TOKEN (optional), PR_BODY
@@ -26,8 +27,9 @@ export function hasScreenshots(body, repo) {
   if (!body) return false;
   if (/^\s*Screenshots:\s*after deploy,\s*\S/im.test(body)) return true;
   const [owner, name] = repo.split("/").map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  // github.com/<o>/<r>/blob|raw/screenshots/… or raw.githubusercontent.com/<o>/<r>/screenshots/…
-  const shot = new RegExp(`/${owner}/${name}/(?:(?:blob|raw)/)?(?:refs/heads/)?screenshots/`, "i");
+  // github.com/<o>/<r>/blob|raw/screenshots/… or raw.githubusercontent.com/<o>/<r>/screenshots/…,
+  // or the same with a full commit SHA in place of the branch: cloud threads can't push `screenshots`.
+  const shot = new RegExp(`/${owner}/${name}/(?:(?:blob|raw)/)?(?:(?:refs/heads/)?screenshots|[0-9a-f]{40})/`, "i");
   const urls = [
     ...body.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/g),
     ...body.matchAll(/<img\b[^>]*\bsrc\s*=\s*["']?([^"'\s>]+)/gi),
@@ -64,7 +66,7 @@ async function main() {
     `::error title=Screenshots missing::This PR changes what people see but its description has no screenshots. ` +
       `Commit before/after shots (phone first) to the \`screenshots\` branch and embed them, e.g. ` +
       `![phone, light](https://github.com/${repo}/blob/screenshots/pr-${process.env.PR_NUMBER}/1-phone-light.png?raw=true). ` +
-      `If the page can't be shot yet, add a line "Screenshots: after deploy, <why>". See the ux-review skill. ` +
+      `If you can't push that branch, commit them to the PR branch and link them by full commit SHA. If the page can't be shot yet, add a line "Screenshots: after deploy, <why>". See the ux-review skill. ` +
       `Then re-run this job.`,
   );
   process.exit(1);
