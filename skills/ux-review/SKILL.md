@@ -106,45 +106,33 @@ running the branch.
 5. **Post them in the thread** with the reply that reports the change, phone
    views first. In a Claude project, copy them under the project files folder
    (e.g. `screenshots/<repo>-pr-<N>/`) and attach them to the reply.
-6. **Put them in the PR body.** The GitHub API can't upload images, so commit
-   them to the repo's `screenshots` orphan branch (never `main`) and link them:
+6. **Put them in the PR body, never in a repo's history.** The GitHub API
+   can't upload images, so push them to your own PR branch, note the SHA, and
+   take that commit off the branch again before anything merges. Don't use a
+   `screenshots` branch, and don't delete the pictures in a later commit:
+   merge commits keep every commit, so they would stay for good.
+
+   Commit and push your real work first, and do this on your own branch only.
+   Run it as one chain, so a failed step stops the reset:
 
    ```sh
-   git worktree remove --force /tmp/shots 2>/dev/null
-   if git ls-remote --exit-code --heads origin screenshots >/dev/null; then
-     git fetch origin screenshots && git worktree add -B screenshots /tmp/shots origin/screenshots
-   else
-     git worktree add --orphan -B screenshots /tmp/shots   # first time in this repo
-   fi
-   mkdir -p /tmp/shots/pr-<N> && cp /tmp/ui-compare/*.png /tmp/shots/pr-<N>/
-   git -C /tmp/shots add . && git -C /tmp/shots commit -m "Screenshots for #<N>" \
-     && git -C /tmp/shots push -u origin screenshots
-   git worktree remove /tmp/shots
-   ```
-
-   ```markdown
-   ## Screenshots
-   ![phone, light](https://github.com/<owner>/<repo>/blob/screenshots/pr-<N>/1-phone-home-light.png?raw=true)
-   ```
-
-   Phone views first. Blob links with `?raw=true` render for anyone who can
-   see a private repo. Use them alongside the `## Preview` link, not instead.
-   **Can't push that branch?** Cloud threads can only push their own. Never
-   let the pictures reach `main`: merge commits keep every commit, so a picture
-   deleted in the next commit still stays in the repo for good. Push them to
-   your own branch, note the SHA, then take that commit off the branch before
-   anything merges. Commit and push your real work first, and do this on your
-   own branch only. Run it as one chain, so a failed step stops the reset:
-
-   ```sh
-   git add -f <shots> && git commit -m "Screenshots, not for merge" && git push \
+   mkdir -p pr-shots && cp /tmp/ui-compare/*.png pr-shots/ \
+     && git add -f pr-shots && git commit -m "Screenshots, not for merge" && git push \
      && git rev-parse HEAD \
      && git reset --hard HEAD~1 && git push --force-with-lease
    ```
 
    It prints the SHA to link. Check that `git show --stat <sha>` lists only
-   the pictures. Link `https://github.com/<owner>/<repo>/raw/<full sha>/<path>.png`. GitHub
-   keeps serving the commit, though it doesn't promise to forever.
+   the pictures, then embed them, phone views first:
+
+   ```markdown
+   ## Screenshots
+   ![phone, light](https://github.com/<owner>/<repo>/raw/<full sha>/pr-shots/1-phone-home-light.png)
+   ```
+
+   These links render for anyone who can see a private repo. GitHub keeps
+   serving the commit, though it doesn't promise to forever. Use them
+   alongside the `## Preview` link, not instead.
    **Enforced:** `ui-check`'s `screenshots` job fails a PR that changes
    visible files (pages, styles, images) when the body embeds no image. It
    accepts any image; the reviewer checks they show the change. Screenshots
