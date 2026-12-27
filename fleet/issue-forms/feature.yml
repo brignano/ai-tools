@@ -31,4 +31,4 @@ body:
     id: notes
     attributes:
       label: Notes
-      description: Links to the brief or proposal in brignano/ideas, risks.
+      description: The idea's number if there is one (brignano/ideas#N), risks.

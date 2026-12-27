@@ -193,6 +193,8 @@ built from `docs/` without dragging in rejected designs.
 - A proposal that writes "proposed issues" at the end gets them filed by the
   planner once the proposal is `accepted`, and the index links them.
 - `/new-tsd` drafts a proposal in this shape; save it as `proposals/<slug>.md`.
+- **Not for new products, pricing or plans to charge in a public repo.** Those
+  go in `brignano/ideas` (see "Ideas stay private").
 
 Index shape:
 
@@ -649,6 +651,11 @@ are planned in the Build project too. Build also owns the `brignano/ideas`
 funnel (briefs, scoring, `ledger.json`); nothing moves to `building/` without my
 yes. An idea that earns its own repo joins the Build project.
 
+The builder takes the Ready item with the highest `priority:` label, then the
+smallest, then the oldest. When I just say "build the next ready issue", one
+open builder PR per repo at a time. When I name specific issues, each gets its
+own thread and they may run in parallel.
+
 ### Ideas stay private
 
 ai-tools, homelab, design, brignano.io, breakeven and card are **public**:
@@ -663,13 +670,9 @@ GitHub keeps the edit history. So
   that repo is public.
 - **An ordinary feature or fix for an existing repo** is an issue in that repo.
 - **From a public repo, link an idea by number only** (`brignano/ideas#N`),
-  with no title, score or summary.
+  with no title, score or summary. A brief's file path gives the idea away, so
+  a brief with no issue gets one before a public repo refers to it.
 - Not sure a repo is private? Check first: `gh api repos/brignano/<repo> -q .private`.
-
-The builder takes the Ready item with the highest `priority:` label, then the
-smallest, then the oldest. When I just say "build the next ready issue", one
-open builder PR per repo at a time. When I name specific issues, each gets its
-own thread and they may run in parallel.
 
 ## The Build project orchestrates, threads do one thing
 
