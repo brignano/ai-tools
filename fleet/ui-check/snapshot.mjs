@@ -10,7 +10,7 @@
 // "light dark" for both).
 // Needs only `playwright`, resolved with require() so NODE_PATH works.
 import { createRequire } from "node:module";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 
@@ -31,6 +31,11 @@ const viewports = {
 // A snapshot is not a visitor.
 const analytics = /google-analytics\.com|googletagmanager\.com|cloudflareinsights\.com/;
 mkdirSync(out, { recursive: true });
+// The default folder holds one site at a time, so another site's pictures never
+// end up in this release. A folder you chose yourself is left alone.
+if (!process.env.UI_SNAPSHOT_OUT) {
+  for (const f of readdirSync(out)) if (f.endsWith(".png")) rmSync(join(out, f));
+}
 
 // File-name part per path; a numeric suffix keeps /a-b and /a/b apart.
 const seen = new Map();

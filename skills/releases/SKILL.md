@@ -13,7 +13,8 @@ documented.
 
 **When** to release is planned, not decided per change: merged work collects
 in the repo's release plan issue and I cut it when its theme is done. Never
-propose a release or a version bump for a single PR. The rules (the `## Release`
+propose a release or a version bump for a single PR (one exception: recording a
+website before a redesign, "Site releases" below). The rules (the `## Release`
 section every PR carries, the plan issue, how the batch picks the version) are
 in `fleet/README.md` → "Releases are planned, not per change".
 
@@ -93,10 +94,12 @@ republish the package, and Breakeven's download links follow the latest release.
 1. Find the commit that is live, and take the pictures from the live site:
 
    ```sh
-   node fleet/ui-check/snapshot.mjs https://example.com / /page /other-page
+   node ~/.ai-tools/fleet/ui-check/snapshot.mjs https://example.com / /page /other-page
    ```
 
-   It saves full pages at phone and desktop width to `/tmp/ui-snapshot`
+   With only the fleet plugin, it is `../../fleet/ui-check/` from this skill's
+   folder. It needs only Playwright (preinstalled in cloud sessions).
+   It clears the last run's pictures, then saves full pages at phone and desktop width to `/tmp/ui-snapshot`
    (`UI_SNAPSHOT_SCHEMES="light dark"` for both themes). Look at every one. If
    the site blocks the browser, build that commit and shoot it locally instead;
    never work around a bot check. Public pages and demo data only: a client's
@@ -108,15 +111,26 @@ republish the package, and Breakeven's download links follow the latest release.
    `https://github.com/OWNER/REPO/releases/download/vX.Y.Z/<file>.png` and load
    once the release is out. In a private repo they stay attachments rather than
    showing in the page.
-3. Put `notes.md` and the pictures in a snapshot commit, so they never enter
-   the repo's history: on your own branch, with everything else pushed, commit
-   them as `site-snapshot/`, push, note the SHA, then take that commit off the
-   branch again before your last real push, or Vercel cancels that build (the `ux-review` skill, step 6, has the commands).
+3. Put the notes (`/tmp/notes.md` here) and pictures in a snapshot commit, so
+   they never enter the repo's history. Do it on your own branch with a clean
+   tree, as one chain, so a failed step stops the reset:
+
+   ```sh
+   mkdir site-snapshot && cp /tmp/notes.md site-snapshot/notes.md \
+     && cp /tmp/ui-snapshot/*.png site-snapshot/ \
+     && git add -f site-snapshot && git commit -m "Site snapshot, not for merge" \
+     && git push && git rev-parse HEAD \
+     && git reset --hard HEAD~1 && git push --force-with-lease
+   ```
+
+   It prints the SHA to use; `git show --stat <sha>` should list only
+   `site-snapshot/`. On a Vercel repo this cancels the branch's running build,
+   so do it before your last real commit.
 4. Show me the notes and pictures. When I say "publish X", run the repo's
-   **Site release** workflow with the version, a title, that SHA, and `main`'s newest commit
-   (it stops if `main` has moved on). No
-   workflow yet? Copy [`templates/site-release.yml`](templates/site-release.yml).
-   Cloud sessions can't create releases themselves.
+   **Site release** workflow with the version, a title, that SHA, and the
+   newest commit on `main` (it stops if `main` has moved on). No workflow yet?
+   Copy [`templates/site-release.yml`](templates/site-release.yml). Cloud
+   sessions can't create releases themselves.
 5. The workflow tags the newest commit on `main`, so run it before merging the
    redesign. Too late? I can publish it in the GitHub UI from the older commit.
 6. Check that the release page loads its pictures and the tag is the commit

@@ -17,7 +17,7 @@ Do what you can by PR; list what only I can do.
    run the `fleet-labels` workflow in brignano/ai-tools now.
 4. **Board:** if it will have a real backlog, a PR adding it to
    fleet/board.yml in brignano/ai-tools.
-5. **Release plan:** if it ships versions, one pinned "Release plan" issue
+5. **Release plan:** if it ships versions of something people install, one pinned "Release plan" issue
    (see the `releases` skill).
 6. **UI:** if it has a UI, it styles from `@brignano/design` (`design-system`
    skill) and calls the reusable `ui-check` workflow.
