@@ -17,7 +17,7 @@
 
 ## How I work
 - Spec-driven development: always draft and approve a TSD before implementing anything
-- I have ADHD — I work on multiple things in parallel, so keep track of where we are and surface it clearly
+- I work on multiple things in parallel, so keep track of where we are and surface it clearly
 - I self-host everything personally — always factor in hosting cost, complexity, and maintenance burden before proposing a solution
 - I value clean UX and performance over feature count
 - Ideas can come from anywhere — a sentence is enough to start a TSD
