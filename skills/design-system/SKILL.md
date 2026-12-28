@@ -9,7 +9,7 @@ description: How to style anything with brignano/design — wiring it into a new
 [`brignano/design`](https://github.com/brignano/design) — `DESIGN.md` for the
 rules, `tokens.css` for the values, `releases/` for what each version
 changed.** It is public, versioned, and the single source of truth for
-`brignano.io`, `life`, `julia`, `hoststats`, `homelab`, `driftwood` and
+`brignano.io`, `hoststats`, `homelab`, `driftwood` and
 anything new. This skill is a short summary of it. If this skill and
 `DESIGN.md` disagree, `DESIGN.md` wins. Never invent a palette, pick fonts, or
 keep a UI kit's default theme instead.
