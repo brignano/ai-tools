@@ -25,7 +25,8 @@ Deleting later doesn't help: GitHub keeps edits and old commits.
 ## Consequences
 
 - The guard only sees Claude sessions with the plugin, and commands it can read.
-  A script that posts to GitHub by itself isn't checked. GitHub's own check still
+  It follows `cd`, `-C`, simple loops, variables and body files, not everything a
+  shell can do, and a script that posts to GitHub by itself isn't checked. GitHub's own check still
   stops known keys there.
 - A real public number or address gets blocked too, and needs Anthony.
 - No CI scan: it would run after the text is already public.

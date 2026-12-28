@@ -69,6 +69,11 @@ MAIL, PHONE, KEY = "someone@" + "gmail.com", "(203) " + "456-7890", "gh" + "p_" 
 BODY = os.path.join(FAKE, "body.md")
 with open(BODY, "w") as f:
     f.write(f"Call {PHONE}\n")
+PLUS = "+1 203" + " 456 7890"
+SLUG = "task-queue-worker-implementation disk-usage-monitoring-dashboard"
+clean, public = leaky("nothing to see"), leaky(MAIL)
+proxied = leaky("nothing to see")
+subprocess.run(["git", "-C", proxied, "remote", "set-url", "origin", "http://x@127.0.0.1:1/git/o/public"], check=True)
 private = leaky(MAIL)
 subprocess.run(["git", "-C", private, "remote", "set-url", "origin", "https://github.com/o/private"], check=True)
 
@@ -120,6 +125,34 @@ CASES = [
     (bash(f"gh issue create --repo o/public --body '{KEY}'", feat), 2),
     (bash(f"gh api repos/o/private/issues -f title=x -f body='{MAIL}'", feat), 0),
     (bash(f"gh api repos/o/public/issues | grep {MAIL}", feat), 0),
+    *[(bash("git push origin feat", leaky(text)), want) for text, want in [
+        (f"Call {PHONE}.", 2), (f"1-{PHONE[1:4]}-{PHONE[6:]}", 2), (PLUS, 2), (PLUS.replace(" ", ""), 2),
+        ("sk-" + "ant-api03-" + "a" * 30, 2), (SLUG, 0)]],
+    # Wherever the push happens
+    *[(bash(cmd, feat), 2) for cmd in [
+        f"set -e; cd {public} && git push", f'cd "{public}" && git push', f"cd {private} && git push; cd {public} && git push",
+        f"git -C {private} push; git -C {public} push", f"git -c a.b=c -C {public} push",
+        f"for d in {private} {public}; do git -C $d push; done",
+        f"D={public}; cd $D; git push"]],
+    (bash(f"cd {os.path.dirname(public)} && cd {os.path.basename(public)} && git push", feat), 2),
+    (bash("git push origin --delete old", public), 0),
+    (bash("git push origin :old", public), 0),
+    (bash(f"git log --author={MAIL} | tail; git push origin feat", clean), 0),
+    (bash(f"git commit --allow-empty -m 'ask {MAIL}' && git push", clean), 2),
+    # Whichever repo and file the post uses
+    *[(bash(cmd, feat), 2) for cmd in [
+        f'gh api repos/o/public/pulls -f title=x -F body=@"{BODY}"', f'gh issue create -R o/public --body-file "{BODY}"',
+        f"gh pr create -R o/public -F {BODY}", f"F={BODY}; gh api repos/o/public/pulls -F body=@$F",
+        f'gh api repos/o/public/issues -f body="$(cat {BODY})"',
+        f"cat > /tmp/not-there.md <<E\n{MAIL}\nE\ngh api repos/o/public/issues -F body=@/tmp/not-there.md",
+        f"for r in public private; do gh api repos/o/$r/issues -f body={MAIL}; done",
+        f"for r in o/private o/public; do gh api repos/$r/issues -f body={MAIL}; done",
+        f"gh issue close 3 -R o/public -c '{MAIL}'", f"gh -R o/public issue create -b '{MAIL}'",
+        f"gh repo edit o/public --description '{MAIL}'"]],
+    (bash(f"gh pr create --body '{MAIL}'", proxied), 2),
+    (bash(f"gh api repos/o/private/issues -f body='{MAIL} see github.com/o/public/issues/3'", feat), 0),
+    (bash(f"gh api repos/o/public/issues --jq .x; gh api repos/o/private/issues -f body='{MAIL}'", feat), 0),
+    (bash(f"gh api repos/o/private/issues -f body='{MAIL}'; gh api repos/o/public/issues -f body=fine", feat), 0),
     ("garbage", 0),
     (json.dumps({"tool_name": "Bash", "tool_input": {"command": None}}), 0),
     (json.dumps({"tool_name": "Bash"}), 0),
