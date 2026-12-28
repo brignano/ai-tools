@@ -78,14 +78,9 @@ batch of work is done, and always before a new home page or a new look replaces
 the old one. Small fixes wait for the next one. Same rule as every release:
 propose it, and publish only when I say "publish X".
 
-**Version.** What a visitor would say about the change:
-
-| Step | When | Example |
-|---|---|---|
-| Major | It looks or feels like a different site | New look, rebuilt home page |
-| Minor | There is something new to see or do | New page, new tool |
-| Patch | Only fixes and wording | Broken link, clearer copy |
-
+**Version.** The fleet rule, the same as for products (`fleet/README.md`,
+"Releases are planned, not per change"): 0.x until people other than me rely on
+it, minor for a new page, a new tool or a redesign, patch for fixes and wording.
 The tag is the version. Don't bump `package.json` for a site.
 
 **Repos that also ship something people install** (driftwood, guidebook,

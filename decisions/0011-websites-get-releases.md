@@ -17,8 +17,11 @@ finding a past version meant guessing a commit, and nothing showed how it looked
   always before a new home page or look replaces the old one.
 - The release has a version, a description of what the site does now, and phone
   and desktop pictures attached to the release, not committed.
-- Major is a new look or home page, minor is something new to see or do, patch
-  is fixes only.
+- Every product and site stays on 0.x until people other than Anthony rely on
+  it. 1.0.0 marks those first real users. After that a major is a real step up
+  in what it does, or a breaking package change.
+- Minor is something new or redesigned, patch is fixes only. Repos already past
+  1.0 keep counting up.
 - A repo that also ships a package keeps one version: site pictures go on the
   product's next release.
 - Anthony still approves each one ("publish X").
