@@ -147,6 +147,18 @@ running the branch.
 - **Wireframe**: substantial UI work links a wireframe Anthony explicitly
   approved, and the after screenshots match it (or the PR explains why not).
 
+- **First visit** (public pages): the goal is a bounce rate as close to zero
+  as it can get. For a new page, or a change to a page's opening or layout:
+  - The first phone screen (390px, no scrolling) says what this is in plain
+    words and offers one obvious thing to tap, right there.
+  - That tap shows something worth having, with no sign-up or download first.
+  - Every page ends with a next step, never a dead end.
+  - Nothing traps people: no pop-ups, forced steps or blocked Back button.
+  - Title, description, structured data and URLs keep their search value.
+
+  The PR says in one line what a stranger sees and taps first. A small fix
+  that leaves the opening alone skips this.
+
 - **Design system**: every colour, font, radius, shadow and spacing value
   comes from `@brignano/design` tokens (`design-system` skill). No hex, no
   new palette, the right tier.
