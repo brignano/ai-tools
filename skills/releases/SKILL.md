@@ -111,9 +111,10 @@ republish the package, and Breakeven's download links follow the latest release.
 3. Put `notes.md` and the pictures in a snapshot commit, so they never enter
    the repo's history: on your own branch, with everything else pushed, commit
    them as `site-snapshot/`, push, note the SHA, then take that commit off the
-   branch again (the `ux-review` skill, step 6, has the commands).
+   branch again before your last real push, or Vercel cancels that build (the `ux-review` skill, step 6, has the commands).
 4. Show me the notes and pictures. When I say "publish X", run the repo's
-   **Site release** workflow with the version, a title and that SHA. No
+   **Site release** workflow with the version, a title, that SHA, and `main`'s newest commit
+   (it stops if `main` has moved on). No
    workflow yet? Copy [`templates/site-release.yml`](templates/site-release.yml).
    Cloud sessions can't create releases themselves.
 5. The workflow tags the newest commit on `main`, so run it before merging the

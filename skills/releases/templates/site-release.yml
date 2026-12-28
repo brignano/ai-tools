@@ -23,6 +23,10 @@ on:
         description: What this version is, in a few words
         required: true
         type: string
+      commit:
+        description: Full SHA of the newest commit on main, checked to match the pictures
+        required: true
+        type: string
       snapshot:
         description: Full SHA of the snapshot commit (site-snapshot/notes.md and PNGs)
         required: true
@@ -40,6 +44,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       VERSION: ${{ inputs.version }}
       TITLE: ${{ inputs.title }}
+      COMMIT: ${{ inputs.commit }}
       SNAPSHOT: ${{ inputs.snapshot }}
     steps:
       - uses: actions/checkout@v5
@@ -48,6 +53,7 @@ jobs:
       - name: Check the version and the snapshot
         run: |
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::'$VERSION' is not a version like 0.4.0"; exit 1; }
+          [[ "$COMMIT" == "$(git rev-parse HEAD)" ]] || { echo "::error::main has moved on from '$COMMIT'. Check the pictures still show the site."; exit 1; }
           [[ "$SNAPSHOT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::snapshot must be a full commit SHA"; exit 1; }
           if gh release view "v$VERSION" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null 2>&1; then
             echo "::error::v$VERSION already exists"; exit 1
@@ -60,7 +66,7 @@ jobs:
           compgen -G "*.png" >/dev/null || { echo "::error::no pictures in site-snapshot/"; exit 1; }
       - name: Create the release
         run: |
-          gh release create "v$VERSION" --target "$(git rev-parse HEAD)" --title "v$VERSION: $TITLE" \
+          gh release create "v$VERSION" --target "$COMMIT" --title "v$VERSION: $TITLE" \
             --notes-file "$RUNNER_TEMP/snapshot/site-snapshot/notes.md" \
             "$RUNNER_TEMP"/snapshot/site-snapshot/*.png
           gh release view "v$VERSION" --json url --jq .url >> "$GITHUB_STEP_SUMMARY"
