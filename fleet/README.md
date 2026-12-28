@@ -1154,13 +1154,16 @@ the first thing a stranger sees. This is a hard rule, any size, any repo.
 4. **Search basics.** A `<title>` and meta description that match the
    headline, an absolute canonical URL, `robots.txt`, `sitemap.xml`, and
    JSON-LD where a schema.org type fits.
-5. **Proof.** The PR shows the share image, the header with the mark at
+5. **A reason to stay.** The page passes "First visit" in the `ux-review`
+   skill. My goal for every public site is a bounce rate as close to zero as
+   it can get. The reviewer checks this one; no script can.
+6. **Proof.** The PR shows the share image, the header with the mark at
    390px, and the app icon. Render images from source (an SVG and an HTML
    card) with a script, and commit both: brignano/standby
    `scripts/make-icons.mjs` is the worked example. SVG comments must not
    contain `--`, which makes the file invalid and the icon silently blank.
 
-**Enforced.** A public site's `ui-check` job sets `public: true`, which runs
+**Enforced.** For items 1 to 4, a public site's `ui-check` job sets `public: true`, which runs
 [`fleet/ui-check/launch.mjs`](ui-check/launch.mjs) and fails the PR on
 anything missing. Without CI, run it by hand against the served build:
 `node fleet/ui-check/launch.mjs http://localhost:4173 /`. The reviewer
