@@ -16,7 +16,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  issues: read
+  issues: write # close the memory issue after the merge
 
 concurrency:
   group: memory-gate-${{ github.event.pull_request.number }}

@@ -251,6 +251,24 @@ def stop_hook_asks_once():
 
 
 @test
+def merging_closes_the_memory_issue():
+    from types import SimpleNamespace
+    from unittest import mock
+    pr = {"head": {"ref": "memory/196"}, "title": "t"}
+
+    def calls(verdict):
+        ok = SimpleNamespace(returncode=0, stdout="", stderr="")
+        with mock.patch.object(gate.subprocess, "run", return_value=ok) as run:
+            gate.act("o/r", 197, verdict, ["x"], "0" * 40, pr)
+        return [" ".join(c.args[0]) for c in run.call_args_list]
+
+    auto = calls("auto")
+    assert "pr merge 197" in auto[0], auto
+    assert "repos/o/r/issues/196 -f state=closed -f state_reason=completed" in auto[1], auto
+    assert not any("state=closed" in c for c in calls("hold")), "closed the issue of a held PR"
+
+
+@test
 def ready_comment_carries_the_card_lines():
     lines = gate.ready_comment("0" * 40, {"title": "t"}, ["it edits a memory"]).splitlines()
     for start in ("What you're approving: ", "Why it matters: ", "If you say yes: "):
