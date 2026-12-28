@@ -20,7 +20,7 @@ breakeven, card). Personal planning stays in the separate **Life** project.
   (cloud sessions only reach repo-scoped APIs), so **labels are what agents act
   on**; the page follows them. Which repos it shows is listed in
   [`board.yml`](board.yml): driftwood, guidebook, sites, receipts, brignano.io,
-  homelab, design, ai-tools, breakeven and card. **life, people and ideas never
+  homelab, design, ai-tools, breakeven, card and architecture. **life, people and ideas never
   go on it.** The old GitHub Project (Fleet) and its `fleet-board` Action are
   retired (ai-tools#126). `FLEET_PROJECT_TOKEN` stays for `fleet-backlog-health`.
 

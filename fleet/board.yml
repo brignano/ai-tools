@@ -16,6 +16,7 @@ repos:
   - ai-tools
   - breakeven
   - card
+  - architecture
 # Repos with a UI: the weekly health check adds a Design line for each
 # (pinned @brignano/design version, open design-exception count).
 ui:
@@ -26,6 +27,7 @@ ui:
   - brignano.io
   - homelab
   - breakeven
+  - architecture
 never:
   - life
   - people
