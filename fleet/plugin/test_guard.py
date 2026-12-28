@@ -153,6 +153,21 @@ CASES = [
     (bash(f"gh api repos/o/private/issues -f body='{MAIL} see github.com/o/public/issues/3'", feat), 0),
     (bash(f"gh api repos/o/public/issues --jq .x; gh api repos/o/private/issues -f body='{MAIL}'", feat), 0),
     (bash(f"gh api repos/o/private/issues -f body='{MAIL}'; gh api repos/o/public/issues -f body=fine", feat), 0),
+    # Work in a private repo, from a session that started in a public clone
+    *[(bash(cmd, clean), 0) for cmd in [
+        f"cd {private} && git commit -m 'call {PHONE}' && git push origin feat",
+        f"git -C {private} commit -m 'call {PHONE}' && git -C {private} push origin feat",
+        f"cd {private}\ngit commit -F - <<EOF\nask {MAIL}\nEOF\ngit push",
+        f"cd {private} && gh pr create --title x --body 'call {PHONE}'"]],
+    (bash(f"git -C {private} push", public), 0),
+    (bash("git stash push -m x", public), 0),
+    (bash(f"cat > /tmp/n.md <<E\nthen cd {private} and git push\nE\ngit push", public), 2),
+    (bash("cat > /tmp/n.md <<E\nthen git push it\nE\nls", public), 0),
+    (bash(f"cat > /tmp/a.md <<E\n{MAIL}\nE\ngh api repos/o/private/issues -F body=@/tmp/a.md\n"
+          "cat > /tmp/b.md <<E\nfine\nE\ngh api repos/o/public/issues -F body=@/tmp/b.md", feat), 0),
+    (bash(f"cd {public} && git commit --allow-empty -m x; cd {private} && git push", feat), 0),
+    (bash("git push", leaky("a" * 200_000 + " fine")), 0),
+    (bash("git push", leaky("a" * 200_000 + " " + MAIL)), 2),
     ("garbage", 0),
     (json.dumps({"tool_name": "Bash", "tool_input": {"command": None}}), 0),
     (json.dumps({"tool_name": "Bash"}), 0),

@@ -125,7 +125,7 @@ LEAKS = [
         r"|AIza[A-Za-z0-9_-]{35}|xox[abps]-[0-9]+-\S+)"
         r"|discord(?:app)?\.com/api/webhooks/\d+/\S{20,}|-----BEGIN [A-Z ]*PRIVATE KEY")),
     ("a personal email address", re.compile(
-        r"[\w.+-]+@(?:gmail|googlemail|icloud|me|yahoo|outlook|hotmail|live|aol|proton|protonmail|comcast)"
+        r"(?<![\w.+-])[\w.+-]+@(?:gmail|googlemail|icloud|me|yahoo|outlook|hotmail|live|aol|proton|protonmail|comcast)"
         r"\.(?:com|net|me)\b", re.I)),
     # Spaces or no separators only count after a +1; bare digits are too often
     # something else. 555 numbers are fictional, so they pass.
@@ -137,7 +137,10 @@ LEAKS = [
 NO_TEXT = [":!*.svg", ":!*.lock", ":!*-lock.*", ":!*.snap", ":!*.csv"]
 MAX_FILE = 500_000
 REPO = r"([\w-][\w.-]*)/([\w.-]+)"
-PUSH = re.compile(r"\bgit\b[^\n;|&]*?\spush\b([^\n;|&]*)")
+PUSH = re.compile(r"\bgit\b(?![^\n;|&]*?\sstash\s)[^\n;|&]*?\spush\b([^\n;|&]*)")
+COMMIT = re.compile(r"\bgit\b[^\n;|&]*\scommit\b.*?(?=[\n;&|]\s*(?:git|gh|cd)\s|\Z)", re.S)
+DELETE = re.compile(r"\s(?:--delete|-d)\b|\s:\S")
+HEREDOC = re.compile(r"^([^\n]*<<-?\s*['\"]?(\w+)['\"]?[^\n]*)\n(.*?)^\s*\2\s*$", re.S | re.M)
 GH_WRITE = re.compile(
     r"\bgh\s(?:[^\n;|&]*?\s)?(?:(?:pr|issue|release)\s+(?:create|comment|edit|review|close|reopen|merge)"
     r"|repo\s+(?:create|edit))\b"
@@ -187,15 +190,27 @@ def expand(command):
     return texts
 
 
-def clones(command, cwd):
-    """Every directory the command may be in: where it starts, each `cd`, each `-C`."""
-    dirs = [cwd or "."]
-    for path in re.findall(r"""(?:\bcd|\s-C)\s+["']?([^\s;&|"')]+)""", command):
-        for base in dirs[:8]:
-            d = os.path.normpath(os.path.join(base, os.path.expanduser(path)))
-            if d not in dirs and os.path.isdir(d):
-                dirs.append(d)
-    return dirs
+def folder(command, at, cwd):
+    """The directory the command is in at position `at`: the last `cd` before it.
+    One that leads nowhere is skipped (a made-up path, or prose)."""
+    here = cwd or "."
+    for path in re.findall(r"""(?:^|[\s;&|(])cd\s+["']?([^\s;&|"')]+)""", command[:at]):
+        there = os.path.normpath(os.path.join(here, os.path.expanduser(path)))
+        here = there if os.path.isdir(there) else here
+    return here
+
+
+def git_folder(command, match, cwd):
+    """The clone a git call works on: its own `-C`, or the folder it runs in."""
+    here = folder(command, match.start(), cwd)
+    own = re.search(r"""\s-C\s+["']?([^\s;&|"')]+)""", match.group(0))
+    return os.path.normpath(os.path.join(here, os.path.expanduser(own.group(1)))) if own else here
+
+
+def bare(command):
+    """The command with heredoc bodies blanked, positions kept: their text is
+    data, so a `cd` or `git push` in it is not a step."""
+    return HEREDOC.sub(lambda m: m.group(1) + re.sub(r"[^\n]", " ", m.group(0)[len(m.group(1)):]), command)
 
 
 def read(path):
@@ -205,7 +220,7 @@ def read(path):
     return ""
 
 
-def unpushed(gdir, command):
+def unpushed(gdir, command, cwd):
     """What a push would publish: messages and added lines that aren't on the
     default branch, plus uncommitted work when the same command commits it."""
     base = next((b for b in ("origin/HEAD", "origin/main", "origin/master")
@@ -213,35 +228,42 @@ def unpushed(gdir, command):
     span = f"{base}..HEAD" if base else "HEAD"
     diff = out("git", "log", "-p", "-U0", "--no-color", "--format=", span, "--", ".", *NO_TEXT, cwd=gdir)
     text = out("git", "log", "--format=%B", span, cwd=gdir)
-    commit = re.search(r"\bgit\b[^\n;|&]*\scommit\b.*?(?=\bgit\b[^\n;|&]*\spush\b|\Z)", command, re.S)
-    if commit:
-        text += commit.group(0)
+    steps = bare(command)
+    commits = [command[m.start():m.end()] for m in COMMIT.finditer(steps) if git_folder(steps, m, cwd) == gdir]
+    if commits:
+        text += "\n".join(commits)
         diff += out("git", "diff", "-U0", "--no-color", "HEAD", "--", ".", *NO_TEXT, cwd=gdir)
         for name in out("git", "ls-files", "-o", "--exclude-standard", "--", ".", *NO_TEXT, cwd=gdir).splitlines()[:200]:
             text += "\n" + read(os.path.join(gdir, name))
     return text + "\n" + "\n".join(x[1:] for x in diff.splitlines() if x.startswith("+"))
 
 
-def gh_posts(command, dirs):
+def body_file(path, command, here):
+    """What a body file holds. One written earlier in the same command isn't on
+    disk yet, so take its heredoc, or the whole command if it's written another way."""
+    texts = [m.group(3) for m in HEREDOC.finditer(command) if path in m.group(1)]
+    if texts:
+        return "\n".join(texts)
+    if re.search(rf"""(?:>|\btee\b)\s*["']?{re.escape(path)}""", command):
+        return command
+    return read(os.path.join(here, os.path.expanduser(path)))
+
+
+def gh_posts(command, cwd):
     """(repo, text) for every `gh` write: only the repo it writes to, never one
     that is merely read or linked."""
-    starts = [m.start() for m in re.finditer(r"\bgh\s", command)] + [len(command)]
+    steps = bare(command)
+    starts = [m.start() for m in re.finditer(r"\bgh\s", steps)] + [len(command)]
     for begin, end in zip(starts, starts[1:]):
         part = command[begin:end]
         if not GH_WRITE.search(part):
             continue
+        here = folder(steps, begin, cwd)
         target = (re.match(rf"gh\s+api\b.*?\brepos/{REPO}", part, re.S)
                   or re.search(rf"""\s(?:--repo|-R)[ =]["']?{REPO}""", part)
                   or re.match(rf"gh\s+repo\s+(?:create|edit)\s+{REPO}", part))
-        repos = ["/".join(target.groups())] if target else [r for r in map(origin, dirs) if r]
-        files = FILE_ARG.findall(part)
-        # A body file is often written earlier in the same command, so read that too.
-        text = command if files else part
-        for path in files:
-            for base in dirs:
-                text += "\n" + read(os.path.join(base, os.path.expanduser(path)))
-        for repo in repos:
-            yield repo, text
+        repo = "/".join(target.groups()) if target else origin(here)
+        yield repo, "\n".join([part, *(body_file(p, command, here) for p in FILE_ARG.findall(part))])
 
 
 def check_leaks(command, cwd):
@@ -259,14 +281,13 @@ def check_leaks(command, cwd):
 
     pushed = set()
     for text in expand(command):
-        dirs = clones(text, cwd)
-        deletes = re.compile(r"\s(?:--delete|-d)\b|\s:\S")
-        if any(not deletes.search(args) for args in PUSH.findall(text)):
-            for d in dirs:
-                if d not in pushed:
-                    pushed.add(d)
-                    check(origin(d), unpushed(d, text), "this push")
-        for repo, body in gh_posts(text, dirs):
+        steps = bare(text)
+        for push in PUSH.finditer(steps):
+            gdir = git_folder(steps, push, cwd)
+            if gdir not in pushed and not DELETE.search(push.group(1)):
+                pushed.add(gdir)
+                check(origin(gdir), unpushed(gdir, text, cwd), "this push")
+        for repo, body in gh_posts(text, cwd):
             check(repo, body, "this GitHub post")
 
 
