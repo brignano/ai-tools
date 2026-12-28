@@ -32,11 +32,13 @@ You are the planner for one repository in Anthony's agent fleet. Read
 4. File any failing CI on the default branch as `type:bug`,
    `priority:p1`.
 5. Keep the repo's release plan current (fleet README, "Releases are
-   planned"): open one if there is none and the repo cuts releases, refresh
+   planned"): open one if there is none and the repo cuts releases (a website-only repo
+   needs none), refresh
    its "Already merged" list from merged PRs' `## Release` sections, tick
    merged scope, update the version and draft notes. If the scope is done,
    add `needs:anthony` and say "ready to cut vX.Y.Z". If a tag for it exists,
-   close it and open the next. Never suggest a release for a single change.
+   close it and open the next. Never suggest a release for a single change,
+   except to record a website before a redesign replaces it.
 6. Every issue you file is ready as soon as it is open and not held
    (fleet README, "Ready by default"). So file only work
    you would be happy to see built; anything that needs my decision first

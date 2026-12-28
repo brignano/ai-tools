@@ -1,0 +1,72 @@
+# TEMPLATE: copy to .github/workflows/site-release.yml in a website's repo.
+# Standard: brignano/ai-tools skills/releases/SKILL.md ("Site releases").
+# Private repos: change runs-on to the fleet's own runners.
+#
+# Cuts a release that records what the site was: a tag on the live commit,
+# notes, and phone and desktop pictures attached to the release.
+#
+# Run it only when Anthony has said "publish X". The notes and pictures come
+# from a snapshot commit: a commit that was pushed to a branch and then taken
+# off it, so the pictures never enter the repo's history. It holds one folder,
+# site-snapshot/, with notes.md and the PNGs.
+
+name: Site release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, like 0.4.0 (no leading v)
+        required: true
+        type: string
+      title:
+        description: What this version is, in a few words
+        required: true
+        type: string
+      commit:
+        description: Full SHA of the newest commit on main, checked to match the pictures
+        required: true
+        type: string
+      snapshot:
+        description: Full SHA of the snapshot commit (site-snapshot/notes.md and PNGs)
+        required: true
+        type: string
+
+concurrency: site-release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+      TITLE: ${{ inputs.title }}
+      COMMIT: ${{ inputs.commit }}
+      SNAPSHOT: ${{ inputs.snapshot }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Check the version and the snapshot
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::'$VERSION' is not a version like 0.4.0"; exit 1; }
+          [[ "$COMMIT" == "$(git rev-parse HEAD)" ]] || { echo "::error::main has moved on from '$COMMIT'. Check the pictures still show the site."; exit 1; }
+          [[ "$SNAPSHOT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::snapshot must be a full commit SHA"; exit 1; }
+          if gh release view "v$VERSION" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null 2>&1; then
+            echo "::error::v$VERSION already exists"; exit 1
+          fi
+          git fetch --depth=1 origin "$SNAPSHOT"
+          mkdir -p "$RUNNER_TEMP/snapshot"
+          git archive "$SNAPSHOT" site-snapshot | tar -x -C "$RUNNER_TEMP/snapshot"
+          cd "$RUNNER_TEMP/snapshot/site-snapshot"
+          [[ -s notes.md ]] || { echo "::error::site-snapshot/notes.md is missing or empty"; exit 1; }
+          compgen -G "*.png" >/dev/null || { echo "::error::no pictures in site-snapshot/"; exit 1; }
+      - name: Create the release
+        run: |
+          gh release create "v$VERSION" --target "$COMMIT" --title "v$VERSION: $TITLE" \
+            --notes-file "$RUNNER_TEMP/snapshot/site-snapshot/notes.md" \
+            "$RUNNER_TEMP"/snapshot/site-snapshot/*.png
+          gh release view "v$VERSION" --json url --jq .url >> "$GITHUB_STEP_SUMMARY"

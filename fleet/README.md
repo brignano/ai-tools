@@ -793,10 +793,17 @@ breakeven shipped eight versions in one; nobody reading a release page wants tha
   The release page body, written per the `releases` skill.
   ```
 
-- **The version follows the batch.** Take the highest impact in the release:
-  breaking → major, new capability → minor, fixes only → patch. Below 1.0 a
-  breaking change is a minor, not a major. A repo's own rule wins (design: the minor is for tokens that look
-  different, not plumbing).
+- **Stay on 0.x until someone else relies on it.** Everything new starts at
+  0.1.0. Moving to 1.0.0 means its first real users: people other than me who
+  depend on it, paid or free, not visitors or a trial. I make that call.
+- **The version follows the batch.** New or redesigned things are a minor, fixes
+  only are a patch, so most releases move the minor. From 1.0 on, a major is a
+  real step up in what the product does, or a package change that breaks
+  people's setup; below 1.0 those are a minor. A redesign alone is a minor. A
+  repo's own rule wins (design: the minor is for tokens that look different,
+  not plumbing).
+- **Already past 1.0? Keep counting up** (brignano.io, card). Never go back to 0:
+  old tags and npm versions can't be reused.
 - **I approve the scope.** The planner proposes the theme and scope; I edit the
   issue or answer it. Work I add mid-way joins the plan; work that doesn't fit
   the theme waits for the next one.
@@ -810,8 +817,15 @@ breakeven shipped eight versions in one; nobody reading a release page wants tha
   but does not push.
 - After I publish, the next planner run closes the plan (the tag exists) and
   opens the next one, carrying over unfinished scope.
-- Repos that deploy on merge and have no release page (brignano.io, sites,
-  homelab) don't version: no bumps, no plan, and the `## Release` section can
+- **Websites get releases too, as a history rather than a delivery step.**
+  brignano.io, sites, traffic, standby and receipts deploy on merge, so their
+  release records what the site was: a version, what it does now, and phone and
+  desktop pictures. How: the `releases` skill, "Site releases". They need no
+  plan issue; the `## Release` notes on merged PRs are the raw material.
+- **Before merging a PR that replaces a home page or changes a site's look**,
+  propose a site release of what is live now, so the old version is on record.
+  My "merge it" still wins: save the pictures first, so that version isn't lost.
+- homelab doesn't version: no bumps, no plan, and the `## Release` section can
   be left out.
 
 ## Asking Anthony
