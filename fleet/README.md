@@ -44,7 +44,9 @@ every project.
 - **Guards:** a PreToolUse hook, [`plugin/guard.py`](plugin/guard.py), blocks
   a push to `main`/`master` (force pushes included) and any write to a
   secrets file (`.env`, `.env.local`; templates like `.env.example` are fine),
-  so those two hard rules hold without being remembered. The one push to
+  so those hard rules hold without being remembered. It also blocks a push or a
+  `gh` write to a public repo that holds a key, a personal email address or a
+  phone number ("Public repos"). The one push to
   `main` it lets through is the first push to a brand-new repo whose remote
   has no branches yet.
 - **Session state:** [`plugin/session-state.sh`](plugin/session-state.sh) runs on
@@ -1103,6 +1105,29 @@ Claude session, it just works. That ask is my approval for that PR, whatever
 A merge I asked for still never skips a gate, and never covers a release,
 tag or publish (those need "publish X").
 
+## Public repos
+
+Anyone can read a public repo's code, history, issues, PRs, comments and
+pictures, and deleting something later doesn't take it back: GitHub keeps edits
+and old commits. Decision: [ADR 0011](../decisions/0011-nothing-private-in-public-repos.md).
+
+**Never in one:** keys and tokens, personal email addresses, phone numbers and
+home addresses, health, money, the names of family, friends or customers, and
+unlaunched products or prices. That covers test data, sample commands, commit
+messages and screenshots. Use made-up names, `example.com` addresses and 555
+numbers. Not sure a repo is private? Treat it as public.
+
+Three things hold it:
+
+1. The guard blocks a push or a `gh` write that holds a key, a personal email
+   address or a phone number.
+2. GitHub's secret scanning and push protection are on for every public repo;
+   `repo-settings` turns them on.
+3. The reviewer checks what a pattern can't see: names, health, money, plans.
+
+If something got out: a key is replaced first, then the text is removed. Tell me
+in the thread, never in a public issue.
+
 ## Repos, settings and deploys
 
 A thread takes a new build from empty repo to deployed preview by itself; I
@@ -1315,3 +1340,4 @@ don't match skip without using runner minutes).
 - Respect `agent:pause` on an issue and any repo rule in its own AGENTS.md;
   the repo's rules win over this file where they are stricter.
 - Personal topics (the `life` and `people` repos) never go into issues or PRs.
+- Never put anything private in a public repo ("Public repos").
