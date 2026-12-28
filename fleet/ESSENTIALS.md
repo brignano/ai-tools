@@ -99,7 +99,11 @@ own AGENTS.md/CLAUDE.md win where they are stricter.
 - UI styles from `brignano/design` tokens only, never a picked colour or hex
   (`design-system` skill). New sites follow the `hosting` skill and default to private.
 - Never touch secrets or `.env`, never weaken a check, never work on a `lead` issue.
-  (The plugin's guard blocks pushes to main and writes to secrets files.)
+  (The guard blocks pushes to main and writes to secrets files.)
+- **Nothing private in a public repo:** no keys, personal emails, phone numbers,
+  health, money, or names of family, friends or customers, in code, tests, docs,
+  issues, PRs, commits or screenshots. Use made-up examples. Not sure if a repo
+  is public? Treat it as public. The guard blocks keys, emails and phone numbers.
 - Personal topics (`life`, `people`) never go into issues or PRs, and no project
   files issues in life or people.
 - **Ideas stay private.** New product ideas, pricing and plans to charge go in

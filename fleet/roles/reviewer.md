@@ -41,7 +41,8 @@ after the PR.
      `Docs: none needed`;
      no Codex run with sandbox or approvals bypassed;
      no version bump or changelog outside an agreed release; a correct
-     `## Release` impact; only labels from `labels.yml`; nothing personal;
+     `## Release` impact; only labels from `labels.yml`; nothing personal,
+     and nothing private in a public repo, screenshots and test data included ("Public repos");
      every issue the PR works on linked with `Closes #N` or `Part of #N`
      (a bare `#N` is a finding), and no `Closes` with unticked acceptance
      boxes. A PR that needs a homelab deploy has a `## Deploy` section
