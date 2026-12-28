@@ -808,8 +808,15 @@ breakeven shipped eight versions in one; nobody reading a release page wants tha
   but does not push.
 - After I publish, the next planner run closes the plan (the tag exists) and
   opens the next one, carrying over unfinished scope.
-- Repos that deploy on merge and have no release page (brignano.io, sites,
-  homelab) don't version: no bumps, no plan, and the `## Release` section can
+- **Websites get releases too, as a history rather than a delivery step.**
+  brignano.io, sites, traffic, standby and receipts deploy on merge, so their
+  release records what the site was: a version, what it does now, and phone and
+  desktop pictures. How: the `releases` skill, "Site releases". They need no
+  plan issue; the `## Release` notes on merged PRs are the raw material.
+- **Before merging a PR that replaces a home page or changes a site's look**,
+  propose a site release of what is live now, so the old version is on record.
+  My "merge it" still wins: save the pictures first, so that version isn't lost.
+- homelab doesn't version: no bumps, no plan, and the `## Release` section can
   be left out.
 
 ## Asking Anthony

@@ -1,6 +1,6 @@
 ---
 name: releases
-description: How Anthony plans and cuts releases — hand-written notes as the changelog, cut by a Release workflow (or the GitHub UI) — and how release automation must behave. Use when planning, preparing or cutting a release, deciding a version, writing release notes, bumping a version, or writing or changing a workflow that runs on tags.
+description: How Anthony plans and cuts releases — hand-written notes as the changelog, cut by a Release workflow (or the GitHub UI) — and how release automation must behave. Use when planning, preparing or cutting a release, deciding a version, writing release notes, bumping a version, recording what a website looks like (site releases with screenshots), or writing or changing a workflow that runs on tags.
 ---
 
 # Releases — the GitHub release page is the changelog
@@ -67,9 +67,68 @@ What this means when you are helping me cut one:
 - **Keep repo hygiene out of them.** "The LICENSE file was missing" is a commit
   message; a release page reader needs "MIT licensed".
 
+## Site releases
+
+A website ships on every merge, so its releases are a history: I can go back,
+see what a site looked like and did at a point in time, and compare versions.
+Each one is a tag on the exact commit that was live, notes, and pictures.
+
+**When.** When a site has changed in a way its visitors would notice and that
+batch of work is done, and always before a new home page or a new look replaces
+the old one. Small fixes wait for the next one. Same rule as every release:
+propose it, and publish only when I say "publish X".
+
+**Version.** What a visitor would say about the change:
+
+| Step | When | Example |
+|---|---|---|
+| Major | It looks or feels like a different site | New look, rebuilt home page |
+| Minor | There is something new to see or do | New page, new tool |
+| Patch | Only fixes and wording | Broken link, clearer copy |
+
+The tag is the version. Don't bump `package.json` for a site.
+
+**Repos that also ship something people install** (driftwood, guidebook,
+design, card, breakeven) keep one version. Attach the site's pictures to the
+product's next release. Never cut a separate release for the site there: it can
+republish the package, and Breakeven's download links follow the latest release.
+
+**How.**
+
+1. Find the commit that is live, and take the pictures from the live site:
+
+   ```sh
+   node fleet/ui-check/snapshot.mjs https://example.com / /page /other-page
+   ```
+
+   It saves full pages at phone and desktop width to `/tmp/ui-snapshot`
+   (`UI_SNAPSHOT_SCHEMES="light dark"` for both themes). Look at every one. If
+   the site blocks the browser, build that commit and shoot it locally instead;
+   never work around a bot check. Public pages and demo data only: a client's
+   site or anything behind a sign-in needs my OK first.
+2. Write the notes: **What it does now** (each page in a line, so the release
+   stands alone years later), **What changed** since the last one, then the home
+   page on phone and desktop. Link the other pictures.
+   Picture links use
+   `https://github.com/OWNER/REPO/releases/download/vX.Y.Z/<file>.png` and load
+   once the release is out. In a private repo they stay attachments rather than
+   showing in the page.
+3. Put `notes.md` and the pictures in a snapshot commit, so they never enter
+   the repo's history: on your own branch, with everything else pushed, commit
+   them as `site-snapshot/`, push, note the SHA, then take that commit off the
+   branch again (the `ux-review` skill, step 6, has the commands).
+4. Show me the notes and pictures. When I say "publish X", run the repo's
+   **Site release** workflow with the version, a title and that SHA. No
+   workflow yet? Copy [`templates/site-release.yml`](templates/site-release.yml).
+   Cloud sessions can't create releases themselves.
+5. The workflow tags the newest commit on `main`, so run it before merging the
+   redesign. Too late? I can publish it in the GitHub UI from the older commit.
+6. Check that the release page loads its pictures and the tag is the commit
+   you meant.
+
 ## Release automation, where a repo has any
-There is exactly one creator of a release: me in the UI, or the Release workflow
-above. Nothing else creates one. A workflow on `v*` tags must **verify, never
+There is exactly one creator of a release: me in the UI, or a release
+workflow above (Release, Site release). Nothing else creates one. A workflow on `v*` tags must **verify, never
 create**. Publishing from the UI is
 what creates the tag, so by the time the workflow runs the release already
 exists and there is nothing left for it to make. Have it re-run the checks
