@@ -178,6 +178,10 @@ def act(repo, number, verdict, why, head, pr):
                                capture_output=True, text=True)
             if p.returncode == 0:
                 print(f"memory-gate: auto-merged #{number}")
+                # GitHub doesn't act on "Closes #N" when the workflow token does the merge.
+                n = pr["head"]["ref"].split("/")[1]
+                sh("gh", "api", "-X", "PATCH", f"repos/{repo}/issues/{n}",
+                   "-f", "state=closed", "-f", "state_reason=completed")
                 return "auto"
             time.sleep(5)
         why = [f"the gate passed but GitHub refused the merge ({p.stderr.strip()[:200]})"]
