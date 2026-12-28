@@ -13,7 +13,8 @@ Inputs come from the environment (never interpolated into shell):
 It never deletes, archives, renames or transfers a repo, and never changes an
 existing repo's visibility (one-way on GitHub; Anthony's own step). New repos
 are created private. Every run also applies
-the fleet merge settings: merge commits only, delete branches on merge.
+the fleet merge settings: merge commits only, delete branches on merge. On a
+public repo it also turns on GitHub's secret scanning and push protection.
 """
 import json
 import os
@@ -30,6 +31,10 @@ MERGE_SETTINGS = {
     "allow_rebase_merge": False,
     "delete_branch_on_merge": True,
 }
+
+
+# Free on public repos: GitHub finds known keys and refuses pushes that hold one.
+SECRET_CHECKS = ("secret_scanning", "secret_scanning_push_protection")
 
 
 class Refused(Exception):
@@ -67,7 +72,13 @@ def plan(current, inp):
         want["description"] = inp["description"]
     if inp["homepage"]:
         want["homepage"] = inp["homepage"]
-    return {k: v for k, v in want.items() if current.get(k) != v}
+    body = {k: v for k, v in want.items() if current.get(k) != v}
+    if current.get("private") is False:
+        have = current.get("security_and_analysis") or {}
+        off = [k for k in SECRET_CHECKS if (have.get(k) or {}).get("status") != "enabled"]
+        if off:
+            body["security_and_analysis"] = {k: {"status": "enabled"} for k in off}
+    return body
 
 
 def call(method, path, token, body=None):

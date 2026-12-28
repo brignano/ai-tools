@@ -56,6 +56,11 @@ check("ok input", not refused({"REPO": "standby", "TOPICS": "terraform, failover
 cur = {"description": "same", "private": True, **rs.MERGE_SETTINGS}
 inp = rs.read_inputs({"REPO": "x", "DESCRIPTION": "same"})
 check("no-op plan", rs.plan(cur, inp) == {})
+on = {"status": "enabled"}
+check("public repo gets secret checks", rs.plan({**cur, "private": False}, inp) == {
+    "security_and_analysis": {k: on for k in rs.SECRET_CHECKS}})
+check("secret checks already on", rs.plan({**cur, "private": False, "security_and_analysis": {
+    k: on for k in rs.SECRET_CHECKS}}, inp) == {})
 inp = rs.read_inputs({"REPO": "x", "HOMEPAGE": "https://x.brignano.io"})
 check("homepage only", rs.plan(cur, inp) == {"homepage": "https://x.brignano.io"})
 check("visibility never patched", "private" not in rs.plan({**cur, "private": False}, rs.read_inputs({"REPO": "x"})))

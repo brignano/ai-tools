@@ -42,6 +42,36 @@ def with_remote(populated):
     return d
 
 
+def leaky(line, name="notes.md", commit=True):
+    """A clone of o/public or o/private with one line that main doesn't have."""
+    d = repo("feat")
+    g = ["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@example.com"]
+    subprocess.run([*g, "commit", "-q", "--allow-empty", "-m", "init"], check=True)
+    subprocess.run([*g, "remote", "add", "origin", "https://github.com/o/public"], check=True)
+    subprocess.run([*g, "update-ref", "refs/remotes/origin/main", "HEAD"], check=True)
+    with open(os.path.join(d, name), "w") as f:
+        f.write(line + "\n")
+    if commit:
+        subprocess.run([*g, "add", "-A"], check=True)
+        subprocess.run([*g, "commit", "-q", "-m", "x"], check=True)
+    return d
+
+
+# A stand-in for gh: o/public is public, everything else is private.
+FAKE = tempfile.mkdtemp()
+with open(os.path.join(FAKE, "gh"), "w") as f:
+    f.write('#!/bin/sh\ncase "$2" in repos/o/public) echo false;; *) echo true;; esac\n')
+os.chmod(os.path.join(FAKE, "gh"), 0o755)
+os.environ["PATH"] = FAKE + os.pathsep + os.environ["PATH"]
+
+# Split so this file, which is public, never holds one itself.
+MAIL, PHONE, KEY = "someone@" + "gmail.com", "(203) " + "456-7890", "gh" + "p_" + "a" * 36
+BODY = os.path.join(FAKE, "body.md")
+with open(BODY, "w") as f:
+    f.write(f"Call {PHONE}\n")
+private = leaky(MAIL)
+subprocess.run(["git", "-C", private, "remote", "set-url", "origin", "https://github.com/o/private"], check=True)
+
 main, feat = repo("main"), repo("feat")
 empty_remote, used_remote = with_remote(False), with_remote(True)
 CASES = [
@@ -75,6 +105,21 @@ CASES = [
     (edit("/r/.env"), 2),
     (edit("/r/.env.example"), 0),
     (edit("/r/src/env.ts"), 0),
+    # Nothing private goes to a public repo
+    (bash("git push -u origin feat", leaky(MAIL)), 2),
+    (bash("git push -u origin feat", leaky(PHONE)), 2),
+    (bash("git push -u origin feat", leaky(KEY)), 2),
+    (bash("git add -A && git commit -qm x && git push origin feat", leaky(MAIL, commit=False)), 2),
+    (bash(f"git -C {leaky(MAIL)} push origin feat", feat), 2),
+    (bash("git push -u origin feat", private), 0),
+    (bash("git push -u origin feat", leaky("me@example.com, hi@brignano.io, 203-555-0142")), 0),
+    (bash("git push -u origin feat", leaky("M548.239 1118 546.239 2026-12-28 100.200.3000")), 0),
+    (bash("git push -u origin feat", leaky(PHONE, "logo.svg")), 0),
+    (bash(f"gh api repos/o/public/issues -f title=x -f body='{MAIL}'", feat), 2),
+    (bash(f"gh api repos/o/public/pulls -f title=x -F body=@{BODY}", feat), 2),
+    (bash(f"gh issue create --repo o/public --body '{KEY}'", feat), 2),
+    (bash(f"gh api repos/o/private/issues -f title=x -f body='{MAIL}'", feat), 0),
+    (bash(f"gh api repos/o/public/issues | grep {MAIL}", feat), 0),
     ("garbage", 0),
     (json.dumps({"tool_name": "Bash", "tool_input": {"command": None}}), 0),
     (json.dumps({"tool_name": "Bash"}), 0),
