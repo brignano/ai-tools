@@ -162,7 +162,8 @@ running the branch.
       command prints only the PR's address. Put them where the pictures
       belong, and save it with `gh api -X PATCH repos/<owner>/<repo>/pulls/<N> -F body=@<file>`.
 
-   **No computer reachable, or its `gh` is too old?** Don't hold the PR up.
+   **No computer reachable, no OK yet, or its `gh` is too old?** Don't hold the
+   PR up.
    Link the pictures from that commit
    (`https://github.com/<owner>/<repo>/raw/<full sha>/pr-shots/<file>.png`),
    write "These pictures only show in a browser for now." above them, and swap
