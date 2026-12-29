@@ -144,9 +144,12 @@ running the branch.
 
       It prints the SHA. Check that `git show --stat <sha>` lists only the
       pictures.
-   2. Start Remote Control on Anthony's computer. Have it check `gh --version`,
-      fetch the pictures into a new temp folder, run the `gh pr edit` command
-      above from `pics/pr-shots`, report the links, and delete the temp folder:
+   2. Start Remote Control on Anthony's computer. It uploads as him, so it
+      stops unless his own OK covers this PR: say in its instructions what he
+      said, or put the upload on a question card first. Have it check
+      `gh --version`, fetch the pictures into a new temp folder, run the
+      `gh pr edit` command above from `pics/pr-shots`, and delete the temp
+      folder:
 
       ```sh
       gh repo clone <owner>/<repo> pics -- --depth 1 --no-checkout
@@ -155,8 +158,9 @@ running the branch.
       ```
 
       Never upgrade or install anything on it without asking first.
-   3. Read the description again, put the links where the pictures belong,
-      and save it with `gh api -X PATCH repos/<owner>/<repo>/pulls/<N> -F body=@<file>`.
+   3. Read the description again: the new links are at its end, since the
+      command prints only the PR's address. Put them where the pictures
+      belong, and save it with `gh api -X PATCH repos/<owner>/<repo>/pulls/<N> -F body=@<file>`.
 
    **No computer reachable, or its `gh` is too old?** Don't hold the PR up.
    Link the pictures from that commit
