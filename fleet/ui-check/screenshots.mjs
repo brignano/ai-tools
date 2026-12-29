@@ -57,7 +57,7 @@ async function main() {
   console.log("Visible files changed:\n" + files.map((f) => `  ${f}`).join("\n"));
   console.log(
     `::error title=Screenshots missing::This PR changes what people see but its description has no screenshots. ` +
-      `Embed before/after shots in it (phone first); the ux-review skill, step 6, says where to store them. ` +
+      `Embed before/after shots in it (phone first); attach them with "gh pr edit --attach" (ux-review skill, step 6). ` +
       `If the page can't be shot yet, add a line "Screenshots: after deploy, <why>". ` +
       `Then re-run this job.`,
   );

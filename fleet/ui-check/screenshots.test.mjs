@@ -17,6 +17,7 @@ test("hasScreenshots wants an image embedded in the body, wherever it is stored"
     "![phone](https://github.com/brignano/standby/blob/screenshots/pr-7/1-phone.png?raw=true)",
     `![phone](https://github.com/brignano/standby/raw/${sha}/a.png)`,
     "![phone](https://github.com/user-attachments/assets/0f1e2d3c)",
+    '| <img src="https://github.com/user-attachments/assets/56d2e764-0ea6-4729-9bb6-f783f712b6f3" width="160" alt="Phone"> |',
     '<img width="390" src="https://example.com/a.png">',
   ]) assert.equal(hasScreenshots(body), true, body);
   for (const body of [
