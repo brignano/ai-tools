@@ -106,33 +106,72 @@ running the branch.
 5. **Post them in the thread** with the reply that reports the change, phone
    views first. In a Claude project, copy them under the project files folder
    (e.g. `screenshots/<repo>-pr-<N>/`) and attach them to the reply.
-6. **Put them in the PR body, never in a repo's history.** The GitHub API
-   can't upload images, so push them to your own PR branch, note the SHA, and
-   take that commit off the branch again before anything merges. Don't use a
-   `screenshots` branch, and don't delete the pictures in a later commit:
-   merge commits keep every commit, so they would stay for good.
+6. **Put them in the PR body as real GitHub attachments**, phone views first,
+   under `## Screenshots`. Attachments show in the GitHub phone app. Links to
+   files in a private repo don't: they show as question marks there, because
+   they only load in a signed-in browser. Never leave pictures in a repo's
+   history, and don't use a `screenshots` branch.
 
-   Commit and push your real work first, and do this on your own branch only.
-   Run it as one chain, so a failed step stops the reset:
+   **On a computer with `gh` 2.99.0 or later, signed in to an account**, open
+   the PR, then attach the files. The text after `#` is the alt text:
 
    ```sh
-   mkdir -p pr-shots && cp /tmp/ui-compare/*.png pr-shots/ \
-     && git add -f pr-shots && git commit -m "Screenshots, not for merge" && git push \
-     && git rev-parse HEAD \
-     && git reset --hard HEAD~1 && git push --force-with-lease
+   gh pr edit <N> --repo <owner>/<repo> \
+     --attach "1-phone-home-light.png#Phone, light" \
+     --attach "2-desktop-home-light.png#Desktop, light"
    ```
 
-   It prints the SHA to link. Check that `git show --stat <sha>` lists only
-   the pictures, then embed them, phone views first:
+   Pass no body flag: the description stays as it is and the pictures are
+   added at the end, as `github.com/user-attachments` links. Move those links
+   to where the pictures belong, such as a table
+   (`<img src="<link>" width="260" alt="Phone, light">`), and remove the ones
+   left at the end.
 
-   ```markdown
-   ## Screenshots
-   ![phone, light](https://github.com/<owner>/<repo>/raw/<full sha>/pr-shots/1-phone-home-light.png)
-   ```
+   **From a cloud session** `gh pr` is refused, and its sign-in can't upload.
+   Carry the pictures to a computer that can:
 
-   These links render for anyone who can see a private repo. GitHub keeps
-   serving the commit, though it doesn't promise to forever. Use them
-   alongside the `## Preview` link, not instead.
+   1. Commit and push your real work first. Then put the pictures on your own
+      PR branch and take that commit off again. Don't delete them in a later
+      commit instead: merge commits keep every commit, so they would stay for
+      good. Run it as one chain, so a failed step stops the reset:
+
+      ```sh
+      mkdir -p pr-shots && cp /tmp/ui-compare/*.png pr-shots/ \
+        && git add -f pr-shots && git commit -m "Screenshots, not for merge" && git push \
+        && git rev-parse HEAD \
+        && git reset --hard HEAD~1 && git push --force-with-lease
+      ```
+
+      It prints the SHA. Check that `git show --stat <sha>` lists only the
+      pictures.
+   2. Start Remote Control on Anthony's computer. It uploads as him, so it
+      stops unless his own OK covers this PR: say in its instructions what he
+      said, or put the upload on a question card first. Have it check
+      `gh --version`, fetch the pictures into a new temp folder, run the
+      `gh pr edit` command above from `pics/pr-shots`, and delete the temp
+      folder:
+
+      ```sh
+      gh repo clone <owner>/<repo> pics -- --depth 1 --no-checkout
+      git -C pics fetch --depth 1 origin <sha>
+      git -C pics checkout FETCH_HEAD -- pr-shots
+      ```
+
+      Never upgrade or install anything on it without asking first.
+   3. Read the description again: the new links are at its end, since the
+      command prints only the PR's address. Put them where the pictures
+      belong, and save it with `gh api -X PATCH repos/<owner>/<repo>/pulls/<N> -F body=@<file>`.
+
+   **No computer reachable, no OK yet, or its `gh` is too old?** Don't hold the
+   PR up.
+   Link the pictures from that commit
+   (`https://github.com/<owner>/<repo>/raw/<full sha>/pr-shots/<file>.png`),
+   write "These pictures only show in a browser for now." above them, and swap
+   in attachments when a computer is reachable. GitHub doesn't promise to keep
+   that commit forever.
+
+   Don't store a token for this: one that can upload would reach every repo.
+   Use the pictures alongside the `## Preview` link, not instead.
    **Enforced:** `ui-check`'s `screenshots` job fails a PR that changes
    visible files (pages, styles, images) when the body embeds no image. It
    accepts any image; the reviewer checks they show the change. Screenshots

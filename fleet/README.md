@@ -957,7 +957,10 @@ flowchart LR
    serious or critical accessibility violations, and the PR body and the
    thread reply carry before/after screenshots (phone first, then desktop,
    light and dark) that the builder captured with `fleet/ui-check/compare.mjs`
-   and looked at itself. `ui-check` fails a PR that changes visible files
+   and looked at itself. Pictures in a PR body are real GitHub attachments
+   (`gh pr edit --attach`; the skill's step 6 covers cloud sessions), because
+   links to files in a private repo don't show in the GitHub phone app.
+   `ui-check` fails a PR that changes visible files
    with no image in its body
    ([`screenshots.mjs`](ui-check/screenshots.mjs)). "Before" is shot when the work starts, from the
    default branch, with demo data only. The reviewer checks the skill's list
